@@ -162,6 +162,17 @@
   }
   .m-tag{background:#E6F4EE;color:#1E8E5A;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:800;margin-left:auto;white-space:nowrap}
   .m-tag.wait{background:#FFF6E3;color:#9A7415}
+  .meet-head{display:flex;align-items:center;gap:8px;margin:4px 2px 11px}
+  .meet-head .mh-t{font-size:12.5px;font-weight:800;letter-spacing:-.2px;color:#B34168}
+  .meet-head.wait .mh-t{color:#9A7415}
+  .meet-head .mh-n{
+    background:#FFF6E3;border:1px solid #F1DFB5;color:#9A7415;border-radius:999px;
+    padding:2px 9px;font-size:10.5px;font-weight:800;white-space:nowrap
+  }
+  .meet-head.done{margin-top:18px;padding-top:16px;border-top:1px dashed #F3C6D6}
+  .meet-head.done .mh-n{background:#E6F4EE;border-color:#BFE6D5;color:#1E8E5A}
+  .meet.wait{border-color:#F1DFB5;background:linear-gradient(180deg,#FFFCF3 0%,#fff 62%)}
+  .meet.done{background:#FFFCFD}
   .m-title{font-size:13.5px;font-weight:800;margin-bottom:6px;letter-spacing:-.2px;line-height:1.4}
   .m-body{font-size:12px;line-height:1.6;color:#8A6472;font-weight:500}
   .m-body b{color:#C2456F;font-weight:800}
@@ -488,50 +499,85 @@
     <div class="card">
       <span class="pill">💬 회의실 · 최근 결정과 안건</span>
       <h2>공주님과 럭키가 정한 것들</h2>
-      <p>최근 나눈 결정과 아직 대기 중인 안건을 한자리에 모았어요. 오래된 것부터 차례로 확인하실 수 있습니다.</p>
+      <p>지금 <b>공주님 결정을 기다리는 일</b>을 맨 위에, 마친 일은 그 아래에 모았어요. 위에서부터 하나씩만 답해 주시면 됩니다.</p>
     </div>
 
-    <div class="meet">
+    <!-- ⏳ 지금 해야 할 일 · 결정 대기 -->
+    <div class="meet-head wait">
+      <span class="mh-t">⏳ 지금 해야 할 일 · 결정 대기</span>
+      <span class="mh-n">6건</span>
+    </div>
+
+    <div class="meet wait">
+      <div class="m-top"><span class="m-date">11/28 (토)</span><span class="m-tag wait">대기</span></div>
+      <div class="m-title">🧴 올리브영 계정 연결 · CJ ONE 로그인</div>
+      <div class="m-body">오늘 요청하신 <b>올리브영</b> 연결이 마지막 한 단계만 남았습니다. 카카오 로그인이 지금 환경에서 막혀 있어 <b>CJ ONE 통합회원 아이디·비밀번호</b>로 들어가야 해요. 채팅에 띄운 <b>보안 입력 카드</b>에 넣어 주시면 안전하게 저장해 두고, 다음부터는 알아서 로그인합니다.</div>
+    </div>
+
+    <div class="meet wait">
+      <div class="m-top"><span class="m-date">11/28 (토)</span><span class="m-tag wait">대기</span></div>
+      <div class="m-title">📹 CCTV 설치 상담 웹페이지 · 정보 3가지</div>
+      <div class="m-body">보내주신 참고 사이트 구성으로 <b>상담용 웹페이지</b>를 만들고 있어요. <b>상호명 · 상담 전화번호 · 주력 지역</b>(수도권 / 상가·주택 등) 세 가지만 알려 주시면 바로 완성합니다. 아직 미정이면 임시로 채워 두었다가 나중에 바꿔 드릴게요.</div>
+    </div>
+
+    <div class="meet wait">
+      <div class="m-top"><span class="m-date">11/28 (토)</span><span class="m-tag wait">대기</span></div>
+      <div class="m-title">👖 아네트 컴포트팬츠 · 도착 여부만 확인</div>
+      <div class="m-body">구매확정 없이 <b>자동 적립</b>되는 유형이라 정산은 이미 끝났어요. <b>실제로 받으셨는지</b>만 알려 주시면 배송 건을 닫을 수 있습니다. 아직 안 오셨다면 제가 판매자에게 바로 문의할게요.</div>
+    </div>
+
+    <div class="meet wait">
+      <div class="m-top"><span class="m-date">11/26 (목)</span><span class="m-tag wait">대기</span></div>
+      <div class="m-title">🧾 미환급금·건보 환급금 조회 · 날짜만 정해 주세요</div>
+      <div class="m-body">국세·지방세·건강보험 <b>3곳</b>을 한 번에 조회할 차례입니다. <b>내일(11/29 일) 낮</b>에 먼저 하실지, <b>11/30(월) 출근 전후</b>로 몰아서 하실지 알려만 주세요. 본인 인증을 눌러야 하는 단계가 있어 그때 함께 진행하면 됩니다.</div>
+    </div>
+
+    <div class="meet wait">
+      <div class="m-top"><span class="m-date">11/28 (토)</span><span class="m-tag wait">대기</span></div>
+      <div class="m-title">🗓️ 11/30(월) 저녁 약속 · 시간 확인</div>
+      <div class="m-body">타임트리에 <b>11/30(월) 09:30</b>으로 등록되어 있어요. 제목은 저녁 약속인데 시간이 오전이라 <b>저녁 시간으로 고쳐 둘까요?</b> 몇 시로 바꿀지만 말씀해 주세요.</div>
+    </div>
+
+    <div class="meet wait">
+      <div class="m-top"><span class="m-date">11/26 (목)</span><span class="m-tag wait">대기</span></div>
+      <div class="m-title">💉 히로시마 클리닉 예약창 오픈 대기</div>
+      <div class="m-body">1/30(토) 17:30 방문, 진찰료 0엔으로 확정. 예약창이 <b>12/20 · 12/27 · 1/1</b>에 열리는 대로 제가 바로 잡습니다. 공주님이 하실 일은 없고, 예약이 끝나면 보고드릴게요.</div>
+    </div>
+
+    <!-- ✅ 완료된 보고 -->
+    <div class="meet-head done">
+      <span class="mh-t">✅ 완료된 보고</span>
+      <span class="mh-n">5건</span>
+    </div>
+
+    <div class="meet done">
       <div class="m-top"><span class="m-date">11/28 (토)</span><span class="m-tag">완료</span></div>
       <div class="m-title">🏠 동작상떼빌 49평 · 2차 경매 미진입 확정</div>
       <div class="m-body">공주님 결정대로 <b>12/09(수) 2차 입찰에는 들어가지 않습니다</b>. 보증금 준비·관리사무소 체납 확인·대출 가심사는 모두 내려 두었고, <b>12/09 14:00 낙찰가만 시세 참고용</b>으로 확인해 보고드립니다. 대신 새로 찾은 <b>개봉 현대홈타운2단지 41평 11억</b>과 <b>고척 한일유앤아이 41평 10억</b>을 매일 07:30 감시 목록(<b>14개 단지</b>)에 넣었습니다.</div>
     </div>
 
-    <div class="meet">
+    <div class="meet done">
       <div class="m-top"><span class="m-date">11/28 (토)</span><span class="m-tag">완료</span></div>
       <div class="m-title">🧡 결혼 디데이 10건 · 브라이트 오렌지로 변경</div>
       <div class="m-body">타임트리 <b>「굥짝명짝」</b>의 <b>💍 결혼 D+100 ~ D+1000</b> 10건을 전부 <b>Bright orange(#fdc02d)</b>로 바꾸었습니다. 결혼식 당일 일정과 다른 여행 일정에 쓰는 빨강 라벨은 그대로 두었어요.</div>
     </div>
 
-    <div class="meet">
+    <div class="meet done">
       <div class="m-top"><span class="m-date">11/28 (토)</span><span class="m-tag">완료</span></div>
       <div class="m-title">💰 네이버페이 구매확정 + 리뷰 · 6천 원대 적립</div>
       <div class="m-body">배송완료 <b>11건 구매확정</b>과 포인트 리뷰 <b>11건</b>을 처리해 <b>6천 원대</b>가 적립되었습니다. 포인트 잔액도 그만큼 늘었어요. 적립 0원 리뷰 69건은 지시대로 두었어요.</div>
     </div>
 
-    <div class="meet">
+    <div class="meet done">
       <div class="m-top"><span class="m-date">11/28 (토)</span><span class="m-tag">완료</span></div>
       <div class="m-title">📮 지메일·멤버십 회신 확인</div>
       <div class="m-body">11/27 이후 신규 수신 <b>0건</b>, 최근 7일 보낸 메일도 0건. <b>호텔 멤버십</b> 탈퇴 요청 회신은 확인 완료되었습니다.</div>
     </div>
 
-    <div class="meet">
+    <div class="meet done">
       <div class="m-top"><span class="m-date">11/28 (토)</span><span class="m-tag">완료</span></div>
       <div class="m-title">⚖️ 아침 경매 보고 · 2건 결과 확정</div>
       <div class="m-body">양평동 아파트는 <b>13억대 낙찰</b>로 추적 종료, 영등포 아파트는 3차 <b>2027-01-21 · 8억대</b>로 내려갔습니다. 개봉동 물건은 선순위 임차인 때문에 제외했어요.</div>
-    </div>
-
-
-    <div class="meet">
-      <div class="m-top"><span class="m-date">11/26 (목)</span><span class="m-tag wait">대기</span></div>
-      <div class="m-title">🧾 미환급금·건보 환급금 조회</div>
-      <div class="m-body">국세·지방세·건강보험 3곳을 <b>평일 낮</b>에 한 번에 조회하기로 하고 보류해 두었습니다. 주말에 먼저 하실지, 월요일에 몰아서 하실지 알려만 주세요.</div>
-    </div>
-
-    <div class="meet">
-      <div class="m-top"><span class="m-date">11/26 (목)</span><span class="m-tag wait">대기</span></div>
-      <div class="m-title">💉 히로시마 클리닉 예약</div>
-      <div class="m-body">진찰료 0엔으로 확정. 예약창이 <b>12/20 · 12/27 · 1/1</b>에 열리는 대로 바로 잡습니다. 1/30(토) 17:30 방문 일정이에요.</div>
     </div>
   </section>
 
@@ -618,7 +664,7 @@
     <div class="stats">
       <div class="stat"><div class="n">10<small>건</small></div><div class="l">루틴·예약</div></div>
       <div class="stat"><div class="n">11<small>건</small></div><div class="l">오늘 완료</div></div>
-      <div class="stat"><div class="n">3<small>건</small></div><div class="l">대기 안건</div></div>
+      <div class="stat"><div class="n">6<small>건</small></div><div class="l">대기 안건</div></div>
     </div>
 
     <div class="card">
@@ -643,8 +689,11 @@
     <div class="card">
       <span class="sec-label">⏳ 대기 중인 안건</span>
       <ul class="pd-list">
-        <li>미환급금·건보 환급금 조회 — 평일로 미룬 상태</li>
+        <li>올리브영(CJ ONE) 계정 연결 — 보안 입력 카드에 아이디·비밀번호만 넣어 주시면 끝</li>
+        <li>CCTV 설치 상담 웹페이지 — 상호명·전화번호·주력 지역 3가지 대기</li>
         <li>아네트 컴포트팬츠 실제 배송 여부 — 받으셨는지만 알려 주시면 정리됩니다</li>
+        <li>미환급금·건보 환급금 조회 — 11/29(일) 낮 / 11/30(월) 중 날짜만 정해 주세요</li>
+        <li>11/30(월) 저녁 약속 — 09:30으로 잡혀 있어 시간 수정 대기</li>
         <li>히로시마 클리닉 예약창 — <b>12/20</b> 오픈, 열리면 바로 잡습니다</li>
       </ul>
       <div class="pd-note">📌 참고로 11/30(월) 타임트리의 「저녁 약속」 항목이 오전 9시 30분으로 등록되어 있어요. 저녁 약속이시면 시간을 고쳐 둘까요?</div>
