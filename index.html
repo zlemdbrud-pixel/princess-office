@@ -202,6 +202,8 @@
     .h-title{font-size:19px}
     .h-sub{font-size:10px;white-space:nowrap}
     .h-badge{font-size:11px;padding:7px 10px}
+    .refresh-btn{font-size:11.5px;padding:8px 13px;gap:5px;min-height:34px}
+    .refresh-btn .ico{font-size:13px}
     .crown{width:46px;height:46px;border-radius:14px}
     .tab{font-size:9.5px;padding:8px 1px 7px}
     .tab .ico{font-size:15px}
@@ -247,6 +249,25 @@
     display:inline-flex;align-items:center;background:#FFF6E3;border:1px solid #F1DFB5;color:#9A7415;
     border-radius:999px;padding:2px 7px;font-size:9.5px;font-weight:800;margin-left:5px;flex:0 0 auto
   }
+
+  /* ── 헤더 우측 · 🔄 새로고침 ── */
+  .hdr-bar{display:flex;align-items:center;gap:8px;margin:9px 4px 0}
+  .hdr-bar .ver-badge{margin-left:0}
+  .hdr-stamp{font-size:10px;font-weight:700;color:#B394A1;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .refresh-btn{
+    appearance:none;-webkit-appearance:none;font-family:inherit;margin-left:auto;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;
+    background:linear-gradient(160deg,#FFF9EC 0%,#FFEFF6 58%,#FFDDEB 100%);
+    border:1px solid #E7C68C;border-radius:999px;padding:9px 16px;
+    font-size:12.5px;font-weight:800;color:#96621A;letter-spacing:-.2px;line-height:1;min-height:36px;min-width:104px;
+    box-shadow:0 3px 10px rgba(217,78,127,.16),inset 0 0 0 1px rgba(255,255,255,.75);
+    white-space:nowrap;transition:transform .12s,box-shadow .18s,background .18s,border-color .18s
+  }
+  .refresh-btn .ico{font-size:14px;line-height:1;display:inline-block;transition:transform .2s}
+  .refresh-btn:active{transform:scale(.96);box-shadow:0 1px 5px rgba(217,78,127,.22)}
+  .refresh-btn.busy{background:linear-gradient(160deg,#FFF4D8 0%,#FFE1EE 100%);border-color:#D9A94F;color:#8A5A12}
+  .refresh-btn.busy .ico{animation:spin .75s linear infinite}
+  @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 
   /* ── 1회성 배지 · 정기 루틴 아코디언 ── */
   .sec-label .cnt{background:#fff;border-radius:999px;padding:1px 7px;font-size:10px;color:#C2456F;margin-left:2px;border:1px solid #F8D0DF}
@@ -363,10 +384,17 @@
     <div class="crown"><img src="icon-192.png?v=3" alt="럭키" width="54" height="54"></div>
     <div>
       <h1 class="h-title">공주님 비서실</h1>
-      <div class="h-sub"><span class="dot"></span>공주님 전용 · 럭키 집사 본부<span class="ver-badge">v2.0</span></div>
+      <div class="h-sub"><span class="dot"></span>공주님 전용 · 럭키 집사 본부</div>
     </div>
     <div class="h-badge"><span class="dot"></span>가동 중</div>
   </header>
+  <div class="hdr-bar">
+    <span class="ver-badge">v2.1</span>
+    <span class="hdr-stamp" id="hdrStamp"></span>
+    <button class="refresh-btn" id="hdrRefresh" type="button" title="최신 내용을 다시 불러옵니다">
+      <span class="ico" aria-hidden="true">🔄</span><span class="lbl">새로고침</span>
+    </button>
+  </div>
 
   <!-- ⏳ 실시간 D-Day -->
   <div class="dday" id="dday">
@@ -1159,6 +1187,33 @@
     t.classList.add("on");
     clearTimeout(toast._h);
     toast._h = setTimeout(function () { t.classList.remove("on"); }, 2200);
+  }
+
+  /* ══════════ 헤더 · 🔄 새로고침 (아이폰 홈 화면앱 캐시 우회) ══════════ */
+  var hdrStamp = document.getElementById("hdrStamp");
+  if (hdrStamp) {
+    try {
+      var lm = new Date(document.lastModified);
+      if (!isNaN(lm.getTime())) {
+        var kst = new Date(lm.getTime() + 9 * 3600 * 1000);
+        hdrStamp.textContent = "최신본 " + (kst.getUTCMonth() + 1) + "/" + kst.getUTCDate() + " " +
+          pad2(kst.getUTCHours()) + ":" + pad2(kst.getUTCMinutes());
+      }
+    } catch (e) {}
+  }
+  var hdrRefreshBtn = document.getElementById("hdrRefresh");
+  if (hdrRefreshBtn) {
+    hdrRefreshBtn.addEventListener("click", function () {
+      var lbl = hdrRefreshBtn.querySelector(".lbl");
+      if (hdrRefreshBtn.classList.contains("busy")) { return; }
+      hdrRefreshBtn.classList.add("busy");
+      hdrRefreshBtn.disabled = true;
+      if (lbl) { lbl.textContent = "로딩 중"; }
+      toast("🔄 최신 내용을 불러오는 중이에요");
+      setTimeout(function () {
+        location.replace(location.pathname + "?t=" + Date.now());
+      }, 260);
+    });
   }
 
   notesRender();
