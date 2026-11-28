@@ -649,7 +649,7 @@ textarea.input{height:auto;min-height:92px;padding:12px 13px;line-height:1.6;res
 
 /* ---------- company (회사소개 · 오시는 길) ---------- */
 .company{padding-bottom:64px}
-.company-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.company-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:28px}
 .cmp-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:24px;box-shadow:var(--shadow-xs)}
 .cmp-card h3{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:800;letter-spacing:-.04em;color:var(--ink);line-height:1.35}
 .cmp-card h3 svg{width:17px;height:17px;color:var(--accent);flex:none}
@@ -662,6 +662,12 @@ textarea.input{height:auto;min-height:92px;padding:12px 13px;line-height:1.6;res
 .cmp-dl dd b{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
 .cmp-dl dd a{border-bottom:1px solid var(--gray-300)}
 .cmp-dl dd a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+.cmp-dl--cols{display:flex;flex-direction:column;margin:0}
+@media (min-width:821px){
+  .cmp-dl--cols{display:grid;grid-template-columns:1.45fr 1fr 1fr;column-gap:30px}
+  .cmp-dl--cols>div{display:block;border-top:0;padding:0}
+  .cmp-dl--cols dt{width:auto;margin-bottom:6px}
+}
 .cmp-addr{font-size:14px !important;font-weight:800 !important;color:var(--ink) !important;line-height:1.5 !important}
 .cmp-map{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
 .cmp-map .btn{padding:0 13px;font-size:12.6px}
@@ -889,8 +895,8 @@ body.modal-open .bbar{transform:translateY(115%)}
     </div>
 
     <div class="drawer-foot">
-      <b>유성시큐리티</b> · 대표 황순현<br>
-      경기도 파주시 풍동길 72-22 · 사업자 정보는 아래 회사소개에서 확인하실 수 있습니다.
+      <b>유성시큐리티</b> · CCTV · 통신 · 보안<br>
+      경기도 고양시 덕양구 향동로 218, C-424호
     </div>
   </aside>
 </div>
@@ -1020,7 +1026,7 @@ body.modal-open .bbar{transform:translateY(115%)}
 
           <div class="field">
             <label for="area">설치 지역 <span class="opt">선택</span></label>
-            <input class="input" type="text" id="area" name="area" autocomplete="address-level2" placeholder="예: 경기 파주시, 인천 서구">
+            <input class="input" type="text" id="area" name="area" autocomplete="address-level2" placeholder="예: 서울 강서구, 경기 고양시">
             <p class="hint">시·군·구까지 적어주시면 방문 가능 여부를 더 정확히 안내드립니다.</p>
           </div>
 
@@ -1848,34 +1854,21 @@ body.modal-open .bbar{transform:translateY(115%)}
     <div class="sec-head sec-head-center reveal">
       <span class="sec-eyebrow">회사소개 · 오시는 길</span>
       <h2>카메라 한 대부터 <em>건물 통신공사</em>까지, 한 팀이 끝까지</h2>
-      <p>유성시큐리티는 파주에 사업장을 두고 전국으로 출장 시공합니다. 대표가 직접 상담하고 현장을 보며, 설치 후 매장 모니터와 휴대폰으로 보는 방법까지 알려드립니다.</p>
+      <p>유성시큐리티는 고양시 덕양구 향동에 사업장을 두고 전국으로 출장 시공합니다. 대표가 직접 상담하고 현장을 보며, 설치 후 매장 모니터와 휴대폰으로 보는 방법까지 알려드립니다.</p>
     </div>
 
     <div class="company-grid reveal">
       <div class="cmp-card">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6l7-3v18"/><path d="M11 21h9V10l-9-4"/><path d="M7 8h1M7 12h1M7 16h1M15 12h1M15 16h1"/></svg>사업자 정보</h3>
-        <p class="cmp-sub">상담·견적·A/S 모두 같은 번호로 연결됩니다.</p>
-        <dl class="cmp-dl">
-          <div><dt>상호</dt><dd><b>유성시큐리티</b></dd></div>
-          <div><dt>대표</dt><dd>황순현</dd></div>
-          <div><dt>대표번호</dt><dd><a href="tel:16666442"><b>1666-6442</b></a></dd></div>
-          <div><dt>문자 상담</dt><dd><a href="sms:01052514062">010-5251-4062</a></dd></div>
-          <div><dt>이메일</dt><dd><a href="mailto:yola09@naver.com">yola09@naver.com</a></dd></div>
-          <div><dt>사업 분야</dt><dd>정보통신공사업 · CCTV공사 · 구내통신공사 · 네트워크 구축</dd></div>
-        </dl>
-      </div>
-
-      <div class="cmp-card">
         <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>오시는 길</h3>
         <p class="cmp-sub">방문 상담은 예약제로 진행합니다.</p>
-        <dl class="cmp-dl">
-          <div><dt>사업장</dt><dd class="cmp-addr">경기도 파주시 풍동길 72-22</dd></div>
+        <dl class="cmp-dl cmp-dl--cols">
+          <div><dt>사업장</dt><dd class="cmp-addr">경기도 고양시 덕양구 향동로 218, C-424호</dd></div>
           <div><dt>상담 시간</dt><dd>평일 09:00–18:00 · 문자는 24시간 접수</dd></div>
           <div><dt>시공 지역</dt><dd>전국 출장 시공 · 현장 방문 견적은 16채널 이상 무료</dd></div>
         </dl>
         <div class="cmp-map">
-          <a class="btn btn-outline btn-sm" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%8C%8C%EC%A3%BC%EC%8B%9C%20%ED%92%8D%EB%8F%99%EA%B8%B8%2072-22" target="_blank" rel="noopener">네이버 지도로 보기</a>
-          <a class="btn btn-outline btn-sm" href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%8C%8C%EC%A3%BC%EC%8B%9C%20%ED%92%8D%EB%8F%99%EA%B8%B8%2072-22" target="_blank" rel="noopener">카카오맵으로 보기</a>
+          <a class="btn btn-outline btn-sm" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B3%A0%EC%96%91%EC%8B%9C%20%EB%8D%95%EC%96%91%EA%B5%AC%20%ED%96%A5%EB%8F%99%EB%A1%9C%20218" target="_blank" rel="noopener">네이버 지도로 보기</a>
+          <a class="btn btn-outline btn-sm" href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B3%A0%EC%96%91%EC%8B%9C%20%EB%8D%95%EC%96%91%EA%B5%AC%20%ED%96%A5%EB%8F%99%EB%A1%9C%20218" target="_blank" rel="noopener">카카오맵으로 보기</a>
         </div>
         <div class="cmp-note">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
@@ -1887,7 +1880,7 @@ body.modal-open .bbar{transform:translateY(115%)}
     <div class="cmp-foot reveal">
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v12H3z"/><path d="M3 11h18M7 15h4"/></svg><span><b>NO MONTHLY</b>월 렌탈료·약정 없는 일시납, 장비는 평생 소유</span></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 7.9 8 9 4.6-1.1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span><b>AFTER CARE</b>설치 후 1년 무상 A/S, 이후 유상 수리 안내</span></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.4 2.5 15.6 0 18M12 3c-2.5 2.4-2.5 15.6 0 18"/></svg><span><b>NATIONWIDE</b>파주·일산·서울·경기부터 전국 출장 시공</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.4 2.5 15.6 0 18M12 3c-2.5 2.4-2.5 15.6 0 18"/></svg><span><b>NATIONWIDE</b>고양·일산·서울·경기부터 전국 출장 시공</span></div>
     </div>
   </div>
 </section>
@@ -1907,8 +1900,8 @@ body.modal-open .bbar{transform:translateY(115%)}
         </a>
         <p class="f-desc">무인매장·가정집·시골집·상가·사무실·아파트·빌라·공장·창고 CCTV 설치와 고장수리, 매장 모니터·휴대폰 앱 연동 안내까지. CCTV와 함께 출입통제·랜공사·구내통신공사·인터폰도 시공합니다. 전화·사진 상담은 무료, 방문 견적은 16채널 이상 무료입니다.</p>
         <p class="f-biz">
-          <b>대표</b> 황순현 · <b>대표번호</b> 1666-6442 · <b>사업장</b> 경기도 파주시 풍동길 72-22<br>
-          <b>이메일</b> yola09@naver.com · <b>사업 분야</b> 정보통신공사업 · CCTV공사 · 구내통신공사 · 네트워크구축
+          <b>유성시큐리티</b> · <b>대표번호</b> 1666-6442 · <b>사업장</b> 경기도 고양시 덕양구 향동로 218, C-424호<br>
+          <b>사업 분야</b> 정보통신공사업 · CCTV공사 · 구내통신공사 · 네트워크구축
         </p>
       </div>
       <nav class="f-links" aria-label="바로가기">
