@@ -1559,6 +1559,204 @@
 
   /* 앵커·스크롤 이동 시 탭 바에 가리지 않게 */
   .panel,#partDetail,.pd-switch{scroll-margin-top:calc(74px + env(safe-area-inset-top,0px))}
+
+  /* ══════════════════════════════════════════════════════════
+     ⚡ v3.6 · 첫 화면 슬림화 + 치이카와 퀵 비서 바 + 임장 체크
+     ══════════════════════════════════════════════════════════ */
+  /* ── 여백 압축 (헤더 · D-Day · 탭 · 복사 칩) ── */
+  body{padding:12px 16px 44px}
+  .header{gap:9px;padding:0 2px}
+  .crown{flex:0 0 auto;width:40px;height:40px;border-radius:12px}
+  .h-eyebrow{font-size:9px;letter-spacing:.14em;margin-bottom:2px}
+  .h-title{font-size:19.5px;letter-spacing:-.5px}
+  .h-title .hh{font-size:16px;vertical-align:1px}
+  .h-sub{font-size:11px;margin-top:2px;gap:4px}
+  .h-badge{padding:5px 9px;font-size:10.5px;gap:4px}
+  .hdr-bar{margin:6px 2px 0;gap:6px}
+  .ver-badge{font-size:10px;padding:2px 6px}
+  .hdr-stamp{font-size:10px}
+  .refresh-btn{font-size:11.5px;min-width:0;min-height:30px;padding:6px 11px}
+  .refresh-btn .ico{font-size:11px}
+  .theme-btn{font-size:11.5px;min-height:30px;padding:6px 11px}
+  .theme-btn .ico{font-size:12px}
+
+  .dday{margin:8px 0 0;padding:9px 11px 8px;border-radius:14px}
+  .dd-top{gap:8px}
+  .dd-ico{width:26px;height:26px;border-radius:8px;font-size:13px}
+  .dd-eyebrow{font-size:8.5px;margin-bottom:0}
+  .dd-label{font-size:12.5px}
+  .dd-sub{font-size:10px;margin-top:1px}
+  .dd-num{font-size:18px;letter-spacing:-.6px}
+  .dd-clock{font-size:10px;margin-top:2px}
+  .dd-strip{margin-top:7px;gap:5px;padding-bottom:0}
+  .dd-chip{font-size:10px;padding:4px 8px;gap:4px}
+
+  .req-bar{margin:7px 0 0;padding:0;background:none;border:0;box-shadow:none;border-radius:0}
+  .req-top{display:none}
+  .req-scroll{gap:5px;padding-bottom:1px}
+  .req-chip{font-size:11px;padding:6px 10px;gap:4px}
+  .chips{gap:6px;margin:0 0 11px}
+  .chip{font-size:11.5px;padding:6px 10px;gap:5px}
+  .req-chip .rq-ico{font-size:12px}
+
+  .tabs{margin:9px -16px;padding:6px 16px;gap:5px}
+  .tab{padding:4px 2px 5px;border-radius:10px;gap:1px}
+  .tab .ico{width:22px;height:22px}
+  .tab-t{font-size:10.5px}
+  .tab-en{font-size:7.5px;letter-spacing:.05em}
+
+  /* ── ⚡ 치이카와 퀵 비서 바 (4칸 1줄 · 약 75px) ── */
+  .qbar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 0}
+  .qk{
+    appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+    padding:7px 3px 8px;border-radius:13px;border:1px solid rgba(236,232,240,.12);
+    background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+    box-shadow:0 6px 16px rgba(0,0,0,.22);
+    transition:transform .16s var(--jelly),border-color .18s,box-shadow .18s
+  }
+  .qk:active{transform:scale(.95)}
+  .qk:focus-visible{outline:2px solid #F29CB8;outline-offset:2px}
+  .qk-ch{display:block;width:36px;height:36px;line-height:0}
+  .qk-ch img{display:block;width:36px;height:36px;object-fit:contain;
+    filter:drop-shadow(0 3px 5px rgba(0,0,0,.45)) saturate(.97)}
+  .qk-t{display:block;margin-top:1px;font-size:10.5px;font-weight:800;color:var(--ink);
+    letter-spacing:-.04em;line-height:1.2;white-space:nowrap}
+  .qk-s{display:block;font-size:8px;font-weight:700;color:var(--muted);letter-spacing:.02em;line-height:1.2;white-space:nowrap}
+  .qk-a{border-color:rgba(242,156,184,.32);background:linear-gradient(180deg,rgba(242,156,184,.20),rgba(242,156,184,.05))}
+  .qk-b{border-color:rgba(140,224,195,.26);background:linear-gradient(180deg,rgba(140,224,195,.16),rgba(140,224,195,.045))}
+  .qk-c{border-color:rgba(245,223,141,.28);background:linear-gradient(180deg,rgba(245,223,141,.17),rgba(245,223,141,.045))}
+  .qk-d{border-color:rgba(201,166,216,.28);background:linear-gradient(180deg,rgba(201,166,216,.18),rgba(201,166,216,.05))}
+  .qk-a .qk-s{color:#F4B8CC}
+  .qk-b .qk-s{color:#8CE0C3}
+  .qk-c .qk-s{color:#F5DF8D}
+  .qk-d .qk-s{color:#D9B7E6}
+  .qk-a .qk-ch img{animation:chiikawa-sway 3.8s ease-in-out infinite}
+  .qk-b .qk-ch img{animation:hachi-bob 2.7s ease-in-out infinite}
+  .qk-c .qk-ch img{animation:usagi-hop 2.9s cubic-bezier(.45,0,.55,1) infinite}
+  .qk-d .qk-ch img{animation:momonga-float 5.2s ease-in-out infinite}
+  .qk.jump .qk-ch img{animation:qk-jump .55s var(--jelly) both}
+  @keyframes qk-jump{
+    0%{transform:translateY(0) scale(1)}
+    30%{transform:translateY(-9px) scale(1.08,.94)}
+    62%{transform:translateY(1px) scale(.96,1.05)}
+    100%{transform:translateY(0) scale(1)}
+  }
+  html:not(.dark) .qk{background:#FFFDFB;border-color:#EAD8DF;box-shadow:0 6px 14px rgba(74,43,56,.06)}
+  html:not(.dark) .qk-a{background:linear-gradient(180deg,#FCEBF1,#FFF9FB);border-color:#F4D6E1}
+  html:not(.dark) .qk-b{background:linear-gradient(180deg,#EAF9F2,#FFFCFB);border-color:#CFEDE0}
+  html:not(.dark) .qk-c{background:linear-gradient(180deg,#FFF8D9,#FFFDF7);border-color:#F0E4B6}
+  html:not(.dark) .qk-d{background:linear-gradient(180deg,#F6EEF9,#FFFCFB);border-color:#E4D5EC}
+  html:not(.dark) .qk-ch img{filter:drop-shadow(0 2px 4px rgba(120,60,85,.18))}
+  html:not(.dark) .qk-a .qk-s{color:#C93164}
+  html:not(.dark) .qk-b .qk-s{color:#1E8E5A}
+  html:not(.dark) .qk-c .qk-s{color:#8A6E12}
+  html:not(.dark) .qk-d .qk-s{color:#7C5A93}
+
+  /* ── 🏠 임장·매물 체크리스트 ── */
+  .visit{margin-top:12px}
+  .visit-toggle{
+    appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;
+    display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:10px 12px;
+    border-radius:12px;border:1px dashed rgba(242,156,184,.42);background:rgba(242,156,184,.08);
+    color:var(--ink);font-size:12.5px;font-weight:800;letter-spacing:-.02em;
+    transition:background .18s,border-color .18s,transform .14s
+  }
+  .visit-toggle:active{transform:scale(.985)}
+  .vt-ico{font-size:14px;line-height:1}
+  .vt-t{flex:1;text-align:left}
+  .vt-n{font-size:11px;font-weight:800;color:#F4B8CC;font-variant-numeric:tabular-nums}
+  .vt-caret{font-size:11px;color:var(--muted);transition:transform .22s}
+  .visit.open .vt-caret{transform:rotate(180deg)}
+  .visit.open .visit-toggle{background:rgba(242,156,184,.14);border-color:rgba(242,156,184,.58)}
+  .visit-body{margin-top:11px}
+  .visit-input,.visit-memo input{
+    appearance:none;-webkit-appearance:none;font-family:inherit;width:100%;
+    padding:11px 12px;border-radius:11px;border:1px solid rgba(236,232,240,.15);
+    background:rgba(255,255,255,.05);color:var(--ink);font-size:13.5px;font-weight:600;
+    letter-spacing:-.01em
+  }
+  .visit-input::placeholder,.visit-memo input::placeholder{color:var(--muted);font-weight:600;font-size:12.5px}
+  .visit-input:focus,.visit-memo input:focus{outline:none;border-color:#F29CB8;box-shadow:0 0 0 3px rgba(242,156,184,.16)}
+  .visit-checks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}
+  .vck{
+    appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;
+    display:flex;align-items:center;gap:6px;padding:9px 10px;border-radius:11px;
+    border:1px solid rgba(236,232,240,.12);background:rgba(255,255,255,.04);
+    color:var(--ink-soft);font-size:12px;font-weight:700;letter-spacing:-.03em;
+    transition:background .16s,border-color .16s,color .16s,transform .14s
+  }
+  .vck:active{transform:scale(.97)}
+  .vc-i{font-size:13px;line-height:1}
+  .vck.on{background:linear-gradient(160deg,rgba(242,156,184,.30),rgba(242,156,184,.10));
+    border-color:rgba(242,156,184,.58);color:#FFF1F6;box-shadow:0 5px 12px rgba(214,107,146,.20)}
+  .visit-memo{display:flex;gap:6px;margin-bottom:10px}
+  .visit-memo input{flex:1;min-width:0}
+  .visit-save{
+    appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;flex:0 0 auto;
+    padding:0 14px;border-radius:11px;border:1px solid #F29CB8;
+    background:linear-gradient(160deg,#F7B9CD,#D96F95);color:#241820;
+    font-size:12.5px;font-weight:800;letter-spacing:-.03em
+  }
+  .visit-save:active{transform:scale(.96)}
+  .vi-item{border:1px solid rgba(236,232,240,.10);background:rgba(255,255,255,.035);
+    border-radius:12px;padding:10px 11px;margin-bottom:7px}
+  .vi-top{display:flex;align-items:baseline;gap:7px}
+  .vi-name{flex:1;min-width:0;font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vi-score{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#8CE0C3;font-variant-numeric:tabular-nums}
+  .vi-memo{font-size:12px;line-height:1.5;color:var(--ink-soft);margin-top:4px;font-weight:500}
+  .vi-tags{font-size:11px;letter-spacing:.08em;margin-top:5px;opacity:.9}
+  .vi-foot{display:flex;align-items:center;gap:6px;margin-top:7px}
+  .vi-date{font-size:10px;font-weight:700;color:var(--muted);margin-right:auto;font-variant-numeric:tabular-nums}
+  .vi-btn{appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;
+    padding:4px 10px;border-radius:999px;border:1px solid rgba(236,232,240,.16);
+    background:transparent;color:var(--ink-soft);font-size:10.5px;font-weight:800}
+  .vi-btn:active{transform:scale(.95)}
+  .vi-btn.del{color:#F4B8CC;border-color:rgba(242,156,184,.30)}
+  .visit-empty{font-size:12px;line-height:1.6;color:var(--muted);font-weight:600;
+    text-align:center;padding:14px 8px}
+  html:not(.dark) .visit-toggle{background:#FCEBF1;border-color:#F0C4D5;color:#3D2731}
+  html:not(.dark) .visit.open .visit-toggle{background:#F9DEE9;border-color:#E84A7F}
+  html:not(.dark) .vt-n{color:#C93164}
+  html:not(.dark) .visit-input,html:not(.dark) .visit-memo input{background:#FFFAF8;border-color:#EAD8DF}
+  html:not(.dark) .visit-input:focus,html:not(.dark) .visit-memo input:focus{
+    border-color:#E84A7F;box-shadow:0 0 0 3px rgba(232,74,127,.10)}
+  html:not(.dark) .vck{background:#FFFCF8;border-color:#EFDDE4;color:#6E525D}
+  html:not(.dark) .vck.on{background:linear-gradient(160deg,#FCEBF1,#FFF7FA);border-color:#E84A7F;color:#B34168}
+  html:not(.dark) .vi-item{background:#FFFCF8;border-color:#F2E3E9}
+  html:not(.dark) .vi-score{color:#1E8E5A}
+  html:not(.dark) .vi-btn{color:#6E525D;border-color:#EAD8DF}
+  html:not(.dark) .vi-btn.del{color:#C93164;border-color:#F4D6E1}
+  .calc-link{appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;
+    padding:8px 11px;border-radius:10px;border:1px dashed rgba(242,156,184,.34);
+    background:rgba(242,156,184,.07);color:#F4B8CC;font-size:11.5px;font-weight:800;letter-spacing:-.02em}
+  .calc-link:active{transform:scale(.985)}
+  html:not(.dark) .calc-link{background:#FCEBF1;border-color:#F0C4D5;color:#C93164}
+  .flash{animation:card-flash 1.35s ease-out}
+  @keyframes card-flash{
+    0%{box-shadow:0 0 0 0 rgba(242,156,184,.85),0 12px 26px rgba(0,0,0,.42)}
+    22%{box-shadow:0 0 0 3px rgba(242,156,184,.75),0 16px 34px rgba(242,156,184,.30)}
+    100%{box-shadow:0 0 0 0 rgba(242,156,184,0),0 12px 26px rgba(0,0,0,.42)}
+  }
+  html:not(.dark) .flash{animation:card-flash-light 1.35s ease-out}
+  @keyframes card-flash-light{
+    0%{box-shadow:0 0 0 0 rgba(232,74,127,.55),0 12px 26px rgba(74,43,56,.055)}
+    22%{box-shadow:0 0 0 3px rgba(232,74,127,.42),0 16px 34px rgba(232,74,127,.18)}
+    100%{box-shadow:0 0 0 0 rgba(232,74,127,0),0 12px 26px rgba(74,43,56,.055)}
+  }
+
+  @media (max-width:380px){
+    .qk-ch,.qk-ch img{width:31px;height:31px}
+    .qk-t{font-size:9.5px}
+    .qk-s{font-size:7.5px}
+    .vck{font-size:11px;padding:8px 9px}
+    .visit-save{font-size:11.5px;padding:0 11px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .qk-ch img{animation:none!important}
+  }
 </style>
 <script>
   /* v3.3 · 저장된 테마가 라이트면 첫 페인트 전에 다크를 해제 (기본값 = 소프트 다크) */
@@ -1592,14 +1790,14 @@
   <header class="header">
     <div class="crown"><img src="icon-192.png?v=5" alt="치이카와" width="54" height="54"></div>
     <div>
-      <div class="h-eyebrow">Princess Office · Chiikawa Club</div>
+      <div class="h-eyebrow">Princess Office · Chiikawa</div>
       <h1 class="h-title">공주님 비서실 <span class="hh">🎀</span></h1>
       <div class="h-sub"><span class="dot"></span>공주님 전용 · 럭키 집사 본부</div>
     </div>
     <div class="h-badge"><span class="dot"></span>가동 중</div>
   </header>
   <div class="hdr-bar">
-    <span class="ver-badge">v3.5</span>
+    <span class="ver-badge">v3.6</span>
     <span class="hdr-stamp" id="hdrStamp"></span>
     <button class="refresh-btn" id="hdrRefresh" type="button" title="최신 내용을 다시 불러옵니다">
       <span class="ico" aria-hidden="true">🔄</span><span class="lbl">새로고침</span>
@@ -1607,49 +1805,6 @@
     <button class="theme-btn" id="themeBtn" type="button" aria-pressed="true" title="눈 편한 다크 / 밝은 라이트 전환">
       <span class="ico" aria-hidden="true">🌙</span><span class="lbl">다크</span>
     </button>
-  </div>
-
-  <!-- 🎀 치이카와 클럽 · 포토카드 무대 (v3.2) -->
-  <section class="hero" id="heroStage" aria-label="치이카와 친구들 포토카드 무대">
-    <div class="hero-top">
-      <span class="hero-eyebrow">Chiikawa Club</span>
-      <span class="hero-vol">Vol. 3.5 · 12.10</span>
-    </div>
-    <div class="hero-stage">
-      <span class="hero-sp s1" aria-hidden="true">✦</span>
-      <span class="hero-sp s2" aria-hidden="true">♡</span>
-      <span class="hero-sp s3" aria-hidden="true">✧</span>
-      <button class="hf hf-chii" type="button" aria-label="치이카와를 톡! 응원 한마디">
-        <span class="hf-idle"><img src="chiikawa-c1.png?v=5" alt="치이카와" width="320" height="320" loading="eager" decoding="async"></span>
-        <span class="hf-shadow"></span>
-      </button>
-      <button class="hf hf-hachi" type="button" aria-label="하치와레를 톡! 응원 한마디">
-        <span class="hf-idle"><img src="chiikawa-c2.png?v=5" alt="하치와레" width="320" height="320" loading="eager" decoding="async"></span>
-        <span class="hf-shadow"></span>
-      </button>
-      <button class="hf hf-usagi" type="button" aria-label="우사기를 톡! 응원 한마디">
-        <span class="hf-idle"><img src="chiikawa-c3.png?v=5" alt="우사기" width="320" height="320" loading="eager" decoding="async"></span>
-        <span class="hf-shadow"></span>
-      </button>
-      <button class="hf hf-momo" type="button" aria-label="모몽가를 톡! 응원 한마디">
-        <span class="hf-idle"><img src="chiikawa-c4.png?v=5" alt="모몽가" width="320" height="320" loading="eager" decoding="async"></span>
-        <span class="hf-shadow"></span>
-      </button>
-    </div>
-    <div class="hero-foot">
-      <span class="hero-cap">Daily cheer for the princess</span>
-      <span class="hero-hint">톡 누르면 인사해요 ♡</span>
-    </div>
-  </section>
-
-  <!-- 🗨️ 친구 응원 말풍선 (누르면 다음 말) -->
-  <div class="friend-bubble" id="friendBubble" role="button" tabindex="0" aria-live="polite">
-    <img class="fb-face" id="fbFace" src="chiikawa-c1.png?v=5" alt="치이카와">
-    <div class="fb-body">
-      <div class="fb-name" id="fbName">치이카와</div>
-      <div class="fb-text" id="fbText">공주님, 오늘도 파이팅이야…! 🎀</div>
-    </div>
-    <span class="fb-more" aria-hidden="true">✦</span>
   </div>
 
   <!-- ⏳ 실시간 D-Day -->
@@ -1693,6 +1848,26 @@
     <button class="tab" data-tab="memo" role="tab" aria-selected="false"><span class="ico"><img src="chiikawa-c1.png?v=5" alt=""></span><span class="tab-t">메모</span><span class="tab-en">Memo</span></button>
   </nav>
 
+  <!-- ⚡ v3.6 · 치이카와 퀵 비서 바 — 누르면 그 방·기능으로 바로 -->
+  <section class="qbar" id="quickBar" aria-label="치이카와 퀵 비서">
+    <button class="qk qk-a" type="button" data-quick="rooms" aria-label="치이카와 · 매물·경매 방 바로 열기">
+      <span class="qk-ch"><img src="chiikawa-c1.png?v=5" alt="" aria-hidden="true" loading="eager" decoding="async"></span>
+      <span class="qk-t">매물·경매</span><span class="qk-s">방 열기</span>
+    </button>
+    <button class="qk qk-b" type="button" data-quick="calc" aria-label="하치와레 · 경매 계산기 바로 열기">
+      <span class="qk-ch"><img src="chiikawa-c2.png?v=5" alt="" aria-hidden="true" loading="eager" decoding="async"></span>
+      <span class="qk-t">경매 계산기</span><span class="qk-s">바로 계산</span>
+    </button>
+    <button class="qk qk-c" type="button" data-quick="gift" aria-label="우사기 · 경품 발표 캘린더 열기">
+      <span class="qk-ch"><img src="chiikawa-c3.png?v=5" alt="" aria-hidden="true" loading="eager" decoding="async"></span>
+      <span class="qk-t">경품 발표</span><span class="qk-s">캘린더</span>
+    </button>
+    <button class="qk qk-d" type="button" data-quick="trip" aria-label="모몽가 · 히로시마 체크리스트 열기">
+      <span class="qk-ch"><img src="chiikawa-c4.png?v=5" alt="" aria-hidden="true" loading="eager" decoding="async"></span>
+      <span class="qk-t">히로시마</span><span class="qk-s">체크리스트</span>
+    </button>
+  </section>
+
   <!-- ══ 오피스 맵 ══ -->
   <section class="panel on" id="panel-map">
     <div class="card has-sticker">
@@ -1707,6 +1882,7 @@
       <span class="chip mint"><span class="dot"></span>15개 단지 354건</span>
       <span class="chip gold">⚖️ 3차 1/20</span>
       <button class="chip" id="chipTrip" type="button">🧳 여행 준비</button>
+      <button class="chip" id="chipVisit" type="button">🏠 임장 체크</button>
     </div>
 
     <div class="omap" aria-label="치이카와 오피스 맵">
@@ -1751,7 +1927,7 @@
     <div class="sheet" id="partDetail"></div>
 
     <!-- 🎟️ 경품 발표 캘린더 -->
-    <div class="card">
+    <div class="card" id="giftCard">
       <span class="pill">🎟️ 경품 발표</span>
       <h2>다음 발표는 12/14(월)</h2>
       <p>응모 21건 · 매일 13:00에 자동 확인해요.</p>
@@ -1768,7 +1944,7 @@
     </div>
 
     <!-- 🏛️ 작전실 · 경매 자금 계산기 -->
-    <div class="card" style="margin-top:12px">
+    <div class="card" id="calcCard" style="margin-top:12px">
       <span class="pill">🏛️ 경매 자금 계산기</span>
       <h2>총자금·부족분까지</h2>
       <p>낙찰가와 내 자본을 넣으면 한 번에 나옵니다.</p>
@@ -1824,6 +2000,38 @@
         <summary><span>자세히 보기</span></summary>
         <div class="pi-c">취득세는 <b>3.4%</b>(3.3~3.5%) 참고치, 등기·부대비는 <b>900만 원</b>으로 잡았습니다. 실제 취득세는 취득가·보유 주택 수에 따라 달라집니다. 보증금은 법원 매각조건(최저가의 10%) 기준이라 <b>기일 2~3일 전</b> 자기앞수표 1장으로 준비하세요.</div>
       </details>
+      <button class="calc-link" id="calcVisitLink" type="button">🏠 임장 체크리스트도 같이 열기 →</button>
+    </div>
+
+    <!-- 🏠 v3.6 · 임장·매물 체크리스트 -->
+    <div class="card visit" id="visitCard">
+      <span class="pill">🏠 임장·매물 체크리스트</span>
+      <h2>집 보러 갔을 때, 6가지만</h2>
+      <p>채광·수압·소음·동선을 원터치로 남기고 한 줄 메모로 마무리해요.</p>
+      <button class="visit-toggle" id="visitToggle" type="button" aria-expanded="false" aria-controls="visitBody">
+        <span class="vt-ico" aria-hidden="true">✏️</span>
+        <span class="vt-t" id="visitToggleTxt">기록 열기</span>
+        <span class="vt-n" id="visitCount">0건</span>
+        <span class="vt-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="visit-body" id="visitBody" hidden>
+        <input class="visit-input" id="visitName" type="text" autocomplete="off"
+               placeholder="단지명·동/층 (예: 샘플단지 105동 8층)" aria-label="단지명과 동·층">
+        <div class="visit-checks" id="visitChecks">
+          <button class="vck" type="button" data-vck="sun" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">☀️</span>채광·향</button>
+          <button class="vck" type="button" data-vck="water" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">🚿</span>수압·배수</button>
+          <button class="vck" type="button" data-vck="noise" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">🔇</span>소음·단열</button>
+          <button class="vck" type="button" data-vck="transit" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">🚇</span>역·출근 동선</button>
+          <button class="vck" type="button" data-vck="repair" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">🔧</span>수리·결로 상태</button>
+          <button class="vck" type="button" data-vck="park" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">🅿️</span>주차·단지 관리</button>
+        </div>
+        <div class="visit-memo">
+          <input id="visitMemo" type="text" autocomplete="off" placeholder="한 줄 메모 (예: 오후 햇살 좋음 · 엘리베이터 대기 짧음)" aria-label="한 줄 메모">
+          <button class="visit-save" id="visitSave" type="button">기록 저장</button>
+        </div>
+        <div class="visit-list" id="visitList"></div>
+        <div class="pd-note">체크·메모는 이 브라우저에만 저장돼요. 다음 임장 때 나란히 비교해 보세요.</div>
+      </div>
     </div>
   </section>
 
@@ -2105,7 +2313,7 @@
     </div>
     <div class="foot-en">Keep calm &amp; stay cute</div>
     <div class="f1">👑 공주님 비서실 · 럭키 수석 집사</div>
-    <div class="f2">v3.5 · 럭키 집사 비서실 · 치이카와 친구들 테마 · 업데이트 2026-12-10 20:20 KST<br>기준 시각 2026-12-10 (목) 07:46<br>등록된 루틴과 오늘 보고만 담았습니다 · 이 기기에만 저장되는 메모 포함</div>
+    <div class="f2">v3.6 · 럭키 집사 비서실 · 치이카와 퀵 비서 · 업데이트 2026-12-10 20:20 KST<br>기준 시각 2026-12-10 (목) 07:46<br>등록된 루틴과 오늘 보고만 담았습니다 · 이 기기에만 저장되는 메모 포함</div>
   </div>
 </div>
 
@@ -3064,6 +3272,270 @@
     ch.textContent = CHARMS[i % CHARMS.length];
     c.appendChild(ch);
   });
+
+
+  /* ══════════ v3.6 · 치이카와 퀵 비서 바 — 누르면 진짜 기능 ══════════ */
+  var calcCard = document.getElementById("calcCard");
+  var giftCard = document.getElementById("giftCard");
+  var visitCardEl = document.getElementById("visitCard");
+
+  function scrollBelowTabs(el, extra) {
+    if (!el) { return; }
+    var off = tabsBar ? tabsBar.getBoundingClientRect().height : 0;
+    var y = (window.pageYOffset || document.documentElement.scrollTop || 0) +
+      el.getBoundingClientRect().top - off - (extra == null ? 8 : extra);
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+  }
+  function flashCard(el) {
+    if (!el) { return; }
+    el.classList.remove("flash");
+    void el.offsetWidth;
+    el.classList.add("flash");
+    setTimeout(function () { el.classList.remove("flash"); }, 1400);
+  }
+  var QUICK_SAY = {
+    rooms: "내가 지켜볼게…! 👀",
+    calc: "계산은 맡겨! 💪",
+    gift: "발표일 세고 있을게! ✨",
+    trip: "하나씩 하자…! 💜"
+  };
+
+  Array.prototype.forEach.call(document.querySelectorAll(".qk"), function (b) {
+    b.addEventListener("click", function () {
+      var key = b.getAttribute("data-quick");
+      twist(b, "jump", 560);
+      var img = b.querySelector("img");
+      if (img) {
+        var r = img.getBoundingClientRect();
+        fxBurst(r.left + r.width / 2, r.top + r.height / 2, 9);
+        if (QUICK_SAY[key]) { fxSay(r.left + r.width / 2, r.top + 2, QUICK_SAY[key]); }
+      }
+      if (key === "rooms") {
+        showTab("map");
+        renderPart("home");
+        setTimeout(function () { scrollBelowTabs(detail, 4); flashCard(detail); }, 80);
+        toast("🏠 매물·경매 방 · 15개 단지 354건 지켜보는 중");
+      } else if (key === "calc") {
+        showTab("map");
+        setTimeout(function () {
+          scrollBelowTabs(calcCard, 4);
+          flashCard(calcCard);
+          var ci = document.getElementById("calcIn");
+          if (ci) { try { ci.focus({ preventScroll: true }); } catch (e) { ci.focus(); } }
+        }, 80);
+        toast("🧮 경매 계산기 · 낙찰가만 넣으면 총자금까지");
+      } else if (key === "gift") {
+        showTab("map");
+        setTimeout(function () { scrollBelowTabs(giftCard, 4); flashCard(giftCard); }, 80);
+        toast("🎁 경품 발표 · 다음 발표 12/14(월) · 21건 응모");
+      } else if (key === "trip") {
+        showTab("map");
+        renderPart("trip");
+        setTimeout(function () {
+          var ck = document.getElementById("tripCk");
+          scrollBelowTabs(ck || detail, 4);
+          flashCard(ck || detail);
+        }, 80);
+        toast("✈️ 히로시마 준비 체크리스트 · 남은 것만 보면 돼요");
+      }
+    });
+  });
+
+  /* ══════════ v3.6 · 임장·매물 체크리스트 (localStorage) ══════════ */
+  var VISIT_KEY = "princess_visit_v1";
+  var VISIT_ITEMS = [
+    { id: "sun", i: "☀️", t: "채광·향" },
+    { id: "water", i: "🚿", t: "수압·배수" },
+    { id: "noise", i: "🔇", t: "소음·단열" },
+    { id: "transit", i: "🚇", t: "역·출근 동선" },
+    { id: "repair", i: "🔧", t: "수리·결로 상태" },
+    { id: "park", i: "🅿️", t: "주차·단지 관리" }
+  ];
+  var visitBody = document.getElementById("visitBody");
+  var visitToggle = document.getElementById("visitToggle");
+  var visitToggleTxt = document.getElementById("visitToggleTxt");
+  var visitCount = document.getElementById("visitCount");
+  var visitName = document.getElementById("visitName");
+  var visitMemo = document.getElementById("visitMemo");
+  var visitSave = document.getElementById("visitSave");
+  var visitList = document.getElementById("visitList");
+
+  function visitRead() {
+    try {
+      var a = JSON.parse(localStorage.getItem(VISIT_KEY));
+      return Array.isArray(a) ? a : [];
+    } catch (e) { return []; }
+  }
+  function visitWrite(a) {
+    try { localStorage.setItem(VISIT_KEY, JSON.stringify(a)); } catch (e) {}
+  }
+  function visitPad(n) { return (n < 10 ? "0" : "") + n; }
+  function visitDate(ts) {
+    var d = new Date(ts || Date.now());
+    return visitPad(d.getMonth() + 1) + "/" + visitPad(d.getDate());
+  }
+  function visitOpen(open) {
+    if (!visitCardEl || !visitBody) { return; }
+    visitCardEl.classList.toggle("open", !!open);
+    visitBody.hidden = !open;
+    if (visitToggle) { visitToggle.setAttribute("aria-expanded", open ? "true" : "false"); }
+    if (visitToggleTxt) { visitToggleTxt.textContent = open ? "기록 접기" : "기록 열기"; }
+  }
+  function visitChecked() {
+    var o = {}, n = 0;
+    Array.prototype.forEach.call(document.querySelectorAll(".vck"), function (b) {
+      var on = b.classList.contains("on");
+      o[b.getAttribute("data-vck")] = on;
+      if (on) { n++; }
+    });
+    return { checks: o, n: n };
+  }
+  function visitClear() {
+    Array.prototype.forEach.call(document.querySelectorAll(".vck"), function (b) {
+      b.classList.remove("on");
+      b.setAttribute("aria-checked", "false");
+    });
+    if (visitName) { visitName.value = ""; }
+    if (visitMemo) { visitMemo.value = ""; }
+  }
+  function visitScore(it) {
+    var n = 0;
+    VISIT_ITEMS.forEach(function (v) { if (it.checks && it.checks[v.id]) { n++; } });
+    return n + "/6 좋음";
+  }
+  function visitTxt(it) {
+    var on = [], off = [];
+    VISIT_ITEMS.forEach(function (v) {
+      if (it.checks && it.checks[v.id]) { on.push(v.i + " " + v.t); } else { off.push(v.i + " " + v.t); }
+    });
+    var lines = ["🏠 임장 기록 · " + it.name, "체크 " + visitScore(it)];
+    if (on.length) { lines.push("✅ " + on.join(" · ")); }
+    if (off.length) { lines.push("⬜ " + off.join(" · ")); }
+    if (it.memo) { lines.push("📝 " + it.memo); }
+    lines.push("기록 " + visitDate(it.at));
+    return lines.join("\n");
+  }
+  function visitRender() {
+    if (!visitList) { return; }
+    var a = visitRead();
+    if (visitCount) { visitCount.textContent = a.length ? a.length + "건" : "0건"; }
+    visitList.innerHTML = "";
+    if (!a.length) {
+      var em = document.createElement("div");
+      em.className = "visit-empty";
+      em.textContent = "아직 기록이 없어요. 임장 갔을 때 6가지만 눌러 두면 다음에 나란히 비교하기 쉬워요.";
+      visitList.appendChild(em);
+      return;
+    }
+    a.forEach(function (it) {
+      var row = document.createElement("div");
+      row.className = "vi-item";
+
+      var top = document.createElement("div");
+      top.className = "vi-top";
+      var nm = document.createElement("span");
+      nm.className = "vi-name";
+      nm.textContent = it.name || "이름 없는 매물";
+      var sc = document.createElement("span");
+      sc.className = "vi-score";
+      sc.textContent = visitScore(it);
+      top.appendChild(nm);
+      top.appendChild(sc);
+      row.appendChild(top);
+
+      if (it.memo) {
+        var me = document.createElement("div");
+        me.className = "vi-memo";
+        me.textContent = it.memo;
+        row.appendChild(me);
+      }
+
+      var tags = document.createElement("div");
+      tags.className = "vi-tags";
+      tags.textContent = VISIT_ITEMS.map(function (v) {
+        return (it.checks && it.checks[v.id]) ? v.i : "·";
+      }).join(" ");
+      row.appendChild(tags);
+
+      var foot = document.createElement("div");
+      foot.className = "vi-foot";
+      var dt = document.createElement("span");
+      dt.className = "vi-date";
+      dt.textContent = visitDate(it.at);
+      var cp = document.createElement("button");
+      cp.type = "button";
+      cp.className = "vi-btn";
+      cp.textContent = "복사";
+      cp.addEventListener("click", function () {
+        copyText(visitTxt(it), "📋 임장 기록 복사 완료 · 피클에 붙여넣어 주세요");
+      });
+      var dl = document.createElement("button");
+      dl.type = "button";
+      dl.className = "vi-btn del";
+      dl.textContent = "삭제";
+      dl.addEventListener("click", function () {
+        visitWrite(visitRead().filter(function (x) { return x.id !== it.id; }));
+        visitRender();
+        toast("🗑️ 임장 기록 한 건을 지웠어요");
+      });
+      foot.appendChild(dt);
+      foot.appendChild(cp);
+      foot.appendChild(dl);
+      row.appendChild(foot);
+
+      visitList.appendChild(row);
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".vck"), function (b) {
+    b.addEventListener("click", function () {
+      var on = !b.classList.contains("on");
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-checked", on ? "true" : "false");
+    });
+  });
+  if (visitToggle) {
+    visitToggle.addEventListener("click", function () {
+      visitOpen(!visitCardEl.classList.contains("open"));
+    });
+  }
+  if (visitSave) {
+    visitSave.addEventListener("click", function () {
+      var nm = (visitName && visitName.value ? visitName.value : "").trim().replace(/\s+/g, " ");
+      var memo = (visitMemo && visitMemo.value ? visitMemo.value : "").trim().replace(/\s+/g, " ");
+      var c = visitChecked();
+      if (!nm && !c.n && !memo) {
+        toast("단지명이나 체크를 먼저 남겨 주세요");
+        if (visitName) { visitName.focus(); }
+        return;
+      }
+      var a = visitRead();
+      a.unshift({ id: "v" + Date.now(), name: nm || "이름 없는 매물", checks: c.checks, memo: memo, at: Date.now() });
+      visitWrite(a.slice(0, 60));
+      visitClear();
+      visitRender();
+      toast("🏠 임장 기록 저장 · " + c.n + "/6 좋음");
+    });
+  }
+  var calcVisitLink = document.getElementById("calcVisitLink");
+  if (calcVisitLink) {
+    calcVisitLink.addEventListener("click", function () {
+      visitOpen(true);
+      setTimeout(function () { scrollBelowTabs(visitCardEl, 8); flashCard(visitCardEl); }, 60);
+      toast("🏠 임장 체크리스트 열었어요 · 6가지만 눌러 보세요");
+    });
+  }
+  var chipVisit = document.getElementById("chipVisit");
+  if (chipVisit) {
+    chipVisit.addEventListener("click", function () {
+      showTab("map");
+      visitOpen(true);
+      setTimeout(function () { scrollBelowTabs(visitCardEl, 8); flashCard(visitCardEl); }, 80);
+      toast("🏠 임장 체크리스트 열었어요");
+    });
+  }
+  visitRender();
+  visitOpen(false);
 
   renderPart("hq");
 })();
