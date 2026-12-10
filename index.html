@@ -2211,14 +2211,17 @@
   function tabsStickyCheck() {
     if (!tabsBar) { return; }
     var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-    tabsBar.classList.toggle("is-stuck", y >= tabsFlowY - tabsStickTop() - 1);
+    /* 흐름상 있어야 할 자리보다 아래로 밀렸거나, 이미 그 자리를 지나쳤으면 붙은 상태 */
+    var expected = tabsFlowY - y;
+    var stuck = (tabsBar.getBoundingClientRect().top > expected + 0.5) || (y >= tabsFlowY - 0.5);
+    tabsBar.classList.toggle("is-stuck", stuck);
   }
 
   function tabsStickTop() {
     if (!tabsBar) { return 0; }
+    if (tabsBar.classList.contains("is-stuck")) { return Math.max(0, tabsBar.getBoundingClientRect().top); }
     var v = parseFloat(window.getComputedStyle(tabsBar).top);
-    if (!isNaN(v)) { return v; }
-    return tabsBar.classList.contains("is-stuck") ? tabsBar.getBoundingClientRect().top : 0;
+    return isNaN(v) ? 0 : v;
   }
 
   tabsMeasure();
