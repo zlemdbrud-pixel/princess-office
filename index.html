@@ -14,6 +14,9 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=5">
 <title>🎀 공주님 비서실 · 럭키 집사 본부</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -553,9 +556,300 @@
     .tab .ico{width:22px;height:22px}
     .foot-friends img{width:27px;height:27px}
   }
+
+  /* ══════════════════════════════════════════════════════
+     🍓 v3.2 · 러블리 뽀짝 — 살아 움직이는 친구들 · 터치 파티클
+     딸기우유 핑크 · 버터 크림 · 연보라 포인트
+     ═══════════════════════════════════════════════════════ */
+  :root{
+    --cute:"Jua","Gowun Dodum",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    --jelly: cubic-bezier(.34,1.56,.64,1);
+  }
+
+  /* ── 배경 · 더 달콤한 파스텔 ── */
+  html{background:#FFF7FB}
+  body{
+    color:#5A3A47;
+    background-color:#FFF8FB;
+    background-image:
+      radial-gradient(circle at 11px 11px, rgba(255,168,203,.32) 2.2px, transparent 2.6px),
+      radial-gradient(circle at 29px 29px, rgba(255,214,150,.30) 1.7px, transparent 2.1px),
+      radial-gradient(ellipse 70% 44% at 8% -6%, rgba(255,205,229,.85), rgba(255,205,229,0) 62%),
+      radial-gradient(ellipse 62% 42% at 104% 8%, rgba(228,214,255,.70), rgba(228,214,255,0) 60%),
+      radial-gradient(ellipse 80% 48% at 50% 106%, rgba(255,241,206,.85), rgba(255,241,206,0) 62%);
+    background-size:36px 36px,36px 36px,100% 100%,100% 100%,100% 100%;
+    background-repeat:repeat,repeat,no-repeat,no-repeat,no-repeat;
+  }
+  .bg-sparkles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .bg-sparkles span{
+    position:absolute;line-height:1;color:#FFB6D2;opacity:.42;
+    text-shadow:0 0 7px rgba(255,190,215,.65);animation:spark-drift 8s ease-in-out infinite
+  }
+  .bg-sparkles span:nth-child(3n){color:#F0D08A}
+  .bg-sparkles span:nth-child(4n){color:#CDB8F5}
+
+  /* ── 뽀짝 포인트 타이포 (제목·말풍선·라벨만 / 본문·숫자는 산세리프 유지) ── */
+  .h-title,.card h2,.sec-label,.hero-tag,.fb-name,.fb-text,.pill,.acc-t,.r-title,.m-title,.memo .mt,.foot .f1{
+    font-family:var(--cute)
+  }
+  .h-title{letter-spacing:-.2px}
+  .h-title .hh{display:inline-block;transform-origin:50% 85%;animation:ribbon-sway 3.2s ease-in-out infinite}
+  .hero-tag{font-size:11px;letter-spacing:0}
+  .fb-name{font-size:11px;letter-spacing:0}
+  .fb-text{font-size:13px;line-height:1.5;letter-spacing:0}
+  .card h2{letter-spacing:-.2px}
+  .sec-label,.pill{letter-spacing:0}
+  .sec-label::after{content:"♡";color:#F58CB6;font-size:10px}
+  .crown{animation:logo-float 4.6s ease-in-out infinite}
+  .crown img{animation:logo-breathe 4.6s ease-in-out infinite}
+
+  /* ── 젤리 · 캔디 광택 버튼/배지 ── */
+  .h-badge{
+    background-image:linear-gradient(180deg,#FFFFFF 0%,#FFF6FA 52%,#FFE9F2 100%);
+    box-shadow:inset 0 2px 0 #fff,inset 0 -3px 7px rgba(232,93,138,.12),0 4px 11px rgba(232,93,138,.13)
+  }
+  .ver-badge{
+    background-image:linear-gradient(180deg,#FFFDF4 0%,#FFF0CE 100%);
+    box-shadow:inset 0 1px 0 #fff,0 2px 5px rgba(200,160,60,.18)
+  }
+  .refresh-btn{
+    background-image:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.15) 48%,rgba(255,255,255,0) 62%),linear-gradient(160deg,#FFFDF2 0%,#FFF1F8 58%,#FFE0EE 100%);
+    box-shadow:inset 0 2px 0 #fff,inset 0 -4px 8px rgba(222,160,90,.16),0 6px 14px rgba(232,93,138,.16)
+  }
+  .dd-chip{
+    background-image:linear-gradient(180deg,#FFFFFF 0%,#FFF8FC 100%);
+    box-shadow:inset 0 1px 0 #fff,0 2px 7px rgba(232,93,138,.07)
+  }
+  .dd-chip.on{
+    background-image:linear-gradient(180deg,rgba(255,255,255,.60) 0%,rgba(255,255,255,.05) 48%,rgba(255,255,255,0) 60%),linear-gradient(160deg,#FFA9C8 0%,#F479A4 52%,#E85D8A 100%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -4px 8px rgba(170,40,90,.22),0 6px 14px rgba(217,78,127,.30)
+  }
+  .tab{
+    background-image:linear-gradient(180deg,#FFFEFA 0%,#FFF6FA 55%,#FFEFF7 100%);
+    transition:transform .34s var(--jelly),box-shadow .24s,background .2s,color .2s
+  }
+  .tab:active{transform:scale(.9,.86)}
+  .tab.on{
+    background-image:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.05) 46%,rgba(255,255,255,0) 60%),linear-gradient(160deg,#FFA6C6 0%,#F479A4 54%,#E85D8A 100%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.85),inset 0 -4px 8px rgba(160,30,85,.22),0 7px 16px rgba(232,93,138,.32)
+  }
+  .tab.jelly{animation:tab-jelly .46s var(--jelly)}
+  .tab.on .ico{animation:tab-hop 2.1s ease-in-out infinite}
+  .note-add button,.note-foot button.primary,.badge.on{
+    background-image:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.04) 48%,rgba(255,255,255,0) 62%),linear-gradient(160deg,#FFA6C6 0%,#F479A4 54%,#E85D8A 100%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 5px 13px rgba(217,78,127,.26)
+  }
+
+  /* ── 레이스 · 스티치 · 와시테이프 디테일 ── */
+  .card{
+    background-image:linear-gradient(180deg,#FFFEFB 0%,#FFF8FC 60%,#FFF1F8 100%);
+    border-color:#FAD3E4;
+    box-shadow:inset 0 2px 0 #fff,0 8px 22px rgba(232,93,138,.10)
+  }
+  .card::after{
+    content:"";position:absolute;inset:5px;border:1.5px dashed rgba(246,168,196,.42);
+    border-radius:19px;pointer-events:none
+  }
+  .card::before{
+    background:repeating-linear-gradient(90deg,#FFC9DC 0 7px,#FFF0C8 7px 14px,#E9DDFF 14px 21px);
+    box-shadow:0 2px 4px rgba(200,140,170,.18)
+  }
+  .sheet,.dday,.friend-bubble{box-shadow:inset 0 2px 0 #fff,0 9px 22px rgba(232,93,138,.14)}
+  .card-charm{
+    position:absolute;right:10px;bottom:6px;font-size:11px;line-height:1;opacity:.7;pointer-events:none;
+    animation:charm-sway 4s ease-in-out infinite
+  }
+  @keyframes charm-sway{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(9deg) scale(1.14)}}
+
+  /* ── 히어로 무대 ── */
+  .hero{
+    position:relative;height:clamp(186px,50vw,240px);margin:15px 0 0;border-radius:30px;overflow:hidden;
+    border:3px solid #fff;
+    background:
+      radial-gradient(ellipse 88% 62% at 50% 116%, #FFF4DE 0%, rgba(255,244,222,0) 62%),
+      radial-gradient(ellipse 60% 52% at 86% -12%, #FFE4F1 0%, rgba(255,228,241,0) 64%),
+      linear-gradient(180deg,#FFF2F9 0%,#FFE9F4 48%,#FFF7EF 100%);
+    box-shadow:0 15px 32px rgba(232,93,138,.20),0 0 0 1.5px #FBD9E6
+  }
+  .hero-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .hero-ground{
+    position:absolute;left:-8%;right:-8%;bottom:-16%;height:48%;border-radius:50% 50% 0 0/60% 60% 0 0;
+    background:radial-gradient(ellipse at 50% 100%,rgba(255,224,238,.95) 0%,rgba(255,238,246,.65) 46%,rgba(255,244,248,0) 74%)
+  }
+  .hero-lace{
+    position:absolute;left:0;right:0;bottom:0;height:14px;pointer-events:none;
+    background:radial-gradient(circle at 9px 14px,#fff 7.5px,rgba(255,255,255,0) 8px);
+    background-size:18px 14px;background-repeat:repeat-x
+  }
+  .cloud{
+    position:absolute;background:#fff;border-radius:999px;opacity:.9;
+    box-shadow:0 10px 20px rgba(215,150,180,.10);animation:cloud-drift 9s ease-in-out infinite
+  }
+  .cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+  .cloud::before{width:58%;height:150%;left:6%;bottom:20%}
+  .cloud::after{width:46%;height:124%;right:4%;bottom:28%}
+  .cloud.k1{width:92px;height:26px;left:-22px;top:21%}
+  .cloud.k2{width:70px;height:20px;right:-16px;top:36%;animation-delay:-3s}
+  .cloud.k3{width:54px;height:16px;left:42%;top:7%;opacity:.7;animation-delay:-6s}
+  .hero-deco{
+    position:absolute;line-height:1;pointer-events:none;animation:deco-bob 4.4s ease-in-out infinite;
+    filter:drop-shadow(0 2px 3px rgba(200,90,130,.18))
+  }
+  .hero-deco.d1{left:12px;top:10px;font-size:14px}
+  .hero-deco.d2{left:30%;top:13%;font-size:13px;color:#F58CB6}
+  .hero-deco.d3{left:7%;top:44%;font-size:12px;color:#E7A6C4}
+  .hero-deco.d4{right:9px;top:43%;font-size:13px;color:#F2C77E;animation-delay:-2.2s}
+  @media (max-width:380px){
+    .hero-tag{font-size:9.5px;padding:4px 8px;top:7px;right:7px}
+    .hero-deco.d1{font-size:12px;left:9px;top:8px}
+  }
+  .hs{
+    position:absolute;line-height:1;color:#FF9FC4;pointer-events:none;
+    text-shadow:0 0 8px rgba(255,180,215,.9);animation:hs-twinkle 3.4s ease-in-out infinite
+  }
+  .hs.y{color:#F3C56F}
+  .hs.l{color:#C7B2F0}
+
+  /* ── 친구 4인방 개별 레이어 ── */
+  .hero-stage{position:absolute;inset:0}
+  .hf{
+    position:absolute;appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;margin:0;
+    cursor:pointer;line-height:0;z-index:3
+  }
+  .hf:focus-visible{outline:2px dashed #E85D8A;outline-offset:4px;border-radius:16px}
+  .hf .hf-idle{display:block;position:relative;z-index:1;transform-origin:50% 94%;will-change:transform}
+  .hero .hf img{width:100%;height:auto;filter:drop-shadow(0 7px 9px rgba(176,86,122,.18));pointer-events:none}
+  .hf-shadow{
+    position:absolute;left:50%;bottom:-3px;width:74%;height:10px;transform:translateX(-50%);
+    border-radius:50%;z-index:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 50%,rgba(190,95,135,.30),rgba(190,95,135,0) 72%)
+  }
+  .hf-chii{left:0;bottom:10%;width:30%;z-index:4}
+  .hf-hachi{left:23.5%;bottom:5%;width:29%;z-index:5}
+  .hf-usagi{left:46.5%;bottom:12%;width:29%;z-index:6}
+  .hf-momo{left:69.5%;bottom:7%;width:30%;z-index:3}
+  .hf-chii .hf-idle{animation:chiikawa-sway 3.8s ease-in-out infinite}
+  .hf-hachi .hf-idle{animation:hachi-bob 2.7s ease-in-out infinite}
+  .hf-usagi .hf-idle{animation:usagi-hop 2.9s cubic-bezier(.45,0,.55,1) infinite}
+  .hf-momo .hf-idle{animation:momonga-float 5.2s ease-in-out infinite}
+  .hf-usagi .hf-shadow{animation:hf-shadow 2.9s ease-in-out infinite}
+  .hf.boing .hf-idle{animation:hero-boing .66s var(--jelly) both}
+  .hero-tag{
+    left:auto;right:8px;bottom:auto;top:8px;padding:5px 10px 5px 9px;z-index:8;pointer-events:none;
+    background:rgba(255,252,248,.94);border:1.5px dashed #F2B7CD;box-shadow:0 3px 9px rgba(160,70,110,.14)
+  }
+
+  /* ── 스티커 · 푸터 모션 ── */
+  .card-sticker{animation:sticker-sway 4.2s ease-in-out infinite;animation-delay:var(--d,0s);transform-origin:50% 60%}
+  .sec-label .mini{animation:mini-sway 3.4s ease-in-out infinite;animation-delay:var(--d,0s);transform-origin:50% 60%}
+  .foot-friends img{animation:foot-wave 2.4s ease-in-out infinite;animation-delay:var(--d,0s);transform-origin:50% 80%}
+  .card-sticker.boing,.foot-friends img.boing{animation:sticker-boing .6s var(--jelly)}
+
+  /* ── 터치 파티클 · 말풍선 팡 ── */
+  .fx-layer{position:fixed;inset:0;z-index:95;pointer-events:none;overflow:hidden}
+  .fx-p{position:fixed;font-size:16px;line-height:1;transform:translate(-50%,-50%);pointer-events:none;will-change:transform,opacity}
+  .fx-ring{
+    position:fixed;width:84px;height:84px;border-radius:50%;border:2px solid rgba(255,150,190,.85);
+    transform:translate(-50%,-50%) scale(.15);opacity:.85;pointer-events:none;
+    animation:fx-ring .62s ease-out forwards
+  }
+  .fx-say{
+    position:fixed;z-index:96;max-width:78vw;white-space:nowrap;pointer-events:none;
+    background:rgba(255,253,250,.97);border:1.5px dashed #F5BFD3;border-radius:999px;padding:5px 11px;
+    font-family:var(--cute);font-size:11.5px;color:#C2456F;box-shadow:0 6px 14px rgba(200,90,130,.22);
+    animation:fx-say 1.5s ease-out forwards
+  }
+
+  /* ── 키프레임 ── */
+  @keyframes ribbon-sway{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(10deg) scale(1.06)}}
+  @keyframes logo-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+  @keyframes logo-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  @keyframes tab-jelly{0%{transform:scale(1)}28%{transform:scale(1.12,.82)}55%{transform:scale(.93,1.07)}80%{transform:scale(1.03,.97)}100%{transform:scale(1)}}
+  @keyframes tab-hop{0%,100%{transform:translateY(0) rotate(-4deg) scale(1)}30%{transform:translateY(-4px) rotate(6deg) scale(1.08)}60%{transform:translateY(0) rotate(-3deg) scale(.98)}}
+  @keyframes spark-drift{0%,100%{transform:translateY(0) rotate(-6deg) scale(.9);opacity:.22}50%{transform:translateY(-14px) rotate(8deg) scale(1.1);opacity:.6}}
+  @keyframes hs-twinkle{0%,100%{opacity:.25;transform:translateY(0) scale(.8) rotate(0)}50%{opacity:.95;transform:translateY(-6px) scale(1.15) rotate(12deg)}}
+  @keyframes cloud-drift{0%,100%{transform:translate(0,0)}50%{transform:translate(8px,-3px)}}
+  @keyframes deco-bob{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-5px) rotate(9deg)}}
+  @keyframes chiikawa-sway{
+    0%,100%{transform:translate(0,0) rotate(-2.4deg) scale(1,1)}
+    25%{transform:translate(-1px,-3px) rotate(0deg) scale(.99,1.01)}
+    50%{transform:translate(0,-5px) rotate(2.6deg) scale(1.01,.99)}
+    75%{transform:translate(1px,-2px) rotate(0deg) scale(1,1)}
+  }
+  @keyframes hachi-bob{
+    0%,100%{transform:translateY(0) rotate(0)}
+    20%{transform:translateY(-3px) rotate(-4deg)}
+    40%{transform:translateY(0) rotate(4deg)}
+    60%{transform:translateY(-3px) rotate(-4deg)}
+    80%{transform:translateY(0) rotate(3deg)}
+  }
+  @keyframes usagi-hop{
+    0%,100%{transform:translateY(0) scale(1,1)}
+    10%{transform:translateY(2px) scale(1.07,.91)}
+    26%{transform:translateY(-15px) scale(.96,1.07) rotate(-4deg)}
+    40%{transform:translateY(0) scale(1.05,.94) rotate(3deg)}
+    52%{transform:translateY(-6px) scale(.99,1.02) rotate(-2deg)}
+    64%{transform:translateY(0) scale(1.02,.98)}
+  }
+  @keyframes momonga-float{
+    0%,100%{transform:translate(0,0) rotate(-3deg)}
+    33%{transform:translate(3px,-8px) rotate(2deg)}
+    66%{transform:translate(-3px,-4px) rotate(-5deg)}
+  }
+  @keyframes hero-boing{
+    0%{transform:scale(1,1) translateY(0)}
+    18%{transform:scale(1.22,.78) translateY(6px)}
+    38%{transform:scale(.88,1.16) translateY(-17px)}
+    58%{transform:scale(1.1,.92) translateY(0)}
+    76%{transform:scale(.97,1.04) translateY(-4px)}
+    100%{transform:scale(1,1) translateY(0)}
+  }
+  @keyframes sticker-sway{0%,100%{transform:rotate(6deg) translateY(0)}50%{transform:rotate(-5deg) translateY(-3px)}}
+  @keyframes sticker-boing{
+    0%{transform:rotate(7deg) scale(1)}
+    20%{transform:rotate(-6deg) scale(1.26,.78)}
+    45%{transform:rotate(10deg) scale(.85,1.2) translateY(-6px)}
+    70%{transform:rotate(3deg) scale(1.08,.95)}
+    100%{transform:rotate(7deg) scale(1)}
+  }
+  @keyframes mini-sway{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(8deg) scale(1.1)}}
+  @keyframes foot-wave{0%,100%{transform:translateY(0) rotate(-3deg)}30%{transform:translateY(-6px) rotate(4deg)}60%{transform:translateY(0) rotate(-2deg)}}
+  @keyframes hf-shadow{0%,100%{transform:translateX(-50%) scale(1);opacity:.55}50%{transform:translateX(-50%) scale(.86);opacity:.35}}
+  @keyframes bubble-pop{
+    0%{opacity:.3;transform:scale(.9) translateY(5px)}
+    55%{opacity:1;transform:scale(1.03) translateY(0)}
+    100%{opacity:1;transform:none}
+  }
+  @keyframes fx-ring{0%{transform:translate(-50%,-50%) scale(.15);opacity:.85}100%{transform:translate(-50%,-50%) scale(1.15);opacity:0}}
+  @keyframes fx-say{
+    0%{opacity:0;transform:translate(-50%,-90%) scale(.7)}
+    18%{opacity:1;transform:translate(-50%,-118%) scale(1.06)}
+    32%{transform:translate(-50%,-112%) scale(1)}
+    75%{opacity:1;transform:translate(-50%,-130%) scale(1)}
+    100%{opacity:0;transform:translate(-50%,-150%) scale(.95)}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .hf .hf-idle,.card-sticker,.sec-label .mini,.foot-friends img,.hero-deco,.hs,.cloud,
+    .bg-sparkles span,.crown,.crown img,.h-title .hh,.tab.on .ico{animation:none!important}
+  }
 </style>
 </head>
 <body>
+<div class="bg-sparkles" aria-hidden="true">
+  <span style="left:5%;top:12%;font-size:13px;animation-delay:-1.2s">✦</span>
+  <span style="left:92%;top:9%;font-size:10px;animation-delay:-3.4s">♡</span>
+  <span style="left:84%;top:26%;font-size:12px;animation-delay:-5.1s">✦</span>
+  <span style="left:3%;top:34%;font-size:10px;animation-delay:-2.2s">♡</span>
+  <span style="left:96%;top:44%;font-size:13px;animation-delay:-6.3s">✦</span>
+  <span style="left:7%;top:53%;font-size:11px;animation-delay:-4.4s">✧</span>
+  <span style="left:90%;top:63%;font-size:10px;animation-delay:-1.8s">♡</span>
+  <span style="left:4%;top:71%;font-size:12px;animation-delay:-5.7s">✦</span>
+  <span style="left:94%;top:80%;font-size:11px;animation-delay:-2.9s">✧</span>
+  <span style="left:8%;top:88%;font-size:10px;animation-delay:-6.9s">♡</span>
+  <span style="left:88%;top:94%;font-size:12px;animation-delay:-3.9s">✦</span>
+  <span style="left:48%;top:6%;font-size:9px;animation-delay:-7.5s">✧</span>
+</div>
 <div class="wrap">
 
   <!-- 헤더 -->
@@ -568,17 +862,51 @@
     <div class="h-badge"><span class="dot"></span>가동 중</div>
   </header>
   <div class="hdr-bar">
-    <span class="ver-badge">v3.1</span>
+    <span class="ver-badge">v3.2</span>
     <span class="hdr-stamp" id="hdrStamp"></span>
     <button class="refresh-btn" id="hdrRefresh" type="button" title="최신 내용을 다시 불러옵니다">
       <span class="ico" aria-hidden="true">🔄</span><span class="lbl">새로고침</span>
     </button>
   </div>
 
-  <!-- 🎀 치이카와 친구들 히어로 -->
-  <div class="hero">
-    <img src="chiikawa-banner.jpg?v=5" alt="나가노 원작 치이카와 친구들(치이카와·하치와레·우사기·몽가)이 핑크빛 무대에 나란히 서 있는 그림" width="1240" height="598" loading="eager" decoding="async">
+  <!-- 🎀 치이카와 친구들 히어로 · 살아 움직이는 4인방 (v3.2) -->
+  <div class="hero" id="heroStage">
+    <div class="hero-sky" aria-hidden="true">
+      <span class="cloud k1"></span>
+      <span class="cloud k2"></span>
+      <span class="cloud k3"></span>
+      <span class="hero-deco d1">🎀</span>
+      <span class="hero-deco d2">♡</span>
+      <span class="hero-deco d3">✿</span>
+      <span class="hero-deco d4">✦</span>
+      <span class="hs" style="left:13%;top:24%;font-size:13px">✦</span>
+      <span class="hs y" style="left:33%;top:8%;font-size:10px;animation-delay:-1.1s">✦</span>
+      <span class="hs" style="left:62%;top:14%;font-size:9px;animation-delay:-2.3s">✦</span>
+      <span class="hs l" style="left:89%;top:60%;font-size:12px;animation-delay:-.6s">✧</span>
+      <span class="hs" style="left:5%;top:58%;font-size:9px;animation-delay:-1.7s">♡</span>
+      <span class="hs y" style="left:45%;top:44%;font-size:8px;animation-delay:-2.8s">✦</span>
+      <span class="hero-ground"></span>
+    </div>
+    <div class="hero-stage">
+      <button class="hf hf-chii" type="button" aria-label="치이카와를 톡! 응원 한마디">
+        <span class="hf-idle"><img src="chiikawa-c1.png?v=5" alt="치이카와" width="320" height="320" loading="eager" decoding="async"></span>
+        <span class="hf-shadow"></span>
+      </button>
+      <button class="hf hf-hachi" type="button" aria-label="하치와레를 톡! 응원 한마디">
+        <span class="hf-idle"><img src="chiikawa-c2.png?v=5" alt="하치와레" width="320" height="320" loading="eager" decoding="async"></span>
+        <span class="hf-shadow"></span>
+      </button>
+      <button class="hf hf-usagi" type="button" aria-label="우사기를 톡! 응원 한마디">
+        <span class="hf-idle"><img src="chiikawa-c3.png?v=5" alt="우사기" width="320" height="320" loading="eager" decoding="async"></span>
+        <span class="hf-shadow"></span>
+      </button>
+      <button class="hf hf-momo" type="button" aria-label="모몽가를 톡! 응원 한마디">
+        <span class="hf-idle"><img src="chiikawa-c4.png?v=5" alt="모몽가" width="320" height="320" loading="eager" decoding="async"></span>
+        <span class="hf-shadow"></span>
+      </button>
+    </div>
     <div class="hero-tag">🎀 치이카와 친구들 응원단 ♡</div>
+    <div class="hero-lace" aria-hidden="true"></div>
   </div>
 
   <!-- 🗨️ 친구 응원 말풍선 (누르면 다음 말) -->
@@ -946,7 +1274,7 @@
       <span class="ff-t">오늘도 함께 ♡✦</span>
     </div>
     <div class="f1">👑 공주님 비서실 · 럭키 수석 집사</div>
-    <div class="f2">v3.1 · 럭키 집사 비서실 · 치이카와 친구들 테마 · 업데이트 2026-12-10 19:00 KST<br>기준 시각 2026-12-10 (목) 07:46<br>실제 등록된 정기 루틴과 오늘의 보고 내역만 담았습니다</div>
+    <div class="f2">v3.2 · 럭키 집사 비서실 · 치이카와 친구들 테마 · 업데이트 2026-12-10 19:40 KST<br>기준 시각 2026-12-10 (목) 07:46<br>실제 등록된 정기 루틴과 오늘의 보고 내역만 담았습니다</div>
   </div>
 </div>
 
@@ -1471,6 +1799,12 @@
     fbBox.style.animation = "none";
     void fbBox.offsetWidth;
     fbBox.style.animation = "pop .28s ease-out";
+    var fbody = fbBox.querySelector(".fb-body");
+    if (fbody) {
+      fbody.style.animation = "none";
+      void fbody.offsetWidth;
+      fbody.style.animation = "bubble-pop .42s cubic-bezier(.34,1.56,.64,1)";
+    }
   }
   function fbNext() {
     var n = fbIdx + 1 + Math.floor(Math.random() * (FRIENDS.length - 1));
@@ -1510,6 +1844,150 @@
   }
   fillDdays();
   setInterval(fillDdays, 30000);
+
+  /* ══════════ v3.2 · 러블리 뽀짝 터치 & 모션 ══════════ */
+  var FRIEND_META = [
+    { name: "치이카와", img: "chiikawa-c1.png?v=5", catch: "아으…! ✨",
+      lines: ["공주님, 톡! 하고 불렀어…? 💖", "오늘도 공주님 편이야…! 🎀", "아으… 간지러워… ✨", "물 마시고 잠깐 쉬어 가… 🍵"] },
+    { name: "하치와레", img: "chiikawa-c2.png?v=5", catch: "어떻게든 돼! 💪",
+      lines: ["우라~! 나 불렀어? 어떻게든 될 거야! 💪", "럭키가 다 챙겨뒀대! 믿어도 돼! 🎀", "공주님, 같이 힘내자! 두근두근! 💗"] },
+    { name: "우사기", img: "chiikawa-c3.png?v=5", catch: "우라~!! 🎉",
+      lines: ["야하~! 우라~!! 오늘도 신난다! 🎉", "우라우라~! 반짝반짝 가자! ✨", "공주님 최고! 우라~! 💖"] },
+    { name: "모몽가", img: "chiikawa-c4.png?v=5", catch: "둥실~ ♡",
+      lines: ["공주님, 둥실둥실 쉬어 가도 괜찮아… 🍓", "체크리스트 하나씩… 같이 해보자… 💜", "하늘에서 공주님을 지켜볼게… ☁️"] }
+  ];
+
+  var FX_LAYER = document.createElement("div");
+  FX_LAYER.className = "fx-layer";
+  FX_LAYER.setAttribute("aria-hidden", "true");
+  document.body.appendChild(FX_LAYER);
+
+  var PARTICLE_CHARS = ["💖", "✨", "🎀", "✧", "♪", "💗", "⭐", "🌸", "♡"];
+
+  function randPick(a) { return a[(Math.random() * a.length) | 0]; }
+  function removeNode(el) { if (el && el.parentNode) { el.parentNode.removeChild(el); } }
+
+  function fxBurst(x, y, n) {
+    var ring = document.createElement("span");
+    ring.className = "fx-ring";
+    ring.style.left = x + "px";
+    ring.style.top = y + "px";
+    FX_LAYER.appendChild(ring);
+    setTimeout(function () { removeNode(ring); }, 700);
+
+    for (var i = 0; i < (n || 10); i++) {
+      (function () {
+        var p = document.createElement("span");
+        p.className = "fx-p";
+        p.textContent = PARTICLE_CHARS[(Math.random() * PARTICLE_CHARS.length) | 0];
+        p.style.left = x + "px";
+        p.style.top = y + "px";
+        p.style.fontSize = (12 + Math.random() * 9).toFixed(1) + "px";
+        FX_LAYER.appendChild(p);
+        var ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.55;
+        var dist = 44 + Math.random() * 74;
+        var dx = Math.round(Math.cos(ang) * dist);
+        var dy = Math.round(Math.sin(ang) * dist);
+        var rot = Math.round((Math.random() * 2 - 1) * 200);
+        var sc = (0.75 + Math.random() * 0.7).toFixed(2);
+        var dur = Math.round(760 + Math.random() * 620);
+        var delay = Math.round(Math.random() * 90);
+        setTimeout(function () { removeNode(p); }, dur + delay + 120);
+        if (!p.animate) { return; }
+        p.animate([
+          { transform: "translate(-50%,-50%) scale(.15) rotate(0deg)", opacity: 0 },
+          { transform: "translate(-50%,-58%) scale(1) rotate(" + Math.round(rot / 3) + "deg)", opacity: 1, offset: 0.2 },
+          { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) scale(" + sc + ") rotate(" + rot + "deg)", opacity: 0 }
+        ], { duration: dur, delay: delay, easing: "cubic-bezier(.18,.72,.32,1)", fill: "forwards" });
+      })();
+    }
+  }
+
+  function fxSay(x, y, text) {
+    var s = document.createElement("span");
+    s.className = "fx-say";
+    s.textContent = text;
+    var vw = window.innerWidth || document.documentElement.clientWidth || 390;
+    var half = text.length * 6.6 + 14;
+    var cx = Math.max(half, Math.min(vw - half, x));
+    s.style.left = cx + "px";
+    s.style.top = Math.max(46, y) + "px";
+    FX_LAYER.appendChild(s);
+    setTimeout(function () { removeNode(s); }, 1560);
+  }
+
+  function twist(el, cls, ms) {
+    if (!el) { return; }
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    setTimeout(function () { el.classList.remove(cls); }, ms);
+  }
+
+  function fbSay(fi) {
+    var m = FRIEND_META[fi];
+    if (!m || !fbBox) { return; }
+    fbFace.src = m.img;
+    fbFace.alt = m.name;
+    fbName.textContent = m.name;
+    fbText.textContent = randPick(m.lines);
+    fbBox.style.animation = "none";
+    void fbBox.offsetWidth;
+    fbBox.style.animation = "pop .3s cubic-bezier(.34,1.56,.64,1)";
+    var body = fbBox.querySelector(".fb-body");
+    if (body) {
+      body.style.animation = "none";
+      void body.offsetWidth;
+      body.style.animation = "bubble-pop .45s cubic-bezier(.34,1.56,.64,1)";
+    }
+    for (var i = 0; i < FRIENDS.length; i++) {
+      if (FRIENDS[i].name === m.name) { fbIdx = i; break; }
+    }
+  }
+
+  function friendOf(img) {
+    var m = /chiikawa-c([1-4])/.exec(img.getAttribute("src") || "");
+    return m ? (parseInt(m[1], 10) - 1) : -1;
+  }
+
+  function tapFriend(host, ev) {
+    var img = host.tagName === "IMG" ? host : host.querySelector("img");
+    if (!img) { return; }
+    var fi = friendOf(img);
+    if (fi < 0) { return; }
+    twist(host, "boing", 700);
+    var r = img.getBoundingClientRect();
+    var x = (ev && ev.clientX) ? ev.clientX : r.left + r.width / 2;
+    var y = (ev && ev.clientY) ? ev.clientY : r.top + r.height / 2;
+    fxBurst(x, y, 11);
+    fxSay(r.left + r.width / 2, r.top + 2, FRIEND_META[fi].catch);
+    fbSay(fi);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".hf, .card-sticker, .foot-friends img"), function (host) {
+    host.style.cursor = "pointer";
+    host.addEventListener("click", function (ev) { tapFriend(host, ev); });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".card-sticker, .sec-label .mini"), function (el, i) {
+    el.style.setProperty("--d", (-(i * 0.43) % 4).toFixed(2) + "s");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".foot-friends img"), function (el, i) {
+    el.style.setProperty("--d", (-(i * 0.22)).toFixed(2) + "s");
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (tb) {
+    tb.addEventListener("click", function () { twist(tb, "jelly", 500); });
+  });
+
+  var CHARMS = ["♡", "🎀", "✿", "✦"];
+  Array.prototype.forEach.call(document.querySelectorAll(".card"), function (c, i) {
+    var ch = document.createElement("span");
+    ch.className = "card-charm";
+    ch.setAttribute("aria-hidden", "true");
+    ch.textContent = CHARMS[i % CHARMS.length];
+    c.appendChild(ch);
+  });
 
   renderPart("hq");
 })();
