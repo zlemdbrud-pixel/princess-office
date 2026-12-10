@@ -8,10 +8,10 @@
 <meta name="apple-mobile-web-app-title" content="공주님 비서실">
 <meta name="description" content="공주님 비서실 · 럭키 수석 집사 본부">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<link rel="manifest" href="manifest.json?v=4.6">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-pink-usagi.png?v=4.6">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-pink-usagi.png?v=4.6">
-<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-pink-usagi.png?v=4.6">
+<link rel="manifest" href="manifest.json?v=4.7">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-pink-usagi.png?v=4.7">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-pink-usagi.png?v=4.7">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-pink-usagi.png?v=4.7">
 <title>🎀 공주님 비서실 · 럭키 집사 본부</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2634,6 +2634,29 @@ html:not(.dark) .pi-k{background:#FCEBF1;border-color:#F0C4D5;color:#C93164}
     background:linear-gradient(160deg,rgba(255,176,203,.90),rgba(255,150,190,.80));
     border-color:rgba(255,184,210,.80);color:#241B21
   }
+
+  /* ══════════════════════════════════════════════════════════
+     🗂️ v4.7 · 상단 탭 3개 (🏰 비서실 · 📝 투두 · 🧰 도구함)
+     투두리스트를 별도 탭으로 분리 — 1줄 3열
+     ══════════════════════════════════════════════════════════ */
+  .tabs{grid-template-columns:repeat(3,1fr);gap:7px;margin:12px -16px;padding:8px 16px}
+  .tab{padding:9px 3px 10px;gap:2px;border-radius:14px;min-width:0}
+  .tab .ico{width:27px;height:27px}
+  .tab .tab-t{white-space:nowrap}
+  .tab-t{font-size:12.5px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+  .tab-en{font-size:7.5px;letter-spacing:.14em}
+
+  /* 투두 탭 패널 — 다른 탭과 같은 여백 리듬 */
+  #panel-todo{padding-bottom:2px}
+
+  @media (max-width:360px){
+    .tabs{gap:5px;padding:7px 12px;margin:10px -12px}
+    .tab{padding:8px 2px 9px;border-radius:12px}
+    .tab .ico{width:24px;height:24px}
+    .tab-t{font-size:11px}
+    .tab-en{font-size:7px;letter-spacing:.1em}
+  }
+
 </style>
 <script>
   /* v3.3 · 저장된 테마가 라이트면 첫 페인트 전에 다크를 해제 (기본값 = 소프트 다크) */
@@ -2665,7 +2688,7 @@ html:not(.dark) .pi-k{background:#FCEBF1;border-color:#F0C4D5;color:#C93164}
 
   <!-- 헤더 -->
   <header class="header">
-    <div class="crown"><img src="assets/usagi-pink.png?v=4.6" alt="핑크 우사기" width="54" height="54"></div>
+    <div class="crown"><img src="assets/usagi-pink.png?v=4.7" alt="핑크 우사기" width="54" height="54"></div>
     <div>
       <div class="h-eyebrow">Princess Office · Chiikawa</div>
       <h1 class="h-title">공주님 비서실 <span class="hh">🎀</span></h1>
@@ -2674,7 +2697,7 @@ html:not(.dark) .pi-k{background:#FCEBF1;border-color:#F0C4D5;color:#C93164}
     <div class="h-badge"><span class="dot"></span>가동 중</div>
   </header>
   <div class="hdr-bar">
-    <span class="ver-badge">v4.6</span>
+    <span class="ver-badge">v4.7</span>
     <span class="hdr-stamp" id="hdrStamp"></span>
     <button class="refresh-btn" id="hdrRefresh" type="button" title="최신 내용을 다시 불러옵니다">
       <span class="ico" aria-hidden="true">🔄</span><span class="lbl">새로고침</span>
@@ -2734,21 +2757,22 @@ html:not(.dark) .pi-k{background:#FCEBF1;border-color:#F0C4D5;color:#C93164}
     </div>
   </section>
 
-  <!-- 탭 (v4.4 · 오피스맵 + 작업실 = 비서실 1탭) -->
+  <!-- 탭 (v4.7 · 비서실 · 투두 · 도구함 = 3탭) -->
   <nav class="tabs" role="tablist">
     <button class="tab on" data-tab="map" role="tab" aria-selected="true"><span class="ico"><img src="chiikawa-c1.png?v=5" alt=""></span><span class="tab-t">비서실</span><span class="tab-en">Office</span></button>
+    <button class="tab" data-tab="todo" role="tab" aria-selected="false"><span class="ico"><img src="chiikawa-c3.png?v=5" alt=""></span><span class="tab-t">투두</span><span class="tab-en">To-do</span></button>
     <button class="tab" data-tab="tools" role="tab" aria-selected="false"><span class="ico"><img src="chiikawa-c4.png?v=5" alt=""></span><span class="tab-t">도구함</span><span class="tab-en">Tools</span></button>
   </nav>
 
-  <!-- ══ v4.6 · 비서실 = 상위 2섹션 (① 내 투두리스트 · ② 분야별 현황) ══ -->
-  <section class="panel on" id="panel-map">
+  <!-- ══ v4.7 · 탭 2 = 📝 투두 (투두리스트 전용) ══ -->
+  <section class="panel" id="panel-todo">
 
-    <!-- ── 상위 섹션 ① 📝 내 투두리스트 — 부동산·경매와 무관한 독립 섹션 ── -->
+    <!-- ── 📝 내 투두리스트 — v4.7에서 전용 탭으로 독립 ── -->
     <section class="sec-block" id="secTodo" aria-labelledby="secTodoH">
       <div class="sec-hd">
-        <div class="sec-top"><span class="sec-no">01</span><span class="sec-k">To-do list</span></div>
+        <div class="sec-top"><span class="sec-k">To-do list · 2종</span></div>
         <h2 class="sec-h" id="secTodoH">📝 내 투두리스트</h2>
-        <p class="sec-sub">해야 할 일 · 결정해야 할 일</p>
+        <p class="sec-sub">해야 할 일 · 결정해야 할 일을 한 탭에서</p>
       </div>
 
       <div class="card tt-card" id="todoCard">
@@ -2784,10 +2808,16 @@ html:not(.dark) .pi-k{background:#FCEBF1;border-color:#F0C4D5;color:#C93164}
       </div>
     </section>
 
-    <!-- ── 상위 섹션 ② 🏰 분야별 현황 — 하위 방 2개 + 고른 방의 상세 ── -->
+  </section>
+
+
+  <!-- ══ v4.7 · 탭 1 = 🏰 비서실 (분야별 현황) ══ -->
+  <section class="panel on" id="panel-map">
+
+    <!-- ── 🏰 분야별 현황 — 하위 방 2개 + 고른 방의 상세 ── -->
     <section class="sec-block" id="secField" aria-labelledby="secFieldH">
       <div class="sec-hd">
-        <div class="sec-top"><span class="sec-no">02</span><span class="sec-k">Field status · Office map</span></div>
+        <div class="sec-top"><span class="sec-k">Field status · Office map</span></div>
         <h2 class="sec-h" id="secFieldH">🏰 분야별 현황</h2>
         <p class="sec-sub">방을 고르면 아래에 그 방의 상세가 펼쳐져요</p>
       </div>
@@ -3034,7 +3064,7 @@ html:not(.dark) .pi-k{background:#FCEBF1;border-color:#F0C4D5;color:#C93164}
     </div>
     <div class="foot-en">Keep calm &amp; stay cute</div>
     <div class="f1">👑 공주님 비서실 · 럭키 수석 집사</div>
-    <div class="f2">v4.6 · 2탭(비서실·도구함) · 투두리스트 · 분야별 현황 2방 · 도구함 3종<br>앱·부동산 동기화 매일 07:00 · 12/10 KST 업데이트<br>등록된 루틴과 오늘 보고만 담았습니다 · 이 기기에만 저장되는 메모 포함</div>
+    <div class="f2">v4.7 · 3탭(비서실·투두·도구함) · 분야별 현황 2방 · 도구함 3종<br>앱·부동산 동기화 매일 07:00 · 12/10 KST 업데이트<br>등록된 루틴과 오늘 보고만 담았습니다 · 이 기기에만 저장되는 메모 포함</div>
   </div>
 </div>
 
@@ -3085,6 +3115,7 @@ html:not(.dark) .pi-k{background:#FCEBF1;border-color:#F0C4D5;color:#C93164}
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
   var panels = {
     map: document.getElementById("panel-map"),
+    todo: document.getElementById("panel-todo"),
     tools: document.getElementById("panel-tools")
   };
 
