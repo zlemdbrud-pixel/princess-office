@@ -1521,6 +1521,44 @@
   .foot{padding-bottom:52px}
   html:not(.dark) .to-top{background:linear-gradient(160deg,#5A3345,#3D2731);color:#FFE3EC;
     border-color:rgba(232,74,127,.35);box-shadow:0 10px 24px rgba(90,51,69,.28),0 0 0 4px rgba(232,74,127,.05)}
+
+  /* ══════════════════════════════════════════════════════════
+     📌 v3.5 · 5탭 바 상단 고정 (sticky) + 탭 이동 스크롤 정리
+     ══════════════════════════════════════════════════════════ */
+  /* iOS Safari는 조상에 overflow:hidden/auto가 있으면 sticky를 풀어버린다 → clip 사용 */
+  html,body{overflow-x:clip}
+
+  /* 탭 아이콘 바는 위에 붙박이, 그 아래 카드만 스크롤 */
+  .tabs{
+    position:sticky;top:env(safe-area-inset-top,0px);z-index:60;isolation:isolate;
+    margin:14px -16px;padding:8px 16px;
+  }
+  /* 붙었을 때만 깔리는 유리 배경 (노치·상태바 영역까지 덮는다) */
+  .tabs::before{
+    content:"";position:absolute;left:0;right:0;bottom:0;
+    top:calc(-1 * env(safe-area-inset-top,0px));z-index:-1;pointer-events:none;
+    background:rgba(24,23,29,.86);
+    -webkit-backdrop-filter:blur(18px) saturate(165%);
+    backdrop-filter:blur(18px) saturate(165%);
+    border-bottom:1px solid rgba(242,156,184,.22);
+    box-shadow:0 14px 30px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.055);
+    opacity:0;transition:opacity .24s ease
+  }
+  html:not(.dark) .tabs::before{
+    background:rgba(255,250,252,.90);
+    border-bottom:1px solid #EED6E0;
+    box-shadow:0 14px 26px rgba(120,60,85,.14),inset 0 1px 0 rgba(255,255,255,.85)
+  }
+  .tabs.is-stuck::before{opacity:1}
+  .tabs.is-stuck .tab{box-shadow:0 5px 12px rgba(0,0,0,.22)}
+  html:not(.dark) .tabs.is-stuck .tab{box-shadow:0 5px 12px rgba(232,93,138,.10)}
+  .tabs.is-stuck .tab.on{box-shadow:0 8px 18px rgba(232,74,127,.30)}
+
+  /* v2.0의 D-Day sticky는 해제 — 위에 붙는 건 탭 바 하나뿐 */
+  .dday{position:static;top:auto;z-index:auto}
+
+  /* 앵커·스크롤 이동 시 탭 바에 가리지 않게 */
+  .panel,#partDetail,.pd-switch{scroll-margin-top:calc(74px + env(safe-area-inset-top,0px))}
 </style>
 <script>
   /* v3.3 · 저장된 테마가 라이트면 첫 페인트 전에 다크를 해제 (기본값 = 소프트 다크) */
@@ -1561,7 +1599,7 @@
     <div class="h-badge"><span class="dot"></span>가동 중</div>
   </header>
   <div class="hdr-bar">
-    <span class="ver-badge">v3.4</span>
+    <span class="ver-badge">v3.5</span>
     <span class="hdr-stamp" id="hdrStamp"></span>
     <button class="refresh-btn" id="hdrRefresh" type="button" title="최신 내용을 다시 불러옵니다">
       <span class="ico" aria-hidden="true">🔄</span><span class="lbl">새로고침</span>
@@ -1575,7 +1613,7 @@
   <section class="hero" id="heroStage" aria-label="치이카와 친구들 포토카드 무대">
     <div class="hero-top">
       <span class="hero-eyebrow">Chiikawa Club</span>
-      <span class="hero-vol">Vol. 3.3 · 12.10</span>
+      <span class="hero-vol">Vol. 3.5 · 12.10</span>
     </div>
     <div class="hero-stage">
       <span class="hero-sp s1" aria-hidden="true">✦</span>
@@ -2067,7 +2105,7 @@
     </div>
     <div class="foot-en">Keep calm &amp; stay cute</div>
     <div class="f1">👑 공주님 비서실 · 럭키 수석 집사</div>
-    <div class="f2">v3.4 · 럭키 집사 비서실 · 치이카와 친구들 테마 · 업데이트 2026-12-10 19:52 KST<br>기준 시각 2026-12-10 (목) 07:46<br>등록된 루틴과 오늘 보고만 담았습니다 · 이 기기에만 저장되는 메모 포함</div>
+    <div class="f2">v3.5 · 럭키 집사 비서실 · 치이카와 친구들 테마 · 업데이트 2026-12-10 20:20 KST<br>기준 시각 2026-12-10 (목) 07:46<br>등록된 루틴과 오늘 보고만 담았습니다 · 이 기기에만 저장되는 메모 포함</div>
   </div>
 </div>
 
@@ -2155,6 +2193,39 @@
     memo: document.getElementById("panel-memo")
   };
 
+  /* ══════════ v3.5 · 탭 바 상단 고정 상태 + 이동 스크롤 ══════════ */
+  var tabsBar = document.querySelector(".tabs");
+  var tabsFlowY = 0;   /* sticky에 영향받지 않는 탭 바의 문서상 위치 */
+
+  /* sticky는 잠깐 풀어서 재고, 다시 붙인다 (offsetTop은 붙은 만큼 밀려 있어 못 쓴다) */
+  function tabsMeasure() {
+    if (!tabsBar) { return; }
+    var prev = tabsBar.style.position;
+    tabsBar.style.position = "static";
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    tabsFlowY = tabsBar.getBoundingClientRect().top + y;
+    tabsBar.style.position = prev;
+    tabsStickyCheck();
+  }
+
+  function tabsStickyCheck() {
+    if (!tabsBar) { return; }
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    tabsBar.classList.toggle("is-stuck", y >= tabsFlowY - tabsStickTop() - 1);
+  }
+
+  function tabsStickTop() {
+    if (!tabsBar) { return 0; }
+    var v = parseFloat(window.getComputedStyle(tabsBar).top);
+    if (!isNaN(v)) { return v; }
+    return tabsBar.classList.contains("is-stuck") ? tabsBar.getBoundingClientRect().top : 0;
+  }
+
+  tabsMeasure();
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(tabsMeasure); }
+  window.addEventListener("resize", tabsMeasure, { passive: true });
+  window.addEventListener("orientationchange", tabsMeasure);
+
   function showTab(key) {
     tabs.forEach(function (t) {
       var on = t.getAttribute("data-tab") === key;
@@ -2164,7 +2235,13 @@
     Object.keys(panels).forEach(function (k) {
       panels[k].classList.toggle("on", k === key);
     });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    /* v3.5 · 이미 밑으로 내려가 있을 때만 탭 바 바로 아래로 맞춘다 (맨 위면 그대로) */
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var target = tabsBar ? Math.max(0, tabsFlowY - tabsStickTop()) : 0;
+    if (y > target + 2) {
+      window.scrollTo({ top: target, behavior: "smooth" });
+    }
+    tabsStickyCheck();
   }
 
   tabs.forEach(function (t) {
@@ -2178,12 +2255,14 @@
     var on = y > 240;
     toTop.classList.toggle("show", on);
     document.body.classList.toggle("totop", on);
+    tabsStickyCheck();
   }
   window.addEventListener("scroll", toTopCheck, { passive: true });
   toTop.addEventListener("click", function () {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
   toTopCheck();
+  tabsStickyCheck();
 
   var badges = Array.prototype.slice.call(document.querySelectorAll(".room, .badge"));
   var detail = document.getElementById("partDetail");
