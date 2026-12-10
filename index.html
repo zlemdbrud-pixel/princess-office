@@ -2220,6 +2220,19 @@
   .cb-a{font-size:10px;font-weight:800;color:var(--rose-deep);letter-spacing:-.01em}
   .cb-n{margin-left:auto;font-size:8.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
 
+  /* 총자산 → 경매계산 자동 반영 줄 */
+  .calc-auto{display:flex;align-items:center;gap:8px;margin:8px 0 2px;padding:9px 10px;
+    border-radius:12px;background:var(--blush);border:1px dashed var(--line)}
+  .ca-txt{flex:1 1 auto;min-width:0;font-size:10.5px;font-weight:700;color:var(--ink-soft);
+    line-height:1.45;letter-spacing:-.02em}
+  .ca-btn{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+    border-radius:999px;padding:6px 9px;font-size:10px;font-weight:800;cursor:pointer;
+    font-family:inherit;white-space:nowrap;box-shadow:0 3px 8px rgba(74,43,56,.06)}
+  html.dark .ca-btn{background:rgba(255,255,255,.07)}
+  .ca-btn.on{background:var(--rose);border-color:var(--rose);color:#fff}
+  html.dark .ca-btn.on{color:#2A1F27}
+  .ca-btn:active{transform:scale(.96)}
+
   /* 퀵 메모 접기 · 규칙 접기 */
   .memo-more>summary,.rules-more>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}
   .memo-more>summary::-webkit-details-marker,.rules-more>summary::-webkit-details-marker{display:none}
