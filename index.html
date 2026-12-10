@@ -2153,6 +2153,81 @@
     .rwd-pre{font-size:9px}
     .bud-fl{flex-basis:54px;font-size:10px}
   }
+
+  /* ══════════════════════════════════════════════════════════
+     ✨ v3.9 · 3탭 · 서울 날씨 · 치이카와 위인 명언
+     ══════════════════════════════════════════════════════════ */
+  /* 3탭: 넓고 시원하게 */
+  .tabs{grid-template-columns:repeat(3,1fr);gap:8px}
+  .tab{padding:7px 4px 8px;gap:2px;border-radius:13px}
+  .tab .ico{width:26px;height:26px}
+  .tab .ico img{width:100%;height:100%;object-fit:contain}
+  .tab-t{font-size:12px;font-weight:700;letter-spacing:-.02em}
+  .tab-en{font-size:8px;letter-spacing:.14em}
+
+  /* 서울 날씨 한 줄 */
+  .wx{width:100%;display:flex;align-items:center;gap:5px;margin:7px 0 0;padding:8px 11px;
+    border-radius:13px;border:1px solid var(--line);background:var(--milk);
+    box-shadow:0 6px 16px rgba(74,43,56,.055);color:var(--ink);font-family:inherit;
+    font-size:10.5px;font-weight:700;letter-spacing:-.03em;cursor:pointer;
+    -webkit-appearance:none;appearance:none;text-align:left;white-space:nowrap;overflow:hidden}
+  .wx:active{transform:scale(.99)}
+  .wx:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+  .wx-ico{font-size:14px;line-height:1;flex:0 0 auto}
+  .wx-city{color:var(--rose-deep);font-weight:800;margin-right:3px}
+  .wx-temp{font-size:14.5px;font-weight:800;letter-spacing:-.04em;margin-right:3px}
+  .wx-desc{color:var(--ink-soft);font-weight:600}
+  .wx-sep{color:var(--line);font-weight:400}
+  .wx-m{color:var(--ink-soft);font-weight:600;font-size:9.5px}
+  .wx-m b{color:var(--ink);font-weight:800}
+  .wx-rain b{color:#4E8FD0}
+  .wx-spin{margin-left:auto;color:var(--muted);font-size:12px;flex:0 0 auto}
+  .wx.busy .wx-spin{animation:wxspin .9s linear infinite}
+  @keyframes wxspin{to{transform:rotate(360deg)}}
+  .wx-detail{display:none;margin:5px 0 0;padding:8px 11px;border-radius:11px;
+    background:var(--blush);border:1px dashed var(--line);font-size:10px;font-weight:600;
+    color:var(--ink-soft);line-height:1.5;letter-spacing:-.01em}
+  .wx-detail.on{display:block}
+  html:not(.dark) .wx{background:#FFFDFB}
+
+  /* 치이카와 한 줄 명언 */
+  .cheer{position:relative;margin:8px 0 0;padding:9px 11px 10px;border-radius:16px;
+    background:var(--milk);border:1px solid var(--line);box-shadow:0 8px 20px rgba(74,43,56,.055)}
+  html:not(.dark) .cheer{background:#FFFDFB}
+  .cheer-row{display:flex;align-items:center;gap:8px}
+  .cheer-lab{flex:1 1 auto;min-width:0;line-height:1.2}
+  .cheer-lab b{display:block;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--rose-deep)}
+  .cheer-lab span{display:block;font-size:8.5px;font-weight:600;color:var(--muted);margin-top:1px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cheer-fs{display:flex;gap:5px;flex:0 0 auto}
+  .cfr{width:32px;height:32px;border-radius:11px;border:1px solid var(--line);background:#fff;
+    padding:1px;cursor:pointer;box-shadow:0 3px 8px rgba(74,43,56,.08);
+    transition:transform .18s var(--jelly),box-shadow .18s,border-color .18s}
+  html.dark .cfr{background:rgba(255,255,255,.06)}
+  .cfr img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+  .cfr:active{transform:scale(.88)}
+  .cfr.jump{animation:cfr-jump .55s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes cfr-jump{0%{transform:none}28%{transform:translateY(-7px) scale(1.09)}
+    62%{transform:translateY(1px) scale(.96)}100%{transform:none}}
+  .cheer-hint{flex:0 0 auto;font-size:8.5px;font-weight:800;color:var(--rose);letter-spacing:.04em}
+  .cheer-bub{max-height:0;opacity:0;overflow:hidden;transition:max-height .4s ease,opacity .28s ease,margin-top .3s ease}
+  .cheer-bub.on{max-height:150px;opacity:1;margin-top:9px}
+  .cb-in{padding:9px 11px 8px;border-radius:12px;
+    background:linear-gradient(160deg,rgba(242,156,184,.15),rgba(245,223,141,.10));
+    border:1px solid rgba(242,156,184,.30)}
+  .cb-t{margin:0;font-size:12.5px;line-height:1.55;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+  .cb-meta{display:flex;align-items:baseline;gap:6px;margin:6px 0 0}
+  .cb-a{font-size:10px;font-weight:800;color:var(--rose-deep);letter-spacing:-.01em}
+  .cb-n{margin-left:auto;font-size:8.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+
+  /* 퀵 메모 접기 · 규칙 접기 */
+  .memo-more>summary,.rules-more>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}
+  .memo-more>summary::-webkit-details-marker,.rules-more>summary::-webkit-details-marker{display:none}
+  .memo-more>summary .pill,.rules-more>summary .pill{margin-bottom:0}
+  .mm-n{margin-left:auto;font-size:10px;font-weight:800;color:var(--muted)}
+  .mm-p{margin:9px 0 10px;font-size:11.5px;color:var(--ink-soft);font-weight:500}
+  .rules-more{margin-bottom:12px;padding:13px 15px}
+  .rules-more[open] .memo{margin-top:9px}
 </style>
 <script>
   /* v3.3 · 저장된 테마가 라이트면 첫 페인트 전에 다크를 해제 (기본값 = 소프트 다크) */
@@ -2193,7 +2268,7 @@
     <div class="h-badge"><span class="dot"></span>가동 중</div>
   </header>
   <div class="hdr-bar">
-    <span class="ver-badge">v3.8</span>
+    <span class="ver-badge">v3.9</span>
     <span class="hdr-stamp" id="hdrStamp"></span>
     <button class="refresh-btn" id="hdrRefresh" type="button" title="최신 내용을 다시 불러옵니다">
       <span class="ico" aria-hidden="true">🔄</span><span class="lbl">새로고침</span>
@@ -2202,6 +2277,19 @@
       <span class="ico" aria-hidden="true">🌙</span><span class="lbl">다크</span>
     </button>
   </div>
+
+  <!-- ☀️ v3.9 · 서울 날씨 (Open-Meteo 실시간) -->
+  <button class="wx" id="wxBar" type="button" aria-label="서울 날씨 · 누르면 새로고침">
+    <span class="wx-ico" id="wxIco" aria-hidden="true">🌤️</span>
+    <span><b class="wx-city">서울</b><b class="wx-temp" id="wxTemp">—</b><span class="wx-desc" id="wxDesc">불러오는 중</span></span>
+    <span class="wx-sep">·</span>
+    <span class="wx-m">체감 <b id="wxFeel">—</b></span>
+    <span class="wx-sep">·</span>
+    <span class="wx-m"><b id="wxMin">—</b>/<b id="wxMax">—</b></span>
+    <span class="wx-m wx-rain">☔ <b id="wxPop">—</b></span>
+    <span class="wx-spin" id="wxSpin" aria-hidden="true">↻</span>
+  </button>
+  <div class="wx-detail" id="wxDetail"></div>
 
   <!-- ⏳ 실시간 D-Day -->
   <div class="dday" id="dday">
@@ -2220,49 +2308,32 @@
     <div class="dd-strip" id="ddStrip"></div>
   </div>
 
-  <!-- 📋 v3.3 · 럭키에게 바로 요청 (탭하면 복사) -->
-  <div class="req-bar" aria-label="럭키에게 바로 요청">
-    <div class="req-top">
-      <span class="req-eyebrow">Quick ask · 럭키에게 한 마디</span>
-      <span class="req-hint">탭하면 복사돼요</span>
+  <!-- 💬 v3.9 · 치이카와 4인방 한 줄 명언 -->
+  <section class="cheer" id="cheer" aria-label="치이카와 한 줄 명언">
+    <div class="cheer-row">
+      <div class="cheer-lab"><b>오늘의 명언</b><span id="cheerCount">불러오는 중…</span></div>
+      <div class="cheer-fs" id="cheerFs">
+        <button class="cfr" type="button" data-ci="0" aria-label="치이카와에게 명언 듣기"><img src="chiikawa-c1.png?v=5" alt="치이카와"></button>
+        <button class="cfr" type="button" data-ci="1" aria-label="하치와레에게 명언 듣기"><img src="chiikawa-c2.png?v=5" alt="하치와레"></button>
+        <button class="cfr" type="button" data-ci="2" aria-label="우사기에게 명언 듣기"><img src="chiikawa-c3.png?v=5" alt="우사기"></button>
+        <button class="cfr" type="button" data-ci="3" aria-label="모몽가에게 명언 듣기"><img src="chiikawa-c4.png?v=5" alt="모몽가"></button>
+      </div>
+      <span class="cheer-hint">톡!</span>
     </div>
-    <div class="req-scroll" id="reqScroll">
-      <button class="req-chip" type="button" data-ask="오늘 새 매물·경매 브리핑 요약해 줘" title="오늘 새 매물·경매 브리핑 요약해 줘"><span class="rq-ico">🏠</span>매물·경매 요약</button>
-      <button class="req-chip" type="button" data-ask="오늘 응모할 무인증 경품 보여 줘" title="오늘 응모할 무인증 경품 보여 줘"><span class="rq-ico">🎁</span>무인증 경품</button>
-      <button class="req-chip" type="button" data-ask="경품 당첨 발표 확인해 줘" title="경품 당첨 발표 확인해 줘"><span class="rq-ico">🎟️</span>당첨 발표 확인</button>
-      <button class="req-chip" type="button" data-ask="히로시마 여행 최신 일정표 정리해 줘" title="히로시마 여행 최신 일정표 정리해 줘"><span class="rq-ico">✈️</span>히로시마 일정표</button>
-      <button class="req-chip" type="button" data-ask="내일 아침 브리핑에 챙길 일 미리 알려 줘" title="내일 아침 브리핑에 챙길 일 미리 알려 줘"><span class="rq-ico">☀️</span>내일 브리핑</button>
+    <div class="cheer-bub" id="cheerBub" aria-live="polite">
+      <div class="cb-in">
+        <p class="cb-t" id="cheerText"></p>
+        <p class="cb-meta"><span class="cb-a" id="cheerAuthor"></span><span class="cb-n" id="cheerNo"></span></p>
+      </div>
     </div>
-  </div>
+  </section>
 
   <!-- 탭 -->
   <nav class="tabs" role="tablist">
     <button class="tab on" data-tab="map" role="tab" aria-selected="true"><span class="ico"><img src="chiikawa-c1.png?v=5" alt=""></span><span class="tab-t">오피스 맵</span><span class="tab-en">Map</span></button>
-    <button class="tab" data-tab="meet" role="tab" aria-selected="false"><span class="ico"><img src="chiikawa-c2.png?v=5" alt=""></span><span class="tab-t">회의실</span><span class="tab-en">Meet</span></button>
     <button class="tab" data-tab="work" role="tab" aria-selected="false"><span class="ico"><img src="chiikawa-c3.png?v=5" alt=""></span><span class="tab-t">작업실</span><span class="tab-en">Work</span></button>
     <button class="tab" data-tab="tools" role="tab" aria-selected="false"><span class="ico"><img src="chiikawa-c4.png?v=5" alt=""></span><span class="tab-t">도구함</span><span class="tab-en">Tools</span></button>
-    <button class="tab" data-tab="memo" role="tab" aria-selected="false"><span class="ico"><img src="chiikawa-c1.png?v=5" alt=""></span><span class="tab-t">메모</span><span class="tab-en">Memo</span></button>
   </nav>
-
-  <!-- ⚡ v3.6 · 치이카와 퀵 비서 바 — 누르면 그 방·기능으로 바로 -->
-  <section class="qbar" id="quickBar" aria-label="치이카와 퀵 비서">
-    <button class="qk qk-a" type="button" data-quick="rooms" aria-label="치이카와 · 매물·경매 방 바로 열기">
-      <span class="qk-ch"><img src="chiikawa-c1.png?v=5" alt="" aria-hidden="true" loading="eager" decoding="async"></span>
-      <span class="qk-t">매물·경매</span><span class="qk-s">방 열기</span>
-    </button>
-    <button class="qk qk-b" type="button" data-quick="calc" aria-label="하치와레 · 경매 계산기 바로 열기">
-      <span class="qk-ch"><img src="chiikawa-c2.png?v=5" alt="" aria-hidden="true" loading="eager" decoding="async"></span>
-      <span class="qk-t">경매 계산기</span><span class="qk-s">바로 계산</span>
-    </button>
-    <button class="qk qk-c" type="button" data-quick="gift" aria-label="우사기 · 경품 발표 캘린더 열기">
-      <span class="qk-ch"><img src="chiikawa-c3.png?v=5" alt="" aria-hidden="true" loading="eager" decoding="async"></span>
-      <span class="qk-t">경품 발표</span><span class="qk-s">캘린더</span>
-    </button>
-    <button class="qk qk-d" type="button" data-quick="trip" aria-label="모몽가 · 히로시마 체크리스트 열기">
-      <span class="qk-ch"><img src="chiikawa-c4.png?v=5" alt="" aria-hidden="true" loading="eager" decoding="async"></span>
-      <span class="qk-t">히로시마</span><span class="qk-s">체크리스트</span>
-    </button>
-  </section>
 
   <!-- ══ 오피스 맵 ══ -->
   <section class="panel on" id="panel-map">
@@ -2279,7 +2350,7 @@
       <span class="chip gold">⚖️ 3차 1/20</span>
       <button class="chip" id="chipTrip" type="button">🧳 여행 준비</button>
       <button class="chip" id="chipVisit" type="button">🏠 임장 체크</button>
-      <button class="chip" id="chipBudget" type="button">🏦 자금 한도</button>
+      <button class="chip" id="chipBudget" type="button">💰 총자산</button>
     </div>
 
     <div class="omap" aria-label="치이카와 오피스 맵">
@@ -2339,13 +2410,13 @@
     </div>
   </section>
 
-  <!-- ══ 회의실 ══ -->
-  <section class="panel" id="panel-meet">
+  <!-- ══ 작업실 (회의실 + 작업실 통합) ══ -->
+  <section class="panel" id="panel-work">
     <div class="card has-sticker">
-      <img class="card-sticker" src="chiikawa-c2.png?v=5" alt="" loading="lazy">
-      <span class="pill">💬 회의실</span>
-      <h2>답만 남은 3건</h2>
-      <p>답 주시면 바로 처리합니다.</p>
+      <img class="card-sticker" src="chiikawa-c3.png?v=5" alt="" loading="lazy">
+      <span class="pill">🛠️ 작업실 · 12/10</span>
+      <h2>결정 3건 · 오늘 완료 3건</h2>
+      <p>답만 주시면 바로 처리하고, 나머지는 알아서 돌아갑니다.</p>
     </div>
 
     <div class="meet-head wait">
@@ -2376,60 +2447,15 @@
     <div class="meet wait">
       <div class="m-top"><span class="m-date">일정표</span><span class="m-tag wait">대기</span></div>
       <div class="m-title">🗺️ 히로시마 일정표 최신본</div>
-      <div class="m-body">보낸 3종은 11/15 기준본</div>
+      <div class="m-body">보낸 3종은 11/15 기준본 · 재발급할까요?</div>
       <details class="more">
         <summary><span>자세히 보기</span></summary>
         <div class="pi-c">1/30 17:30 클리닉 일정이 빠져 있어 최신본 재발급 여부를 여쭙는 중입니다. 원하시면 마크다운·PDF·카톡용 TXT로 다시 뽑습니다.</div>
       </details>
     </div>
 
-    <div class="meet-head done">
-      <span class="mh-t">✅ 최근 완료</span>
-      <span class="mh-n">4건</span>
-    </div>
-
-    <div class="meet done">
-      <div class="m-top"><span class="m-date">12/10</span><span class="m-tag">완료</span></div>
-      <div class="m-title">🏠 15개 단지 매물 보고</div>
-      <div class="m-body">354건(-4) · 신규·인하·실거래 각 1건</div>
-    </div>
-
-    <div class="meet done">
-      <div class="m-top"><span class="m-date">12/09</span><span class="m-tag">완료</span></div>
-      <div class="m-title">⚖️ 경매 2건 결과</div>
-      <div class="m-body">개봉 상우 6억 7,199만 낙찰 · 동작상떼빌 유찰</div>
-    </div>
-
-    <div class="meet done">
-      <div class="m-top"><span class="m-date">12/08</span><span class="m-tag">완료</span></div>
-      <div class="m-title">🎁 경품 21건 응모 완료</div>
-      <div class="m-body">Q1~Q21 · 제외 13건</div>
-    </div>
-
-    <div class="meet done">
-      <div class="m-top"><span class="m-date">12/08</span><span class="m-tag">완료</span></div>
-      <div class="m-title">🗺️ 히로시마 일정표 3종 전달</div>
-      <div class="m-body">MD · PDF · 카톡 TXT</div>
-    </div>
-  </section>
-
-  <!-- ══ 작업실 (구 작업실 + 비서현황 통합) ══ -->
-  <section class="panel" id="panel-work">
-    <div class="card has-sticker">
-      <img class="card-sticker" src="chiikawa-c3.png?v=5" alt="" loading="lazy">
-      <span class="pill">📋 작업실 · 12/10</span>
-      <h2>오늘 완료 3건 · 루틴 10건</h2>
-      <p>알아서 돌아가고 결과만 보고합니다.</p>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><div class="n">10<small>건</small></div><div class="l">루틴·예약</div></div>
-      <div class="stat"><div class="n">3<small>건</small></div><div class="l">오늘 완료</div></div>
-      <div class="stat"><div class="n">3<small>건</small></div><div class="l">결정 대기</div></div>
-    </div>
-
     <div class="card">
-      <span class="sec-label"><img class="mini" src="chiikawa-c4.png?v=5" alt="" loading="lazy">오늘 마친 일</span>
+      <span class="sec-label"><img class="mini" src="chiikawa-c4.png?v=5" alt="" loading="lazy">오늘 한 일 <span class="cnt">3건</span></span>
       <ul class="mini-list">
         <li><span class="ml-d">05:53</span><span class="ml-t">아침 브리핑 · 메일 1건 · 일정 0건</span></li>
         <li><span class="ml-d">07:35</span><span class="ml-t">강서 소식 · 스케이트장 <b>12/14 예약</b></span></li>
@@ -2523,24 +2549,55 @@
       </details>
     </div>
 
-    <div class="card">
-      <span class="pill">📊 자산·생활</span>
-      <h2>한도·적립 요약</h2>
-      <ul class="mini-list">
-        <li><span class="ml-d">한도</span><span class="ml-t">매수 <b>10.0~10.5억</b> · 12억 초과 시 생애최초 감면 상실</span></li>
-        <li><span class="ml-d">매일</span><span class="ml-t">09:30 출석체크 · ISA 정액 적립</span></li>
-        <li><span class="ml-d">12/14</span><span class="ml-t">마곡 스케이트장 10:00 예약</span></li>
-      </ul>
-      <button class="calc-link" id="workToolLink" type="button">🏦 도구함에서 자금 한도 계산하기 →</button>
+    <div class="card" id="todoCard">
+      <span class="pill">✅ 오늘의 할 일</span>
+      <h2>톡톡 체크하고 지워요</h2>
+      <div class="note-add">
+        <input id="todoInput" type="text" maxlength="120" autocomplete="off" placeholder="예) 은행에서 수표 받기" aria-label="할 일 입력">
+        <button type="button" id="todoAdd">추가</button>
+      </div>
+      <div class="todo-head">
+        <span class="th-t">진행</span>
+        <span class="th-n" id="todoCount">0 / 0</span>
+      </div>
+      <div class="prog" style="margin-bottom:10px"><i id="todoProg" style="width:0%"></i></div>
+      <div id="todoList"></div>
+      <div class="note-foot">
+        <button type="button" id="todoClearDone">완료 지우기</button>
+      </div>
     </div>
+
+    <div class="card" id="noteCard">
+      <details class="memo-more">
+        <summary><span class="pill">🗒️ 퀵 메모 · 럭키에게 시킬 일</span><span class="mm-n" id="noteMoreN">0</span></summary>
+        <p class="mm-p">한 줄로 적고 복사해 피클 채팅에 붙여넣으면 끝.</p>
+        <div class="note-add">
+          <input id="noteInput" type="text" maxlength="120" autocomplete="off" placeholder="예) 내일 우산 챙겨줘" aria-label="메모 입력">
+          <button type="button" id="noteAdd">추가</button>
+        </div>
+        <div id="noteList"></div>
+        <div class="note-foot">
+          <button type="button" class="primary" id="noteCopy">📋 문구 복사</button>
+          <button type="button" id="noteClearDone">완료 지우기</button>
+        </div>
+      </details>
+    </div>
+
+    <details class="card rules-more">
+      <summary><span class="pill">📌 기억할 규칙 4가지</span></summary>
+      <div class="memo"><div class="mi">🎩</div><div><div class="mt">말투 · 수석 집사</div><div class="mb">호칭은 <b>공주님</b>, 사극체는 쓰지 않습니다.</div></div></div>
+      <div class="memo"><div class="mi">⏰</div><div><div class="mt">07:30 매물·경매 분리</div><div class="mb">두 보고를 <b>각각 따로</b> 보냅니다.</div></div></div>
+      <div class="memo"><div class="mi">☀️</div><div><div class="mt">아침 브리핑에 타임트리</div><div class="mb">1주일 일정을 함께 확인합니다.</div></div></div>
+      <div class="memo"><div class="mi">🔒</div><div><div class="mt">개인정보 보호</div><div class="mb">통화·문자·메일은 <b>승인 후에만</b>.</div></div></div>
+    </details>
   </section>
 
-  <!-- ══ 도구함 (구 비서현황 자리) ══ -->
+  <!-- ══ 도구함 ══ -->
   <section class="panel" id="panel-tools">
     <div class="tool-cap">🧰 도구함 · 고친 값은 바로 저장돼요</div>
 
     <div class="tool-chips" role="tablist" aria-label="도구 선택">
-      <button class="tchip on" type="button" data-tool="bud" role="tab" aria-selected="true">🏦 자금한도</button>
+      <button class="tchip on" type="button" data-tool="bud" role="tab" aria-selected="true">💰 총자산</button>
       <button class="tchip" type="button" data-tool="calc" role="tab" aria-selected="false">🧮 경매계산</button>
       <button class="tchip" type="button" data-tool="visit" role="tab" aria-selected="false">🏠 임장체크</button>
       <button class="tchip" type="button" data-tool="rwd" role="tab" aria-selected="false">🎁 짠테크</button>
@@ -2550,9 +2607,9 @@
     <div class="tool-pane on" data-tool="bud">
     <!-- 🏦 v3.7 · 자산 현황 관리 + 매수 자금 한도 게이지 -->
     <div class="card bud" id="budCard">
-      <span class="pill">🏦 자산 현황 · 매수 한도</span>
-      <h2>얼마까지 살 수 있나</h2>
-      <p>엑셀 자산 항목 11개 틀에 금액을 채워 두었습니다. 고치는 즉시 저장되고 한도까지 바로 다시 계산됩니다.</p>
+      <span class="pill">💰 총자산</span>
+      <h2>내 자산과 매수 한도</h2>
+      <p>항목 금액을 고치면 <b>경매계산</b>의 내 자본에 그대로 반영돼요. 저장은 자동입니다.</p>
 
       <div class="bud-sum">
         <div class="bud-sb own">
@@ -2627,14 +2684,18 @@
     <div class="card" id="calcCard">
       <span class="pill">🏛️ 경매 자금 계산기</span>
       <h2>총자금·부족분까지</h2>
-      <p>낙찰가와 내 자본을 넣으면 한 번에 나옵니다.</p>
+      <p>낙찰가만 넣으면 <b>총자산</b> 기준으로 부족분·여유가 바로 나옵니다.</p>
       <div class="calc-in">
         <input id="calcIn" type="text" inputmode="decimal" autocomplete="off" placeholder="낙찰가 (예: 8.9)" aria-label="낙찰가 억원">
         <span class="unit">억원</span>
       </div>
       <div class="calc-in cap">
-        <input id="calcCap" type="text" inputmode="decimal" autocomplete="off" placeholder="내 자본 (선택)" aria-label="내 자본 억원">
+        <input id="calcCap" type="text" inputmode="decimal" autocomplete="off" placeholder="총자산 자동" aria-label="내 자본 억원">
         <span class="unit">억원</span>
+      </div>
+      <div class="calc-auto">
+        <span class="ca-txt" id="calcAutoTxt">💰 총자산에서 자동 반영</span>
+        <button class="ca-btn" id="calcLoadBud" type="button">↺ 총자산 불러오기</button>
       </div>
       <div class="quick">
         <button type="button" class="preset" data-preset="9.5">9.5억</button>
@@ -2831,74 +2892,6 @@
 
   </section>
 
-  <!-- ══ 메모 ══ -->
-  <section class="panel" id="panel-memo">
-    <div class="card has-sticker">
-      <img class="card-sticker" src="chiikawa-c1.png?v=5" alt="" loading="lazy">
-      <span class="pill">📝 메모</span>
-      <h2>할 일 · 메모 · 기억할 것</h2>
-      <p>체크와 메모는 이 아이폰에만 저장됩니다.</p>
-    </div>
-
-    <div class="card" id="tripCard">
-      <div id="tripMount"></div>
-    </div>
-
-    <div class="card">
-      <span class="pill">✅ 오늘의 할 일</span>
-      <h2>톡톡 체크하고 지워요</h2>
-      <p>한 줄로 적고 체크하면 끝.</p>
-      <div class="note-add">
-        <input id="todoInput" type="text" maxlength="120" autocomplete="off" placeholder="예) 은행에서 수표 받기" aria-label="할 일 입력">
-        <button type="button" id="todoAdd">추가</button>
-      </div>
-      <div class="todo-head">
-        <span class="th-t">진행</span>
-        <span class="th-n" id="todoCount">0 / 0</span>
-      </div>
-      <div class="prog" style="margin-bottom:10px"><i id="todoProg" style="width:0%"></i></div>
-      <div id="todoList"></div>
-      <div class="note-foot">
-        <button type="button" id="todoClearDone">완료 지우기</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <span class="pill">📝 퀵 메모</span>
-      <h2>럭키에게 시킬 일</h2>
-      <p>복사해서 피클 채팅에 붙여넣으면 끝.</p>
-      <div class="note-add">
-        <input id="noteInput" type="text" maxlength="120" autocomplete="off" placeholder="예) 내일 우산 챙겨줘" aria-label="메모 입력">
-        <button type="button" id="noteAdd">추가</button>
-      </div>
-      <div id="noteList"></div>
-      <div class="note-foot">
-        <button type="button" class="primary" id="noteCopy">📋 문구 복사</button>
-        <button type="button" id="noteClearDone">완료 지우기</button>
-      </div>
-    </div>
-
-    <div class="memo"><div class="mi">🎩</div><div>
-      <div class="mt">말투 · 수석 집사</div>
-      <div class="mb">호칭은 <b>공주님</b>, 사극체는 쓰지 않습니다.</div>
-    </div></div>
-
-    <div class="memo"><div class="mi">⏰</div><div>
-      <div class="mt">07:30 매물·경매 분리</div>
-      <div class="mb">두 보고를 <b>각각 따로</b> 보냅니다.</div>
-    </div></div>
-
-    <div class="memo"><div class="mi">☀️</div><div>
-      <div class="mt">아침 브리핑에 타임트리</div>
-      <div class="mb">1주일 일정을 함께 확인합니다.</div>
-    </div></div>
-
-    <div class="memo"><div class="mi">🔒</div><div>
-      <div class="mt">개인정보 보호</div>
-      <div class="mb">통화·문자·메일은 <b>승인 후에만</b>.</div>
-    </div></div>
-  </section>
-
   <div class="foot">
     <div class="foot-friends">
       <img src="chiikawa-c1.png?v=5" alt="치이카와" loading="lazy">
@@ -2909,7 +2902,7 @@
     </div>
     <div class="foot-en">Keep calm &amp; stay cute</div>
     <div class="f1">👑 공주님 비서실 · 럭키 수석 집사</div>
-    <div class="f2">v3.8 · 럭키 집사 비서실 · 도구함 5종 · 자산 11개 항목 틀 · 기념일 계산기 · 업데이트 2026-12-10 KST<br>기준 시각 2026-12-10 (목) 21:44<br>등록된 루틴과 오늘 보고만 담았습니다 · 이 기기에만 저장되는 메모 포함</div>
+    <div class="f2">v3.9 · 럭키 집사 비서실 · 3탭(맵·작업실·도구함) · 총자산 연동 · 위인 명언 2,041개 · 서울 날씨<br>앱·부동산 동기화 매일 07:00 · 업데이트 2026-12-10 KST<br>등록된 루틴과 오늘 보고만 담았습니다 · 이 기기에만 저장되는 메모 포함</div>
   </div>
 </div>
 
@@ -3002,10 +2995,8 @@
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
   var panels = {
     map: document.getElementById("panel-map"),
-    meet: document.getElementById("panel-meet"),
     work: document.getElementById("panel-work"),
-    tools: document.getElementById("panel-tools"),
-    memo: document.getElementById("panel-memo")
+    tools: document.getElementById("panel-tools")
   };
 
   /* ══════════ v3.5 · 탭 바 상단 고정 상태 + 이동 스크롤 ══════════ */
@@ -3115,20 +3106,12 @@
     });
     html += "</ul>";
     if (p.note) { html += '<div class="pd-note">' + p.note + "</div>"; }
-    if (key === "trip") {
-      html += '<button class="calc-link" id="tripGoMemo" type="button">🧳 준비 체크리스트 열기 →</button>';
-    }
+    if (key === "trip") { html += tripHTML(); }
     detail.innerHTML = html;
     if (key === "trip") {
-      var tgm = document.getElementById("tripGoMemo");
-      if (tgm) {
-        tgm.addEventListener("click", function () {
-          popClose();
-          showTab("memo");
-          setTimeout(function () { scrollBelowTabs(tripCardEl, 8); flashCard(tripCardEl); }, 220);
-          toast("🧳 메모 탭 · 히로시마 준비 체크리스트");
-        });
-      }
+      var tkc = document.getElementById("tripCk");
+      if (tkc) { tkc.style.marginTop = "10px"; tkc.style.paddingTop = "10px"; }
+      bindTrip();
     }
     Array.prototype.forEach.call(detail.querySelectorAll(".pd-switch button"), function (b) {
       b.addEventListener("click", function () { renderPart(b.getAttribute("data-go")); });
@@ -3261,6 +3244,13 @@
     return (isFinite(v) && v > 0) ? v : 0;
   }
 
+  function calcAutoGross() {
+    try {
+      if (!ast || !ast.items || !ast.items.length) { return 0; }
+      return astCalc().gross;
+    } catch (e) { return 0; }
+  }
+
   function calcRender() {
     var v = numOf(calcIn);
     if (!v) {
@@ -3280,7 +3270,9 @@
     res20.textContent = wonStr(won * 0.2);
     resTotal.textContent = wonStr(total);
 
-    var cap = numOf(calcCap);
+    /* v3.9 · 직접 입력이 없으면 도구함 ‘총자산’을 그대로 쓴다 */
+    var typed = numOf(calcCap);
+    var cap = typed || calcAutoGross();
     if (cap) {
       var gap = cap * 100000000 - total;
       resGap.textContent = (gap >= 0 ? "여유 " : "부족 ") + wonStr(Math.abs(gap));
@@ -3289,6 +3281,36 @@
       resGap.textContent = "—";
       resGap.className = "cr-v";
     }
+  }
+
+  function calcSyncAuto() {
+    var g = calcAutoGross();
+    var own = 0, loan = 0;
+    try {
+      ast.items.forEach(function (it) { if (it.kind === "loan") { loan += it.amt; } else { own += it.amt; } });
+    } catch (e) {}
+    if (calcCap) { calcCap.placeholder = g ? ("자동 " + astStr(g) + "억") : "총자산 자동"; }
+    var txt = document.getElementById("calcAutoTxt");
+    if (txt) {
+      txt.textContent = g
+        ? "💰 총자산 자동 반영 · 자기자본 " + astStr(own) + "억 + 대출 " + astStr(loan) + "억 = " + astStr(g) + "억"
+        : "💰 총자산 항목을 채우면 자동 반영됩니다";
+    }
+    var btn = document.getElementById("calcLoadBud");
+    if (btn) { btn.classList.toggle("on", numOf(calcCap) > 0); }
+    calcRender();
+  }
+
+  var calcLoadBtn = document.getElementById("calcLoadBud");
+  if (calcLoadBtn) {
+    calcLoadBtn.addEventListener("click", function () {
+      var g = calcAutoGross();
+      if (!g) { toast("💰 도구함 총자산에 금액을 먼저 채워 주세요"); return; }
+      calcCap.value = astStr(g);
+      calcRender();
+      calcSyncAuto();
+      toast("💰 총자산 " + astStr(g) + "억을 불러왔어요 · 고쳐서 시뮬레이션해 보세요");
+    });
   }
 
   calcIn.addEventListener("input", calcRender);
@@ -3383,9 +3405,10 @@
   }
 
   document.getElementById("chipTrip").addEventListener("click", function () {
-    showTab("memo");
-    setTimeout(function () { scrollBelowTabs(tripCardEl, 8); flashCard(tripCardEl); }, 200);
-    toast("🧳 메모 탭 · 히로시마 준비 체크리스트");
+    showTab("map");
+    renderPart("trip");
+    popOpen();
+    toast("🧳 히로시마 준비 · 체크리스트");
   });
 
   /* ══════════ v2.0 · 퀵 메모 & 럭키에게 시킬 일 ══════════ */
@@ -3405,6 +3428,8 @@
 
   function notesRender() {
     var a = notesRead();
+    var nn = document.getElementById("noteMoreN");
+    if (nn) { nn.textContent = a.filter(function (x) { return !x.done; }).length + "건"; }
     noteList.innerHTML = "";
     if (!a.length) {
       var em = document.createElement("div");
@@ -3542,18 +3567,6 @@
   }
 
   notesRender();
-
-  /* ══════════ v3.3 · 럭키에게 바로 요청 (복사) ══════════ */
-  var reqScroll = document.getElementById("reqScroll");
-  if (reqScroll) {
-    Array.prototype.forEach.call(reqScroll.querySelectorAll(".req-chip"), function (b) {
-      b.addEventListener("click", function () {
-        var txt = b.getAttribute("data-ask") || b.textContent.trim();
-        copyText(txt, "📋 복사 완료! 피클 채팅에 붙여넣어 주세요");
-        twist(b, "boing", 500);
-      });
-    });
-  }
 
   /* ══════════ v3.3 · 다크 / 라이트 전환 ══════════ */
   var THEME_KEY = "princess_theme";
@@ -3899,8 +3912,6 @@
 
 
   /* ══════════ v3.6 · 치이카와 퀵 비서 바 — 누르면 진짜 기능 ══════════ */
-  var calcCard = document.getElementById("calcCard");
-  var giftCard = document.getElementById("giftCard");
   var visitCardEl = document.getElementById("visitCard");
 
   function scrollBelowTabs(el, extra) {
@@ -3917,42 +3928,6 @@
     el.classList.add("flash");
     setTimeout(function () { el.classList.remove("flash"); }, 1400);
   }
-  var QUICK_SAY = {
-    rooms: "내가 지켜볼게…! 👀",
-    calc: "계산은 맡겨! 💪",
-    gift: "발표일 세고 있을게! ✨",
-    trip: "하나씩 하자…! 💜"
-  };
-
-  Array.prototype.forEach.call(document.querySelectorAll(".qk"), function (b) {
-    b.addEventListener("click", function () {
-      var key = b.getAttribute("data-quick");
-      twist(b, "jump", 560);
-      var img = b.querySelector("img");
-      if (img) {
-        var r = img.getBoundingClientRect();
-        fxBurst(r.left + r.width / 2, r.top + r.height / 2, 9);
-        if (QUICK_SAY[key]) { fxSay(r.left + r.width / 2, r.top + 2, QUICK_SAY[key]); }
-      }
-      if (key === "rooms") {
-        showTab("map");
-        renderPart("home");
-        popOpen();
-        toast("🏠 부동산·경매 방 · 15개 단지 354건");
-      } else if (key === "calc") {
-        showTab("tools");
-        showTool("calc");
-        toast("🧮 도구함 · 경매 계산기");
-      } else if (key === "gift") {
-        popShow(giftPopHTML());
-        toast("🎟️ 경품 발표 요약");
-      } else if (key === "trip") {
-        popShow(tripPopHTML());
-        toast("🧳 히로시마 준비 요약");
-      }
-    });
-  });
-
   /* ══════════ v3.6 · 임장·매물 체크리스트 (localStorage) ══════════ */
   var VISIT_KEY = "princess_visit_v1";
   var VISIT_ITEMS = [
@@ -4151,7 +4126,7 @@
     chipBudget.addEventListener("click", function () {
       showTab("tools");
       showTool("bud");
-      toast("🏦 도구함 · 자산 현황·매수 한도");
+      toast("💰 도구함 · 총자산과 매수 한도");
     });
   }
   var workToolLink = document.getElementById("workToolLink");
@@ -4159,7 +4134,7 @@
     workToolLink.addEventListener("click", function () {
       showTab("tools");
       showTool("bud");
-      toast("🏦 도구함 · 자산 현황·매수 한도");
+      toast("💰 도구함 · 총자산과 매수 한도");
     });
   }
   visitRender();
@@ -4167,7 +4142,6 @@
 
   /* ══════════ v3.7 · 🧰 도구함 전환 + 제자리 퀵 팝업 (스크롤 이동 0) ══════════ */
   var quickPop = document.getElementById("quickPop");
-  var tripCardEl = document.getElementById("tripCard");
   var quickPopBg = document.getElementById("quickPopBg");
   var quickPopX = document.getElementById("quickPopX");
 
@@ -4207,24 +4181,6 @@
       '<button class="calc-link" id="popGiftMore" type="button">🎁 짠테크 수익판도 열기 →</button>';
   }
 
-  function tripPopHTML() {
-    var st = tripState(), done = 0, left = [];
-    TRIP.forEach(function (it) {
-      if (st[it.id]) { done++; } else if (left.length < 4) { left.push(it.t); }
-    });
-    var pct = Math.round(done / TRIP.length * 100);
-    var rest = TRIP.length - done;
-    return '<div class="pd-head"><div class="pd-emoji">🧳</div><div>' +
-      '<div class="pd-name">히로시마 준비</div>' +
-      '<div class="pd-sub">2027-01-29 출발 · 3박 4일 · 남은 ' + rest + '건</div></div></div>' +
-      '<div class="ck-bar"><div class="prog"><i style="width:' + pct + '%"></i></div>' +
-      '<span class="ck-count">' + done + ' / ' + TRIP.length + ' 완료</span></div>' +
-      (left.length
-        ? '<ul class="pd-list">' + left.map(function (t) { return "<li>" + t + "</li>"; }).join("") + '</ul>'
-        : '<div class="pd-note">모두 체크했어요 🎉</div>') +
-      '<button class="calc-link" id="popTripMore" type="button">🧳 메모 탭에서 전체 체크리스트 →</button>';
-  }
-
   function popShow(html) {
     detail.innerHTML = html;
     popOpen();
@@ -4234,14 +4190,6 @@
         popClose();
         showTab("tools");
         showTool("rwd");
-      });
-    }
-    var t = document.getElementById("popTripMore");
-    if (t) {
-      t.addEventListener("click", function () {
-        popClose();
-        showTab("memo");
-        setTimeout(function () { scrollBelowTabs(tripCardEl, 8); flashCard(tripCardEl); }, 220);
       });
     }
   }
@@ -4528,6 +4476,8 @@
       fill.style.width = Math.max(0, Math.min(100, r.pct)) + "%";
       fill.classList.toggle("ok", r.gap >= 0);
     }
+    /* v3.9 · 총자산이 바뀌면 경매계산 내 자본도 즉시 갱신 */
+    calcSyncAuto();
   }
   function astRow(it) {
     var row = document.createElement("div");
@@ -4662,7 +4612,7 @@
       var d = new Date();
       var stamp = d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
       var lines = [];
-      lines.push("🏦 자산 현황 · " + stamp + " 비서실에서 수정");
+      lines.push("💰 총자산 · " + stamp + " 비서실에서 수정");
       lines.push("자기자본 " + budFmt(r.own) + " · 대출 " + budFmt(r.loan) + " → 총 조달 " + budFmt(r.gross));
       lines.push("부대비용 " + (ast.mode === "pct" ? ast.misc + "%" : budFmt(ast.misc)) +
         " 제외 순수 매수 한도 " + budFmt(r.net) + " (" + budKor(r.net) + ")");
@@ -4937,19 +4887,210 @@
     });
   }
 
-  /* ══════════ v3.7 · 히로시마 체크리스트를 메모 탭에 ══════════ */
-  var tripMount = document.getElementById("tripMount");
-  if (tripMount) {
-    tripMount.innerHTML = tripHTML();
-    var tk = document.getElementById("tripCk");
-    if (tk) {
-      tk.style.marginTop = "0";
-      tk.style.paddingTop = "0";
-      tk.style.borderTop = "0";
-      var lbl = tk.querySelector(".sec-label");
-      if (lbl) { lbl.className = "pill"; lbl.textContent = "🧳 여행 준비 체크리스트"; }
+  /* ══════════ v3.9 · 서울 날씨 (Open-Meteo · 실시간) ══════════ */
+  (function () {
+    var bar = document.getElementById("wxBar");
+    if (!bar || !window.fetch) {
+      if (bar) { document.getElementById("wxDesc").textContent = "날씨를 불러올 수 없어요"; }
+      return;
     }
-    bindTrip();
+    var icoEl = document.getElementById("wxIco");
+    var tempEl = document.getElementById("wxTemp");
+    var descEl = document.getElementById("wxDesc");
+    var feelEl = document.getElementById("wxFeel");
+    var minEl = document.getElementById("wxMin");
+    var maxEl = document.getElementById("wxMax");
+    var popEl = document.getElementById("wxPop");
+    var detEl = document.getElementById("wxDetail");
+    var WX_URL = "https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780" +
+      "&current=temperature_2m,apparent_temperature,weather_code" +
+      "&hourly=temperature_2m,precipitation_probability" +
+      "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+      "&timezone=Asia%2FSeoul&forecast_days=2";
+    var CODES = {
+      0: ["☀️", "맑음"], 1: ["🌤️", "대체로 맑음"], 2: ["⛅", "구름 조금"], 3: ["☁️", "흐림"],
+      45: ["🌫️", "안개"], 48: ["🌫️", "안개"],
+      51: ["🌦️", "약한 이슬비"], 53: ["🌦️", "이슬비"], 55: ["🌧️", "진한 이슬비"],
+      56: ["🌧️", "어는 이슬비"], 57: ["🌧️", "어는 이슬비"],
+      61: ["🌧️", "약한 비"], 63: ["🌧️", "비"], 65: ["🌧️", "강한 비"],
+      66: ["🌧️", "어는 비"], 67: ["🌧️", "어는 비"],
+      71: ["🌨️", "약한 눈"], 73: ["🌨️", "눈"], 75: ["❄️", "폭설"], 77: ["🌨️", "싸락눈"],
+      80: ["🌦️", "소나기"], 81: ["🌧️", "소나기"], 82: ["⛈️", "강한 소나기"],
+      85: ["🌨️", "소나기 눈"], 86: ["❄️", "강한 소나기 눈"],
+      95: ["⛈️", "천둥번개"], 96: ["⛈️", "우박 동반 뇌우"], 99: ["⛈️", "강한 뇌우"]
+    };
+    function info(c) { return CODES[c] || ["🌡️", "—"]; }
+    function deg(v) { return (v == null || isNaN(v)) ? "—" : Math.round(v) + "°"; }
+
+    function paint(d, stamp) {
+      var c = d.current || {};
+      var day = d.daily || {};
+      var inf = info(c.weather_code);
+      icoEl.textContent = inf[0];
+      tempEl.textContent = deg(c.temperature_2m);
+      descEl.textContent = inf[1];
+      feelEl.textContent = deg(c.apparent_temperature);
+      minEl.textContent = deg((day.temperature_2m_min || [])[0]);
+      maxEl.textContent = deg((day.temperature_2m_max || [])[0]);
+      var pop = (day.precipitation_probability_max || [])[0];
+      popEl.textContent = (pop == null) ? "—" : Math.round(pop) + "%";
+
+      var hours = [];
+      var times = (d.hourly && d.hourly.time) || [];
+      var temps = (d.hourly && d.hourly.temperature_2m) || [];
+      var pops = (d.hourly && d.hourly.precipitation_probability) || [];
+      var nowMs = Date.now();
+      for (var i = 0; i < times.length && hours.length < 3; i++) {
+        var t = new Date(times[i]).getTime();
+        if (t >= nowMs - 1800000) {
+          var p = pops[i];
+          hours.push(times[i].slice(11, 16) + " " + deg(temps[i]) + (p ? " ☔" + Math.round(p) + "%" : ""));
+        }
+      }
+      detEl.textContent = "내일 " + deg((day.temperature_2m_min || [])[1]) + "/" + deg((day.temperature_2m_max || [])[1]) +
+        " · " + (hours.join(" · ") || "시간별 정보 없음") + " · " + stamp + " 기준";
+      bar.classList.remove("busy");
+    }
+
+    function load(showDetail) {
+      bar.classList.add("busy");
+      fetch(WX_URL + "&_=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { if (!r.ok) { throw new Error("http " + r.status); } return r.json(); })
+        .then(function (d) {
+          var n = new Date();
+          var stamp = (n.getHours() < 10 ? "0" : "") + n.getHours() + ":" + (n.getMinutes() < 10 ? "0" : "") + n.getMinutes();
+          paint(d, stamp);
+          if (showDetail) { detEl.classList.add("on"); }
+        })
+        .catch(function () {
+          bar.classList.remove("busy");
+          descEl.textContent = "날씨를 못 불러왔어요";
+          detEl.textContent = "인터넷 연결을 확인한 뒤 날씨 바를 다시 눌러 주세요.";
+          if (showDetail) { detEl.classList.add("on"); }
+        });
+    }
+
+    bar.addEventListener("click", function () {
+      var open = detEl.classList.contains("on");
+      detEl.classList.remove("on");
+      load(!open);
+    });
+    load(false);
+    setInterval(function () { load(false); }, 600000);
+    window.addEventListener("online", function () { load(false); });
+  })();
+
+  /* ══════════ v3.9 · 치이카와 위인 명언 말풍선 ══════════ */
+  var CHEER_EMBED = [
+    { t: "너 자신을 알라.", a: "소크라테스" },
+    { t: "성찰하지 않는 삶은 살 가치가 없다.", a: "소크라테스" },
+    { t: "나는 생각한다, 고로 존재한다.", a: "르네 데카르트" },
+    { t: "아는 것이 힘이다.", a: "프랜시스 베이컨" },
+    { t: "인간은 자연에서 가장 약한 갈대일 뿐이지만, 생각하는 갈대다.", a: "블레즈 파스칼" },
+    { t: "모든 사람은 본성상 지식을 추구한다.", a: "아리스토텔레스" },
+    { t: "아는 것을 안다 하고 모르는 것을 모른다 하는 것이 참으로 아는 것이다.", a: "공자" },
+    { t: "천 리 길도 한 걸음에서 시작된다.", a: "노자" },
+    { t: "남을 아는 사람은 지혜롭고, 자신을 아는 사람은 밝다.", a: "노자" },
+    { t: "다른 사람의 마음을 헤아리는 것에서 인(仁)은 시작된다.", a: "맹자" },
+    { t: "하늘을 원망하지 않고 사람을 탓하지 않는다.", a: "공자" },
+    { t: "당신이 생각하는 것이 당신의 삶이 된다.", a: "마르쿠스 아우렐리우스" },
+    { t: "시간이 짧은 것이 아니라, 우리가 많이 낭비할 뿐이다.", a: "세네카" },
+    { t: "우리를 흔드는 것은 일이 아니라 그것에 대한 우리의 생각이다.", a: "에픽테토스" },
+    { t: "같은 강물에 두 번 발을 담글 수는 없다.", a: "헤라클레이토스" },
+    { t: "나를 죽이지 못하는 것은 오히려 나를 더 강하게 만든다.", a: "프리드리히 니체" },
+    { t: "보편적 법칙이 되기를 바랄 수 있는 준칙에 따라서만 행동하라.", a: "임마누엘 칸트" },
+    { t: "세상에서 가장 큰 일은 자기 자신에게 속해 있음을 아는 것이다.", a: "미셸 드 몽테뉴" },
+    { t: "명확한 목표 없는 계획은 그저 소망일 뿐이다.", a: "벤저민 프랭클린" },
+    { t: "나무를 베는 데 여섯 시간이 있다면, 나는 네 시간을 도끼를 가는 데 쓰겠다.", a: "에이브러햄 링컨" },
+    { t: "친절은 귀가 먼 사람도 듣고, 눈이 먼 사람도 볼 수 있는 언어다.", a: "마크 트웨인" },
+    { t: "다른 사람이 되지 마라. 그 자리는 이미 누군가 차지하고 있다.", a: "오스카 와일드" },
+    { t: "성공이란 실패를 거듭해도 열정을 잃지 않는 것이다.", a: "윈스턴 처칠" },
+    { t: "용서는 강한 사람의 특권이다.", a: "마하트마 간디" },
+    { t: "용기란 두려움이 없는 것이 아니라, 두려움을 이겨내는 것이다.", a: "넬슨 만델라" },
+    { t: "어둠은 어둠을 몰아내지 못한다. 오직 빛만이 그렇게 한다.", a: "마틴 루터 킹" },
+    { t: "중요한 것은 끊임없이 질문하는 것을 멈추지 않는 것이다.", a: "알버트 아인슈타인" },
+    { t: "내가 더 멀리 볼 수 있었던 것은 거인의 어깨 위에 서 있었기 때문이다.", a: "아이작 뉴턴" },
+    { t: "단순함은 궁극의 정교함이다.", a: "레오나르도 다빈치" },
+    { t: "할 수 있거나 꿈꿀 수 있다면, 지금 시작하라.", a: "요한 볼프강 폰 괴테" },
+    { t: "행복은 자신에게 먼저 뿌리지 않고는 남에게 줄 수 없는 향수와 같다.", a: "랄프 왈도 에머슨" },
+    { t: "대부분의 사람은 조용한 절망 속에서 산다.", a: "헨리 데이비드 소로" },
+    { t: "행복한 가정은 모두 비슷하지만, 불행한 가정은 저마다 다르게 불행하다.", a: "레프 톨스토이" },
+    { t: "우리의 운명을 정하는 것은 별이 아니라 우리 자신이다.", a: "윌리엄 셰익스피어" },
+    { t: "상처가 있는 곳으로 빛이 들어온다.", a: "루미" },
+    { t: "미움은 미움으로 끝나지 않는다. 사랑으로 끝난다. 이것이 영원한 법칙이다.", a: "붓다" },
+    { t: "훌륭한 일을 해내는 유일한 방법은 자신이 하는 일을 사랑하는 것이다.", a: "스티브 잡스" },
+    { t: "삶은 대담한 모험이거나, 아무것도 아니다.", a: "헬렌 켈러" },
+    { t: "당신의 동의 없이는 아무도 당신을 열등하게 만들 수 없다.", a: "엘리너 루스벨트" },
+    { t: "미래를 예측하는 가장 좋은 방법은 미래를 창조하는 것이다.", a: "피터 드러커" },
+    { t: "삶은 거꾸로 이해되지만, 앞으로 살아야 한다.", a: "쇠렌 키에르케고르" },
+    { t: "죽고자 하면 살고, 살고자 하면 죽는다.", a: "이순신" },
+    { t: "신에게는 아직 열두 척의 배가 남아 있습니다.", a: "이순신" },
+    { t: "폐족이 되었다고 어른 노릇을 못 하는 것은 아니다. 오직 독서에 힘써야 한다.", a: "정약용" },
+    { t: "죽는 날까지 하늘을 우러러 한 점 부끄럼이 없기를.", a: "윤동주" },
+    { t: "님은 갔지마는 나는 님을 보내지 아니하였습니다.", a: "한용운" },
+    { t: "오직 한없이 가지고 싶은 것은 높은 문화의 힘이다.", a: "김구" },
+    { t: "가장 아름다운 것은 보이지 않는다. 오직 마음으로 느낄 뿐이다.", a: "생텍쥐페리" },
+    { t: "인생은 용감한 자의 것이다.", a: "요한 크리스토프 프리드리히 폰 실러" },
+    { t: "우정은 선한 사람들 사이에서만 가능하다.", a: "키케로" }
+  ];
+  var CHEER = CHEER_EMBED.slice();
+  var cheerTotal = 0, cheerLast = -1;
+  var cheerBub = document.getElementById("cheerBub");
+  var cheerTextEl = document.getElementById("cheerText");
+  var cheerAuthorEl = document.getElementById("cheerAuthor");
+  var cheerNoEl = document.getElementById("cheerNo");
+  var cheerCountEl = document.getElementById("cheerCount");
+
+  function cheerLabel() {
+    if (!cheerCountEl) { return; }
+    cheerCountEl.textContent = cheerTotal
+      ? (cheerTotal.toLocaleString("ko-KR") + "개 중 랜덤")
+      : "대표 " + CHEER.length + "개";
+  }
+
+  function cheerPick() {
+    if (!CHEER.length) { return null; }
+    var i = (Math.random() * CHEER.length) | 0;
+    if (CHEER.length > 1 && i === cheerLast) { i = (i + 1) % CHEER.length; }
+    cheerLast = i;
+    return { q: CHEER[i], i: i };
+  }
+
+  function cheerSay(fi, ev) {
+    var p = cheerPick();
+    if (!p || !cheerBub) { return; }
+    cheerTextEl.textContent = p.q.t;
+    cheerAuthorEl.textContent = "— " + p.q.a;
+    cheerNoEl.textContent = (p.i + 1).toLocaleString("ko-KR") + " / " + CHEER.length.toLocaleString("ko-KR");
+    cheerBub.classList.remove("on");
+    void cheerBub.offsetWidth;
+    cheerBub.classList.add("on");
+    var btn = document.querySelector('.cfr[data-ci="' + fi + '"]');
+    if (btn) { twist(btn, "jump", 560); }
+    var r = btn ? btn.getBoundingClientRect() : { left: 170, top: 120, width: 0, height: 0 };
+    var x = (ev && ev.clientX) ? ev.clientX : r.left + r.width / 2;
+    var y = (ev && ev.clientY) ? ev.clientY : r.top + r.height / 2;
+    fxBurst(x, y, 10);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".cfr"), function (b) {
+    b.addEventListener("click", function (ev) {
+      cheerSay(parseInt(b.getAttribute("data-ci"), 10) || 0, ev);
+    });
+  });
+  cheerLabel();
+
+  if (window.fetch) {
+    fetch("./quotes.json?v=3.9", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (list) {
+        if (Array.isArray(list) && list.length >= 200) {
+          CHEER = list;
+          cheerTotal = list.length;
+          cheerLabel();
+        }
+      })
+      .catch(function () {});
   }
 
   /* 초기 값 불러오기 (저장된 게 있으면 그대로) */
@@ -4957,6 +5098,7 @@
   astRender();
   astPaint();
   budSyncInputs();
+  calcSyncAuto();
   etmRead();
   etmRender();
   rwdRead();
