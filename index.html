@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFF5F8">
+<meta name="theme-color" content="#FFF6F9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="공주님 비서실">
 <meta name="description" content="공주님 비서실 · 럭키 수석 집사 본부">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<link rel="manifest" href="manifest.json?v=3">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=3">
-<title>👑 공주님 비서실 · 럭키 집사 본부</title>
+<link rel="manifest" href="manifest.json?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=4">
+<title>🎀 공주님 비서실 · 럭키 집사 본부</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -385,6 +385,174 @@
     .note-foot button{font-size:10.5px;padding:10px 8px}
     .ck-t{font-size:12px}
   }
+
+  /* ══════════════════════════════════════════════════════════
+     🎀 v3.0 · 치이카와 친구들 테마 단장
+     파스텔 핑크 + 버터 크림 · 도트 배경 · 말풍선 카드 · 스티커
+     ══════════════════════════════════════════════════════════ */
+  html{background:#FFF7F4}
+  body{
+    color:#5A3A47;
+    background-color:#FFF7F5;
+    background-image:
+      radial-gradient(circle at 11px 11px, rgba(247,168,196,.30) 2.2px, transparent 2.5px),
+      radial-gradient(circle at 29px 29px, rgba(255,209,142,.26) 1.7px, transparent 2px);
+    background-size:36px 36px, 36px 36px;
+    background-repeat:repeat;
+    position:relative
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(ellipse 66% 30% at 50% -4%, rgba(255,226,239,.96), rgba(255,226,239,0) 72%),
+      radial-gradient(ellipse 54% 24% at 0% 104%, rgba(255,242,208,.72), rgba(255,242,208,0) 74%)
+  }
+  .wrap{position:relative;z-index:1}
+
+  /* ── 헤더 ── */
+  .crown{
+    width:56px;height:56px;border-radius:20px;background:#FFF1F6;
+    border:2px dashed #F5B9CF;
+    box-shadow:0 6px 16px rgba(232,93,138,.20),inset 0 0 0 3px #fff
+  }
+  .h-title{letter-spacing:-.7px}
+  .h-title .hh{color:#E8749F}
+  .h-badge{background:#FFFDF8;border:1.5px dashed #F6C7DA;color:#B34168}
+
+  /* ── 히어로 배너 ── */
+  .hero{
+    position:relative;margin:15px 0 0;border-radius:26px;overflow:hidden;background:#FFF6FA;
+    border:2px solid #fff;
+    box-shadow:0 12px 26px rgba(232,93,138,.17),0 0 0 1px #FBD9E6
+  }
+  .hero img{display:block;width:100%;height:auto}
+  .hero-tag{
+    position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;
+    background:rgba(255,251,243,.95);border:1px solid #F6C7DA;border-radius:999px;
+    padding:6px 11px;font-size:10.5px;font-weight:800;color:#B34168;letter-spacing:-.2px;
+    box-shadow:0 3px 10px rgba(160,70,110,.18)
+  }
+
+  /* ── 친구 응원 말풍선 ── */
+  .friend-bubble{
+    position:relative;display:flex;align-items:center;gap:10px;margin:13px 0 0;
+    padding:11px 26px 12px 11px;cursor:pointer;
+    background:linear-gradient(160deg,#FFFEFA 0%,#FFF3F8 100%);
+    border:1.5px dashed #F5BFD3;border-radius:22px;
+    box-shadow:0 6px 17px rgba(232,93,138,.11);
+    transition:transform .14s,box-shadow .2s
+  }
+  .friend-bubble:active{transform:scale(.99)}
+  .friend-bubble::after{
+    content:"";position:absolute;left:28px;bottom:-7px;width:13px;height:13px;
+    background:#FFF7FA;border-right:1.5px dashed #F5BFD3;border-bottom:1.5px dashed #F5BFD3;
+    transform:rotate(45deg);border-radius:0 0 4px 0
+  }
+  .fb-face{
+    flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:#fff;
+    box-shadow:0 3px 9px rgba(232,93,138,.18);transition:transform .3s
+  }
+  .friend-bubble:active .fb-face{transform:scale(.9) rotate(-7deg)}
+  .fb-body{min-width:0;flex:1}
+  .fb-name{font-size:10.5px;font-weight:800;color:#D0608C;letter-spacing:-.2px}
+  .fb-text{font-size:12.5px;font-weight:700;color:#6A4552;line-height:1.45;margin-top:2px;letter-spacing:-.2px}
+  .fb-more{position:absolute;right:11px;top:8px;font-size:10px;color:#F3B2CB}
+
+  /* ── D-Day ── */
+  .dday{
+    margin:16px 0 2px;border:1.5px solid #F8CBDD;border-radius:22px;
+    background:linear-gradient(155deg,#FFFDF8 0%,#FFF3F8 64%,#FFE9F2 100%);
+    box-shadow:0 9px 22px rgba(232,93,138,.15)
+  }
+  .dd-ico{background:#FFFBF3;border:1.5px dashed #F5C4D7;border-radius:13px}
+  .dd-chip{background:#FFFDF8;border:1.5px solid #F8D3E1;border-radius:999px}
+  .dd-chip.on{background:linear-gradient(160deg,#FF9FC0,#F1749F 55%,#E85D8A);border-color:#EF89AC}
+
+  /* ── 탭 · 친구 스티커 ── */
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:15px 0 15px}
+  .tab{
+    background:linear-gradient(180deg,#FFFEFA 0%,#FFF4F9 100%);
+    border:1.5px solid #F8D3E1;border-radius:18px;color:#8A6172;gap:4px;padding:8px 2px 8px
+  }
+  .tab .ico{
+    width:26px;height:26px;border-radius:50%;overflow:hidden;background:#fff;
+    display:flex;align-items:center;justify-content:center;
+    border:1.5px solid #FBE0EA;box-shadow:0 2px 7px rgba(232,93,138,.12);line-height:1
+  }
+  .tab .ico img{width:100%;height:100%;object-fit:cover;display:block}
+  .tab.on{
+    background:linear-gradient(160deg,#FFA3C3 0%,#F1749F 56%,#E85D8A 100%);
+    border-color:#EF89AC;color:#fff;box-shadow:0 7px 17px rgba(232,93,138,.30)
+  }
+  .tab.on .ico{border-color:#fff;box-shadow:0 2px 8px rgba(120,30,70,.22)}
+
+  /* ── 카드 · 파스텔 크림 + 와시테이프 ── */
+  .card{
+    position:relative;background:linear-gradient(180deg,#FFFEFA 0%,#FFF8FB 100%);
+    border:1.5px solid #F8D6E3;border-radius:24px;
+    box-shadow:0 7px 20px rgba(232,93,138,.09)
+  }
+  .card::before{
+    content:"";position:absolute;left:19px;top:-1.5px;width:52px;height:5px;border-radius:0 0 7px 7px;
+    background:repeating-linear-gradient(90deg,#F7A8C4 0 7px,#FFE0A8 7px 14px,#FFC9DC 14px 21px);
+    opacity:.9
+  }
+  .card.has-sticker{padding-top:20px}
+  .card-sticker{
+    position:absolute;top:-14px;right:12px;width:46px;height:46px;border-radius:50%;
+    transform:rotate(7deg);filter:drop-shadow(0 4px 9px rgba(200,90,130,.22))
+  }
+  .pill,.sec-label{
+    background:#FFF1F6;border:1px dashed #F5BFD3;border-radius:999px;color:#B34168
+  }
+  .sec-label .mini{width:18px;height:18px;border-radius:50%;margin-right:1px;flex:0 0 auto;display:block}
+  .pill::after,.sec-label::after{content:"✦";color:#F5B6CE;font-size:9px;line-height:1;margin-left:2px}
+  .card h2{color:#4E2F3D}
+  .card p{color:#8A6472}
+  .pd-note{background:#FFFBF0;border:1px dashed #F1D9AE;color:#8E6242}
+
+  /* ── 서브 카드들 ── */
+  .routine,.meet,.memo,.stat,.chip,.note-item,.ck-item{
+    background:#FFFEFA;border-color:#F8D6E3
+  }
+  .meet.wait{background:linear-gradient(180deg,#FFFCF0 0%,#FFFEFA 64%);border-color:#F1DFB5}
+  .meet.done{background:#FFFDFB}
+  .memo .mi{background:#FFF3F8;border:1px dashed #F8D6E3;border-radius:12px;width:35px;height:35px}
+  .stat .n{color:#E8749F}
+  .office{border:2px solid #FFE3EE;border-radius:24px;background:#FFF6FA;box-shadow:0 9px 24px rgba(232,93,138,.13)}
+  .sheet{border:1.5px solid #F8D6E3;border-radius:24px;background:linear-gradient(180deg,#FFFEFA,#FFF8FB)}
+  .acc{background:linear-gradient(155deg,#FFFEFA,#FFF4F9);border:1.5px solid #F8D3E1;border-radius:19px}
+  .acc-ico{background:#FFF1F6;border:1px dashed #F8D6E3}
+  .refresh-btn{
+    background:linear-gradient(160deg,#FFFDF3 0%,#FFF2F8 58%,#FFE3EF 100%);
+    border:1.5px dashed #E9C98F;color:#96621A
+  }
+  .note-add input,.calc-in input{background:#FFFCF5;border:1.5px solid #F3C6D8}
+  .note-add button,.note-foot button.primary{background:linear-gradient(160deg,#FF9FC0,#F1749F 55%,#E85D8A)}
+  .calc-row{background:#FFFCF6;border:1px solid #F8D6E3}
+  .calc-row.main{background:linear-gradient(150deg,#FFF2F8,#FFE6F0);border-color:#F3B9CF}
+  .prog{background:#FFEFF6;border:1px solid #F8D6E3}
+
+  /* ── 푸터 ── */
+  .foot-friends{display:flex;justify-content:center;align-items:center;gap:6px;margin:0 0 12px}
+  .foot-friends img{
+    width:32px;height:32px;border-radius:50%;background:#fff;opacity:.95;
+    box-shadow:0 3px 9px rgba(232,93,138,.14)
+  }
+  .foot-friends .ff-t{font-size:10px;font-weight:800;color:#C37E9B;margin-left:3px;letter-spacing:-.2px}
+  .foot{position:relative}
+  .foot .f1{color:#C2456F}
+
+  /* ── 좁은 화면 ── */
+  @media (max-width:380px){
+    .hero-tag{font-size:9px;padding:5px 8px;bottom:7px;left:7px}
+    .card-sticker{width:38px;height:38px;top:-11px;right:9px}
+    .card.has-sticker{padding-top:17px}
+    .fb-text{font-size:11.5px}
+    .fb-face{width:36px;height:36px}
+    .tab .ico{width:22px;height:22px}
+    .foot-friends img{width:27px;height:27px}
+  }
 </style>
 </head>
 <body>
@@ -392,19 +560,35 @@
 
   <!-- 헤더 -->
   <header class="header">
-    <div class="crown"><img src="icon-192.png?v=3" alt="럭키" width="54" height="54"></div>
+    <div class="crown"><img src="icon-192.png?v=4" alt="럭키" width="54" height="54"></div>
     <div>
-      <h1 class="h-title">공주님 비서실</h1>
+      <h1 class="h-title">공주님 비서실 <span class="hh">🎀</span></h1>
       <div class="h-sub"><span class="dot"></span>공주님 전용 · 럭키 집사 본부</div>
     </div>
     <div class="h-badge"><span class="dot"></span>가동 중</div>
   </header>
   <div class="hdr-bar">
-    <span class="ver-badge">v2.1</span>
+    <span class="ver-badge">v3.0</span>
     <span class="hdr-stamp" id="hdrStamp"></span>
     <button class="refresh-btn" id="hdrRefresh" type="button" title="최신 내용을 다시 불러옵니다">
       <span class="ico" aria-hidden="true">🔄</span><span class="lbl">새로고침</span>
     </button>
+  </div>
+
+  <!-- 🎀 치이카와 친구들 히어로 -->
+  <div class="hero">
+    <img src="chiikawa-banner.jpg" alt="치이카와 친구들이 금빛 왕관을 둘러싸고 공주님을 응원하는 그림" width="1240" height="598" loading="eager" decoding="async">
+    <div class="hero-tag">🎀 치이카와 친구들 응원단</div>
+  </div>
+
+  <!-- 🗨️ 친구 응원 말풍선 (누르면 다음 말) -->
+  <div class="friend-bubble" id="friendBubble" role="button" tabindex="0" aria-live="polite">
+    <img class="fb-face" id="fbFace" src="chiikawa-c1.png" alt="치이카와">
+    <div class="fb-body">
+      <div class="fb-name" id="fbName">치이카와</div>
+      <div class="fb-text" id="fbText">공주님, 오늘도 파이팅이야…! 🎀</div>
+    </div>
+    <span class="fb-more" aria-hidden="true">✦</span>
   </div>
 
   <!-- ⏳ 실시간 D-Day -->
@@ -425,16 +609,17 @@
 
   <!-- 탭 -->
   <nav class="tabs" role="tablist">
-    <button class="tab on" data-tab="map" role="tab" aria-selected="true"><span class="ico">🗺️</span>오피스 맵</button>
-    <button class="tab" data-tab="meet" role="tab" aria-selected="false"><span class="ico">💬</span>회의실</button>
-    <button class="tab" data-tab="work" role="tab" aria-selected="false"><span class="ico">📋</span>작업실</button>
-    <button class="tab" data-tab="status" role="tab" aria-selected="false"><span class="ico">📊</span>비서현황</button>
-    <button class="tab" data-tab="memo" role="tab" aria-selected="false"><span class="ico">📝</span>메모</button>
+    <button class="tab on" data-tab="map" role="tab" aria-selected="true"><span class="ico"><img src="chiikawa-c1.png" alt="" loading="lazy"></span>오피스 맵</button>
+    <button class="tab" data-tab="meet" role="tab" aria-selected="false"><span class="ico"><img src="chiikawa-c2.png" alt="" loading="lazy"></span>회의실</button>
+    <button class="tab" data-tab="work" role="tab" aria-selected="false"><span class="ico"><img src="chiikawa-c3.png" alt="" loading="lazy"></span>작업실</button>
+    <button class="tab" data-tab="status" role="tab" aria-selected="false"><span class="ico"><img src="chiikawa-c4.png" alt="" loading="lazy"></span>비서현황</button>
+    <button class="tab" data-tab="memo" role="tab" aria-selected="false"><span class="ico"><img src="chiikawa-c1.png" alt="" loading="lazy"></span>메모</button>
   </nav>
 
   <!-- ══ 오피스 맵 ══ -->
   <section class="panel on" id="panel-map">
-    <div class="card">
+    <div class="card has-sticker">
+      <img class="card-sticker" src="chiikawa-c1.png" alt="" loading="lazy">
       <span class="pill">👑 공주님 비서실 본부</span>
       <h2>공주님, 5개 파트가 대기 중이에요</h2>
       <p>방이나 캐릭터를 눌러 보세요. 파트별 최근 보고와 진행 상황을 바로 볼 수 있어요.</p>
@@ -496,7 +681,8 @@
 
   <!-- ══ 회의실 ══ -->
   <section class="panel" id="panel-meet">
-    <div class="card">
+    <div class="card has-sticker">
+      <img class="card-sticker" src="chiikawa-c2.png" alt="" loading="lazy">
       <span class="pill">💬 회의실 · 최근 결정과 안건</span>
       <h2>공주님과 럭키가 정한 것들</h2>
       <p>지금 <b>공주님 결정을 기다리는 일</b>을 맨 위에, 마친 일은 그 아래에 모았어요. 위에서부터 하나씩만 답해 주시면 됩니다.</p>
@@ -583,14 +769,15 @@
 
   <!-- ══ 작업실 ══ -->
   <section class="panel" id="panel-work">
-    <div class="card">
+    <div class="card has-sticker">
+      <img class="card-sticker" src="chiikawa-c3.png" alt="" loading="lazy">
       <span class="pill">📋 작업실 · 자동 가동 스케줄</span>
       <h2>매일 도는 일과, 날짜 정해진 일</h2>
       <p>날짜가 정해진 <b>1회성 예약 5건</b>은 그날 맞춰 처리하고, <b>정기 루틴 6건</b>은 정해진 시각에 알아서 돌아갑니다. 공주님이 따로 챙기지 않으셔도 됩니다.</p>
     </div>
 
     <!-- 1회성 예약 -->
-    <span class="sec-label">📅 1회성 예약 · 대기 일정 <span class="cnt">4건</span></span>
+    <span class="sec-label"><img class="mini" src="chiikawa-c3.png" alt="" loading="lazy">1회성 예약 · 대기 일정 <span class="cnt">4건</span></span>
 
     <div class="routine">
       <div class="r-top"><div class="r-title">⚖️ 동작상떼빌 3차 경매 입찰 준비</div><span class="r-time gold">01/05 · 01/18 09:30<b class="r-dd" data-at="2027-01-05T09:30:00+09:00">D-26</b></span></div>
@@ -650,7 +837,8 @@
 
   <!-- ══ 비서현황 ══ -->
   <section class="panel" id="panel-status">
-    <div class="card">
+    <div class="card has-sticker">
+      <img class="card-sticker" src="chiikawa-c4.png" alt="" loading="lazy">
       <span class="pill">📊 비서현황 · 2026-12-10 기준</span>
       <h2>오늘의 비서실 상황</h2>
       <p>가동 중인 루틴과 오늘 마친 일, 아직 공주님 답을 기다리는 안건을 정리했습니다.</p>
@@ -663,7 +851,7 @@
     </div>
 
     <div class="card">
-      <span class="sec-label">✅ 오늘 마친 일 (12/10)</span>
+      <span class="sec-label"><img class="mini" src="chiikawa-c4.png" alt="" loading="lazy">오늘 마친 일 (12/10)</span>
       <ul class="pd-list">
         <li><b>05:53</b> 목요일 아침 종합 브리핑 — 지메일(넷플릭스 안내 1건 외 0건)·구글 캘린더(오늘 본인 일정 0건)·타임트리 1주 일정(오늘 일정 0건, 내일 저녁 낭쩨이떵니굥 등)·등촌동 날씨(오전 비 후 이슬비, 최고 6°C, 미세먼지 좋음) 보고</li>
         <li><b>07:35</b> 등촌동 소식·서울 경매 알림 — 마곡광장 윈터 스케이트장(12/24 개장·12/14 예약) 안내 및 12억+유찰가능권 기준 서울 경매 추적 D-day 보고</li>
@@ -673,7 +861,7 @@
     </div>
 
     <div class="card">
-      <span class="sec-label">⏳ 대기 중인 안건</span>
+      <span class="sec-label"><img class="mini" src="chiikawa-c2.png" alt="" loading="lazy">대기 중인 안건</span>
       <ul class="pd-list">
         <li>오늘(12/09 수) 14:00 — 서울중앙지법 경매 2건 매각 결과 확인 후 보고 예정</li>
         <li>남해 삼일절 연휴(2/26~3/1) — 항공권 외 KTX(진주·순천)+렌터카 비교 진행 여부</li>
@@ -685,7 +873,8 @@
 
   <!-- ══ 메모 ══ -->
   <section class="panel" id="panel-memo">
-    <div class="card">
+    <div class="card has-sticker">
+      <img class="card-sticker" src="chiikawa-c1.png" alt="" loading="lazy">
       <span class="pill">📝 메모 · 공주님 지시와 취향</span>
       <h2>럭키가 꼭 기억하는 것</h2>
       <p>공주님이 직접 정해 주신 말투·보고 방식·취향입니다. 새 지시가 있으면 여기에 차곡차곡 쌓입니다.</p>
@@ -749,8 +938,15 @@
   </section>
 
   <div class="foot">
+    <div class="foot-friends">
+      <img src="chiikawa-c1.png" alt="치이카와" loading="lazy">
+      <img src="chiikawa-c2.png" alt="하치와레" loading="lazy">
+      <img src="chiikawa-c3.png" alt="우사기" loading="lazy">
+      <img src="chiikawa-c4.png" alt="모몽가" loading="lazy">
+      <span class="ff-t">오늘도 함께 ✦</span>
+    </div>
     <div class="f1">👑 공주님 비서실 · 럭키 수석 집사</div>
-    <div class="f2">v2.0 · 럭키 집사 비서실 · 업데이트 2026-12-10 07:46 KST<br>기준 시각 2026-12-10 (목) 07:46<br>실제 등록된 정기 루틴과 오늘의 보고 내역만 담았습니다</div>
+    <div class="f2">v3.0 · 럭키 집사 비서실 · 치이카와 친구들 테마 · 업데이트 2026-12-10 19:00 KST<br>기준 시각 2026-12-10 (목) 07:46<br>실제 등록된 정기 루틴과 오늘의 보고 내역만 담았습니다</div>
   </div>
 </div>
 
@@ -1244,6 +1440,50 @@
   }
 
   notesRender();
+
+  /* ══════════ v3.0 · 치이카와 친구들 응원 말풍선 ══════════ */
+  var FRIENDS = [
+    { img: "chiikawa-c1.png", name: "치이카와", text: "공주님, 오늘도 파이팅이야…! 🎀" },
+    { img: "chiikawa-c2.png", name: "하치와레", text: "어떻게든 될 거야! 우리가 다 챙겨뒀어!" },
+    { img: "chiikawa-c3.png", name: "우사기", text: "야하~! 우라~!! ✨" },
+    { img: "chiikawa-c4.png", name: "모몽가", text: "공주님, 잠깐 쉬어 가도 괜찮아… 🍓" },
+    { img: "chiikawa-c1.png", name: "치이카와", text: "오늘 매물이랑 경매는 우리가 지켜보고 있어… 👀" },
+    { img: "chiikawa-c2.png", name: "하치와레", text: "럭키가 다 알아서 하고 있대! 믿어도 돼!" },
+    { img: "chiikawa-c3.png", name: "우사기", text: "우라~! 오늘도 반짝반짝 가자! 🌟" },
+    { img: "chiikawa-c4.png", name: "모몽가", text: "체크리스트 하나씩… 같이 해보자… 💜" },
+    { img: "chiikawa-c1.png", name: "치이카와", text: "물 마시고 잠깐 눈 감아… 우리가 지킬게… 🍵" },
+    { img: "chiikawa-c2.png", name: "하치와레", text: "오늘 하루도 고생 많았어! 내일도 함께하자!" }
+  ];
+  var fbBox = document.getElementById("friendBubble");
+  var fbFace = document.getElementById("fbFace");
+  var fbName = document.getElementById("fbName");
+  var fbText = document.getElementById("fbText");
+  var fbIdx = Math.floor(Math.random() * FRIENDS.length);
+
+  function fbShow(i, soft) {
+    var f = FRIENDS[(i + FRIENDS.length) % FRIENDS.length];
+    fbIdx = (i + FRIENDS.length) % FRIENDS.length;
+    if (soft && fbName.textContent === f.name && fbText.textContent === f.text) { return; }
+    fbFace.src = f.img;
+    fbFace.alt = f.name;
+    fbName.textContent = f.name;
+    fbText.textContent = f.text;
+    fbBox.style.animation = "none";
+    void fbBox.offsetWidth;
+    fbBox.style.animation = "pop .28s ease-out";
+  }
+  function fbNext() {
+    var n = fbIdx + 1 + Math.floor(Math.random() * (FRIENDS.length - 1));
+    fbShow(n, true);
+  }
+  if (fbBox) {
+    fbShow(fbIdx, false);
+    fbBox.addEventListener("click", fbNext);
+    fbBox.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fbNext(); }
+    });
+    setInterval(fbNext, 11000);
+  }
 
   /* ══════════ v2.0 · 정기 루틴 접기/펼치기 ══════════ */
   var accBtn = document.getElementById("accDaily");
