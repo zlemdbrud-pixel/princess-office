@@ -1473,6 +1473,54 @@
     .theme-btn{padding:7px 9px;font-size:9.5px}
     .req-chip{font-size:10px;padding:7px 10px}
   }
+
+  /* ══════════════════════════════════════════════════════════
+     🗺️ v3.4 · 방 전환 동선 개선 + 플로팅 위로 버튼
+     ══════════════════════════════════════════════════════════ */
+  /* 오피스 맵 — 한 화면에 그리드 + 상세 상단이 함께 들어오게 컴팩트 */
+  .omap{padding:10px 10px 9px}
+  .omap-top{margin-bottom:7px}
+  .omap-grid{gap:6px}
+  .room{padding:7px 8px;gap:6px;border-radius:13px}
+  .room-ch{width:31px;height:31px;border-radius:10px}
+  .room-ch img{width:27px;height:27px}
+  .room-t{font-size:10.5px}
+  .room-s{font-size:8px;margin-top:1.5px}
+  .room-en{font-size:5.5px;top:5px;right:6px}
+
+  /* 상세 시트 상단 — 6개 방 원터치 전환 칩 (스크롤 없이 그 자리 전환) */
+  .pd-switch{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;
+    margin:0 0 12px;padding:4px;border-radius:14px;
+    background:rgba(0,0,0,.18);border:1px solid rgba(236,232,240,.075)}
+  .pd-switch button{appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;
+    padding:7px 0 6px;border-radius:10px;border:1px solid transparent;background:transparent;
+    color:var(--muted);font-size:10.5px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;
+    transition:background .18s,border-color .18s,color .18s,transform .14s,box-shadow .18s}
+  .pd-switch button:active{transform:scale(.94)}
+  .pd-switch button.on{background:linear-gradient(160deg,rgba(242,156,184,.30),rgba(242,156,184,.12));
+    border-color:rgba(242,156,184,.50);color:#FFF1F6;box-shadow:0 5px 12px rgba(214,107,146,.22)}
+  html:not(.dark) .pd-switch{background:#FFF6FA;border-color:#EFDDE4}
+  html:not(.dark) .pd-switch button{color:#A0838D}
+  html:not(.dark) .pd-switch button.on{background:linear-gradient(160deg,#FCEBF1,#FFF7FA);
+    border-color:#E84A7F;color:#B34168;box-shadow:0 5px 12px rgba(232,74,127,.14)}
+
+  /* 플로팅 ⬆ 위로 버튼 — 스크롤 내렸을 때만 */
+  .to-top{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;
+    width:43px;height:43px;border-radius:50%;cursor:pointer;line-height:1;
+    border:1px solid rgba(242,156,184,.34);color:#FFD9E6;font-size:16px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,rgba(82,52,67,.95),rgba(45,33,40,.97));
+    box-shadow:0 10px 24px rgba(0,0,0,.42),0 0 0 4px rgba(242,156,184,.055);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    opacity:0;transform:translateY(14px) scale(.86);pointer-events:none;
+    transition:opacity .26s ease,transform .26s cubic-bezier(.34,1.56,.64,1)}
+  .to-top.show{opacity:1;transform:none;pointer-events:auto}
+  .to-top:active{transform:scale(.92)}
+  /* 위로 버튼이 떠 있을 때 토스트·푸터가 가리지 않게 */
+  body.totop .toast{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .foot{padding-bottom:52px}
+  html:not(.dark) .to-top{background:linear-gradient(160deg,#5A3345,#3D2731);color:#FFE3EC;
+    border-color:rgba(232,74,127,.35);box-shadow:0 10px 24px rgba(90,51,69,.28),0 0 0 4px rgba(232,74,127,.05)}
 </style>
 <script>
   /* v3.3 · 저장된 테마가 라이트면 첫 페인트 전에 다크를 해제 (기본값 = 소프트 다크) */
@@ -1513,7 +1561,7 @@
     <div class="h-badge"><span class="dot"></span>가동 중</div>
   </header>
   <div class="hdr-bar">
-    <span class="ver-badge">v3.3</span>
+    <span class="ver-badge">v3.4</span>
     <span class="hdr-stamp" id="hdrStamp"></span>
     <button class="refresh-btn" id="hdrRefresh" type="button" title="최신 내용을 다시 불러옵니다">
       <span class="ico" aria-hidden="true">🔄</span><span class="lbl">새로고침</span>
@@ -2019,9 +2067,11 @@
     </div>
     <div class="foot-en">Keep calm &amp; stay cute</div>
     <div class="f1">👑 공주님 비서실 · 럭키 수석 집사</div>
-    <div class="f2">v3.3 · 럭키 집사 비서실 · 치이카와 친구들 테마 · 업데이트 2026-12-10 19:30 KST<br>기준 시각 2026-12-10 (목) 07:46<br>등록된 루틴과 오늘 보고만 담았습니다 · 이 기기에만 저장되는 메모 포함</div>
+    <div class="f2">v3.4 · 럭키 집사 비서실 · 치이카와 친구들 테마 · 업데이트 2026-12-10 19:52 KST<br>기준 시각 2026-12-10 (목) 07:46<br>등록된 루틴과 오늘 보고만 담았습니다 · 이 기기에만 저장되는 메모 포함</div>
   </div>
 </div>
+
+<button class="to-top" id="toTop" type="button" aria-label="맨 위로" title="맨 위로">⬆</button>
 
 <div class="toast" id="toast"></div>
 
@@ -2121,13 +2171,40 @@
     t.addEventListener("click", function () { showTab(t.getAttribute("data-tab")); });
   });
 
+  /* ══════════ v3.4 · 플로팅 위로 버튼 ══════════ */
+  var toTop = document.getElementById("toTop");
+  function toTopCheck() {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var on = y > 240;
+    toTop.classList.toggle("show", on);
+    document.body.classList.toggle("totop", on);
+  }
+  window.addEventListener("scroll", toTopCheck, { passive: true });
+  toTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  toTopCheck();
+
   var badges = Array.prototype.slice.call(document.querySelectorAll(".room, .badge"));
   var detail = document.getElementById("partDetail");
+
+  var SWITCH = [["hq", "지휘실"], ["home", "부동산"], ["trip", "히로시마"],
+    ["gift", "경품"], ["work", "일정"], ["life", "자산"]];
+
+  function switchBar(key) {
+    var h = '<div class="pd-switch" role="tablist" aria-label="방 전환">';
+    SWITCH.forEach(function (r) {
+      var on = r[0] === key;
+      h += '<button type="button" role="tab" data-go="' + r[0] + '"' +
+        (on ? ' class="on"' : '') + ' aria-selected="' + (on ? "true" : "false") + '">' + r[1] + "</button>";
+    });
+    return h + "</div>";
+  }
 
   function renderPart(key) {
     var p = PARTS[key];
     if (!p) { return; }
-    var html = '<div class="pd-head"><div class="pd-emoji">' + p.emoji + '</div>' +
+    var html = switchBar(key) + '<div class="pd-head"><div class="pd-emoji">' + p.emoji + '</div>' +
       '<div><div class="pd-name">' + p.name + '</div><div class="pd-sub">' + p.sub + '</div></div></div>' +
       '<ul class="pd-list">';
     p.items.forEach(function (it) {
@@ -2144,6 +2221,9 @@
     if (key === "trip") { html += tripHTML(); }
     detail.innerHTML = html;
     if (key === "trip") { bindTrip(); }
+    Array.prototype.forEach.call(detail.querySelectorAll(".pd-switch button"), function (b) {
+      b.addEventListener("click", function () { renderPart(b.getAttribute("data-go")); });
+    });
     detail.style.animation = "none";
     void detail.offsetWidth;
     detail.style.animation = "";
@@ -2156,9 +2236,6 @@
   badges.forEach(function (b) {
     b.addEventListener("click", function () {
       renderPart(b.getAttribute("data-part"));
-      if (window.innerWidth < 520) {
-        detail.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
     });
   });
 
@@ -2394,7 +2471,7 @@
 
   document.getElementById("chipTrip").addEventListener("click", function () {
     renderPart("trip");
-    detail.scrollIntoView({ behavior: "smooth", block: "start" });
+    detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 
   /* ══════════ v2.0 · 퀵 메모 & 럭키에게 시킬 일 ══════════ */
