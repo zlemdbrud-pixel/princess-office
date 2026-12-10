@@ -8,10 +8,10 @@
 <meta name="apple-mobile-web-app-title" content="공주님 비서실">
 <meta name="description" content="공주님 비서실 · 럭키 수석 집사 본부">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<link rel="manifest" href="manifest.json?v=4.2">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-pink-usagi.png?v=4.2">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-pink-usagi.png?v=4.2">
-<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-pink-usagi.png?v=4.2">
+<link rel="manifest" href="manifest.json?v=4.4">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-pink-usagi.png?v=4.4">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-pink-usagi.png?v=4.4">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-pink-usagi.png?v=4.4">
 <title>🎀 공주님 비서실 · 럭키 집사 본부</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -138,6 +138,20 @@
     margin-top:12px;background:#FFF2F6;border:1px dashed #F3B9CF;border-radius:13px;
     padding:10px 12px;font-size:11.5px;line-height:1.55;color:#9A5670;font-weight:600
   }
+
+  /* ── v4.3 · 오피스맵 바로 아래 인라인 방 상세 (팝업 없음) ── */
+  .odetail{position:relative;display:none;margin-top:10px}
+  .odetail.on{display:block}
+  .odetail .sheet{margin-top:0}
+  .odetail .pd-head{padding-right:30px}
+  .od-x{
+    position:absolute;right:9px;top:9px;z-index:2;appearance:none;-webkit-appearance:none;
+    width:26px;height:26px;padding:0;border-radius:50%;border:1px solid #F3D2DF;background:#FFFFFF;
+    color:#8B6472;font-size:12px;line-height:1;font-family:inherit;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 10px rgba(74,43,56,.10)
+  }
+  .od-x:active{transform:scale(.92)}
 
   /* ── 루틴 카드 ── */
   .routine{
@@ -1125,6 +1139,8 @@
   html.dark .pd-list li::before{background:rgba(243,182,204,.55)}
   html.dark .pd-note{background:rgba(235,220,178,.075);border:1px dashed rgba(235,220,178,.30);color:#E6DCBE}
   html.dark .pd-note b{color:#F0E4BE}
+  html.dark .od-x{background:#3A3344;border-color:rgba(243,182,204,.22);color:#F7CFDD;
+    box-shadow:0 4px 10px rgba(20,15,24,.34)}
   html.dark .routine,html.dark .meet,html.dark .memo,html.dark .stat{
     background:#332D3B;border:1px solid rgba(255,224,236,.09);box-shadow:0 6px 16px rgba(30,24,34,.26)
   }
@@ -2172,6 +2188,124 @@
   .mm-p{margin:9px 0 10px;font-size:11.5px;color:var(--ink-soft);font-weight:500}
   .rules-more{margin-bottom:12px;padding:13px 15px}
   .rules-more[open] .memo{margin-top:9px}
+
+  /* ══════════════════════════════════════════════════════════
+     🏰 v4.4 · 비서실 통합(오피스맵+작업실) · 오피스맵 2방 · 인라인 상세
+     · 390px 기준으로 글씨 크기·줄간격·여백을 한 단계 키워 시원하게
+     ══════════════════════════════════════════════════════════ */
+
+  /* ── 2탭 (비서실 · 도구함) ── */
+  .tabs{grid-template-columns:repeat(2,1fr);gap:10px;margin:12px -16px;padding:8px 16px}
+  .tab{padding:10px 6px 11px;gap:3px;border-radius:15px}
+  .tab .ico{width:30px;height:30px}
+  .tab-t{font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+  .tab-en{font-size:8.5px;letter-spacing:.16em}
+
+  /* ── 오피스 맵 2방 ── */
+  .omap{padding:14px 13px 13px;border-radius:22px;margin-top:6px}
+  .omap-top{margin-bottom:10px;gap:6px}
+  .omap-hint{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .omap-eyebrow{font-size:10px;letter-spacing:.2em}
+  .omap-hint{font-size:11.5px;letter-spacing:-.01em}
+  .omap-grid{grid-template-columns:repeat(2,1fr);gap:9px}
+  .room{padding:14px 10px 13px;gap:7px;border-radius:16px}
+  .room:active{transform:scale(.98)}
+  .room-ch{width:46px;height:46px;border-radius:14px}
+  .room-ch img{width:42px;height:42px}
+  .room-t{font-size:14.5px;letter-spacing:-.03em}
+  .room-s{font-size:11px;margin-top:3px;letter-spacing:-.01em}
+  .room-en{font-size:6.5px;top:7px;right:8px;letter-spacing:.14em}
+  .room.on{box-shadow:0 10px 22px rgba(214,107,146,.26)}
+  html:not(.dark) .room{padding:14px 10px 13px}
+
+  /* ── 인라인 방 상세 ── */
+  .odetail{margin-top:12px}
+  .odetail .sheet{padding:17px 16px 15px;border-radius:22px}
+  .odetail .pd-head{padding-right:32px;margin-bottom:13px;gap:11px}
+  .pd-emoji{width:42px;height:42px;border-radius:13px;font-size:21px}
+  .pd-name{font-size:16.5px;letter-spacing:-.03em}
+  .pd-sub{font-size:12.5px;margin-top:3px}
+  .pd-list li{font-size:14px;line-height:1.68;margin-bottom:12px;padding-left:16px}
+  .pd-list li::before{top:8px;width:5.5px;height:5.5px}
+  .pi-t{font-size:14.5px;line-height:1.55}
+  .pi-c{font-size:13.5px;line-height:1.72}
+  .pd-note{font-size:12.5px;line-height:1.66;margin-top:13px;padding:11px 13px}
+  .od-x{width:28px;height:28px;font-size:13px;right:11px;top:11px}
+
+  /* 접기 버튼(자세히 보기) — 손가락에 맞게 조금 크게, 대신 테두리 가볍게 */
+  .more{margin-top:9px}
+  .more>summary{font-size:12.5px;padding:7px 12px;min-height:32px;gap:6px}
+  .more>summary span::after{font-size:12px}
+
+  /* ── 상단: 헤더 · 날씨 · D-Day · 브리핑 바 ── */
+  .h-title{font-size:21px}
+  .h-sub{font-size:12px}
+  .h-eyebrow{font-size:9.5px}
+  .wx{font-size:11.5px;padding:9px 12px;gap:6px}
+  .wx-ico{font-size:15px}
+  .wx-temp{font-size:15.5px}
+  .wx-m{font-size:10.5px}
+  .dday{padding:11px 13px 10px;border-radius:16px;margin-top:10px}
+  .dd-label{font-size:13.5px}
+  .dd-sub{font-size:11px;margin-top:2px}
+  .dd-num{font-size:22px}
+  .dd-clock{font-size:10.5px}
+  .dd-chip{font-size:10.5px;padding:4px 9px;gap:5px}
+  .dd-strip{margin-top:9px;gap:5px}
+  .cheer{margin-top:9px;padding:3px 11px;border-radius:13px}
+  .cheer-row{min-height:34px;gap:8px}
+  .cheer-lab b{font-size:11.5px}
+  .cheer-lab span{font-size:9.5px}
+  .cfr{width:30px;height:30px;border-radius:10px}
+  .cheer-hint{font-size:9.5px}
+
+  /* ── 통합된 작업실 영역 ── */
+  .meet-head{margin-top:18px}
+  .meet-head .mh-t{font-size:14.5px}
+  .meet-head .mh-n{font-size:12px}
+  .meet{margin-top:9px}
+  .m-title{font-size:15px}
+  .m-body{font-size:13.5px;line-height:1.65}
+  .m-date{font-size:12px;padding:5px 10px}
+  .m-tag{font-size:11.5px;padding:5px 10px}
+  .sec-label{font-size:12.5px;padding:6px 11px}
+  .routine{padding:15px 16px}
+  .r-title{font-size:15px}
+  .r-desc{font-size:13.5px;line-height:1.62}
+  .r-time{font-size:12.5px}
+  .mini-list li{padding:10px 11px}
+  .ml-t{font-size:13.5px}
+  .acc{padding:14px 15px;border-radius:16px}
+  .acc-t{font-size:14.5px}
+  .acc-t small{font-size:11.5px}
+  .acc-n{font-size:12px}
+  .card{padding:16px 16px 15px}
+  .card h2{font-size:17px}
+  .card p{font-size:13.5px}
+  .note-add input{font-size:14.5px;padding:12px 13px}
+  .note-add button{font-size:14px;padding:12px 16px}
+  .note-foot button{font-size:13px;padding:12px 10px}
+  .tool-cap{font-size:12.5px}
+  .tool-chips{gap:7px;margin-bottom:14px}
+  .tchip{font-size:11.5px;padding:11px 2px;border-radius:11px}
+  .foot .f2{font-size:12px;line-height:1.75}
+
+  /* 아주 좁은 화면(≤360px)만 살짝 줄인다 */
+  @media (max-width:360px){
+    .tab-t{font-size:12.5px}
+    .dd-chip{font-size:10px;padding:4px 7px}
+    .room{padding:12px 9px 11px}
+    .room-ch{width:40px;height:40px}
+    .room-ch img{width:36px;height:36px}
+    .room-t{font-size:13.5px}
+    .room-s{font-size:10.5px}
+    .pd-name{font-size:15.5px}
+    .pd-list li{font-size:13.5px}
+    .pi-t{font-size:14px}
+    .cheer-lab b{font-size:11px}
+    .dd-num{font-size:20px}
+  }
+
 </style>
 <script>
   /* v3.3 · 저장된 테마가 라이트면 첫 페인트 전에 다크를 해제 (기본값 = 소프트 다크) */
@@ -2203,7 +2337,7 @@
 
   <!-- 헤더 -->
   <header class="header">
-    <div class="crown"><img src="assets/usagi-pink.png?v=4.2" alt="핑크 우사기" width="54" height="54"></div>
+    <div class="crown"><img src="assets/usagi-pink.png?v=4.4" alt="핑크 우사기" width="54" height="54"></div>
     <div>
       <div class="h-eyebrow">Princess Office · Chiikawa</div>
       <h1 class="h-title">공주님 비서실 <span class="hh">🎀</span></h1>
@@ -2212,7 +2346,7 @@
     <div class="h-badge"><span class="dot"></span>가동 중</div>
   </header>
   <div class="hdr-bar">
-    <span class="ver-badge">v4.2</span>
+    <span class="ver-badge">v4.4</span>
     <span class="hdr-stamp" id="hdrStamp"></span>
     <button class="refresh-btn" id="hdrRefresh" type="button" title="최신 내용을 다시 불러옵니다">
       <span class="ico" aria-hidden="true">🔄</span><span class="lbl">새로고침</span>
@@ -2272,10 +2406,9 @@
     </div>
   </section>
 
-  <!-- 탭 -->
+  <!-- 탭 (v4.4 · 오피스맵 + 작업실 = 비서실 1탭) -->
   <nav class="tabs" role="tablist">
-    <button class="tab on" data-tab="map" role="tab" aria-selected="true"><span class="ico"><img src="chiikawa-c1.png?v=5" alt=""></span><span class="tab-t">오피스 맵</span><span class="tab-en">Map</span></button>
-    <button class="tab" data-tab="work" role="tab" aria-selected="false"><span class="ico"><img src="chiikawa-c3.png?v=5" alt=""></span><span class="tab-t">작업실</span><span class="tab-en">Work</span></button>
+    <button class="tab on" data-tab="map" role="tab" aria-selected="true"><span class="ico"><img src="chiikawa-c1.png?v=5" alt=""></span><span class="tab-t">비서실</span><span class="tab-en">Office</span></button>
     <button class="tab" data-tab="tools" role="tab" aria-selected="false"><span class="ico"><img src="chiikawa-c4.png?v=5" alt=""></span><span class="tab-t">도구함</span><span class="tab-en">Tools</span></button>
   </nav>
 
@@ -2284,7 +2417,7 @@
     <div class="omap" aria-label="치이카와 오피스 맵">
       <div class="omap-top">
         <span class="omap-eyebrow">Office map · Chiikawa</span>
-        <span class="omap-hint">방을 누르면 열려요</span>
+        <span class="omap-hint">방을 누르면 펼쳐져요</span>
       </div>
       <div class="omap-grid">
         <button class="room on" type="button" data-part="home">
@@ -2297,23 +2430,16 @@
           <span class="room-body"><span class="room-t">경품·이벤트</span><span class="room-s">21건 · 발표 12/14</span></span>
           <span class="room-en">GIFT</span>
         </button>
-        <button class="room" type="button" data-part="work">
-          <span class="room-ch ch-a"><img src="chiikawa-c1.png?v=5" alt="치이카와" loading="lazy"></span>
-          <span class="room-body"><span class="room-t">일정·업체</span><span class="room-s">일정 4건 · 업체</span></span>
-          <span class="room-en">WORK</span>
-        </button>
       </div>
     </div>
-  </section>
 
-  <!-- ══ 작업실 (회의실 + 작업실 통합) ══ -->
-  <section class="panel" id="panel-work">
-    <div class="card has-sticker">
-      <img class="card-sticker" src="chiikawa-c3.png?v=5" alt="" loading="lazy">
-      <span class="pill">🛠️ 작업실 · 12/10</span>
-      <h2>결정 2건 · 오늘 완료 3건</h2>
-      <p>답만 주시면 바로 처리하고, 나머지는 알아서 돌아갑니다.</p>
+    <!-- v4.3 · 방 상세는 팝업 대신 오피스맵 바로 아래에 인라인으로 -->
+    <div class="odetail" id="officeDetail" aria-live="polite">
+      <button class="od-x" id="officeDetailX" type="button" aria-label="방 상세 접기" title="접기">✕</button>
+      <div class="sheet" id="partDetail"></div>
     </div>
+
+    <!-- ══ v4.4 · 작업실 통합 — 대기 안건 · 오늘 한 일 · 루틴 ══ -->
 
     <div class="meet-head wait">
       <span class="mh-t">⏳ 결정 대기</span>
@@ -2350,17 +2476,7 @@
       <div class="pd-note">📌 오늘 하루 비·이슬비, 체감 0°C. 우산 챙기세요.</div>
     </div>
 
-    <span class="sec-label"><img class="mini" src="chiikawa-c3.png?v=5" alt="" loading="lazy">1회성 예약 <span class="cnt">2건</span></span>
-
-    <div class="routine">
-      <div class="r-title">⚖️ 동작상떼빌 3차 준비</div>
-      <div class="r-meta"><span class="r-time gold">01/05 · 01/18 09:30</span><b class="r-dd" data-at="2027-01-05T09:30:00+09:00">D-26</b></div>
-      <div class="r-desc">1/20 입찰 전 대출·체납·수표 점검</div>
-      <details class="more">
-        <summary><span>자세히 보기</span></summary>
-        <div class="pi-c">1/20 10:00 입찰(최저 8억 8,960만). 1/5 대출 가심사·관리사무소 체납 확인, 1/18 보증금 수표·대리입찰 서류 최종 점검.</div>
-      </details>
-    </div>
+    <span class="sec-label"><img class="mini" src="chiikawa-c3.png?v=5" alt="" loading="lazy">1회성 예약 <span class="cnt">1건</span></span>
 
     <div class="routine">
       <div class="r-title">⛸️ 마곡 스케이트장 예약</div>
@@ -2448,6 +2564,7 @@
       <div class="memo"><div class="mi">🔒</div><div><div class="mt">개인정보 보호</div><div class="mb">통화·문자·메일은 <b>승인 후에만</b>.</div></div></div>
     </details>
   </section>
+
 
   <!-- ══ 도구함 ══ -->
   <section class="panel" id="panel-tools">
@@ -2691,7 +2808,7 @@
     </div>
     <div class="foot-en">Keep calm &amp; stay cute</div>
     <div class="f1">👑 공주님 비서실 · 럭키 수석 집사</div>
-    <div class="f2">v4.2 · 3탭(맵·작업실·도구함) · 오피스 맵 3방 · 도구함 4종<br>앱·부동산 동기화 매일 07:00 · 업데이트 2026-12-10 KST<br>등록된 루틴과 오늘 보고만 담았습니다 · 이 기기에만 저장되는 메모 포함</div>
+    <div class="f2">v4.4 · 2탭(비서실·도구함) · 오피스 맵 2방 · 도구함 4종<br>앱·부동산 동기화 매일 07:00 · 업데이트 2026-12-10 KST<br>등록된 루틴과 오늘 보고만 담았습니다 · 이 기기에만 저장되는 메모 포함</div>
   </div>
 </div>
 
@@ -2701,7 +2818,7 @@
   <div class="modal-wrap">
     <button class="modal-x" id="quickPopX" type="button" aria-label="닫기">✕</button>
     <div class="modal-sheet">
-      <div class="sheet" id="partDetail"></div>
+      <div class="sheet" id="annivDetail"></div>
     </div>
   </div>
 </div>
@@ -2736,22 +2853,11 @@
       ],
       note: "당첨되면 바로 알려드리고, 수령 정보만 그때 여쭙습니다."
     },
-    work: {
-      emoji: "📅",
-      name: "일정·업체 · 치이카와",
-      sub: "타임트리 · 업체 사이트",
-      items: [
-        { t: "이번 주 일정 4건", d: "12/11(금) 19:30 저녁 약속 · 12/12(토) 13:50 결혼식, 20:00 모임 · 12/13(일) 동기 신년회, 19:00 어머니 생신 모임 · 12/17(목) 17:30 호텔 회식" },
-        { t: "업체 사이트 운영 중", d: "shootingstarnet.com HTTPS·네이버 소유확인 완료, 담당자 피드백 대기." }
-      ],
-      note: "업체 사이트 담당자 답이 오면 정리해서 바로 알려드립니다."
-    },
   };
 
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
   var panels = {
     map: document.getElementById("panel-map"),
-    work: document.getElementById("panel-work"),
     tools: document.getElementById("panel-tools")
   };
 
@@ -2831,23 +2937,23 @@
 
   var badges = Array.prototype.slice.call(document.querySelectorAll(".room, .badge"));
   var detail = document.getElementById("partDetail");
+  var officeDetail = document.getElementById("officeDetail");
+  var officeDetailX = document.getElementById("officeDetailX");
+  var annivDetail = document.getElementById("annivDetail");
 
-  var SWITCH = [["home", "부동산"], ["gift", "경품"], ["work", "일정"]];
-
-  function switchBar(key) {
-    var h = '<div class="pd-switch" role="tablist" aria-label="방 전환">';
-    SWITCH.forEach(function (r) {
-      var on = r[0] === key;
-      h += '<button type="button" role="tab" data-go="' + r[0] + '"' +
-        (on ? ' class="on"' : '') + ' aria-selected="' + (on ? "true" : "false") + '">' + r[1] + "</button>";
+  function partOn(key) {
+    badges.forEach(function (b) {
+      var on = !!key && b.getAttribute("data-part") === key;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.setAttribute("aria-expanded", on ? "true" : "false");
     });
-    return h + "</div>";
   }
 
   function renderPart(key) {
     var p = PARTS[key];
     if (!p) { return; }
-    var html = switchBar(key) + '<div class="pd-head"><div class="pd-emoji">' + p.emoji + '</div>' +
+    var html = '<div class="pd-head"><div class="pd-emoji">' + p.emoji + '</div>' +
       '<div><div class="pd-name">' + p.name + '</div><div class="pd-sub">' + p.sub + '</div></div></div>' +
       '<ul class="pd-list">';
     p.items.forEach(function (it) {
@@ -2862,30 +2968,32 @@
     html += "</ul>";
     if (p.note) { html += '<div class="pd-note">' + p.note + "</div>"; }
     detail.innerHTML = html;
-    Array.prototype.forEach.call(detail.querySelectorAll(".pd-switch button"), function (b) {
-      b.addEventListener("click", function () { renderPart(b.getAttribute("data-go")); });
-    });
     detail.style.animation = "none";
     void detail.offsetWidth;
     detail.style.animation = "";
-    badges.forEach(function (b) {
-      b.classList.toggle("on", b.getAttribute("data-part") === key);
-      b.setAttribute("aria-pressed", b.getAttribute("data-part") === key ? "true" : "false");
-    });
+    if (officeDetail) { officeDetail.classList.add("on"); }
+    partOn(key);
   }
 
+  function partClose() {
+    if (officeDetail) { officeDetail.classList.remove("on"); }
+    partOn(null);
+  }
+
+  /* v4.3 · 방 카드를 누르면 팝업 대신 바로 아래 인라인 상세가 바뀐다 (스크롤 이동 없음) */
   badges.forEach(function (b) {
     b.addEventListener("click", function () {
       renderPart(b.getAttribute("data-part"));
-      popOpen();
     });
   });
+  if (officeDetailX) { officeDetailX.addEventListener("click", partClose); }
+  renderPart("home");
 
   /* ══════════ v2.0 · 실시간 D-Day (KST 기준) ══════════ */
   var DDAYS = [
     { id: "hosp", ico: "📌", short: "1월 상담", label: "1월 상담 예약", at: "2027-01-09T13:00:00+09:00", sub: "1월 9일 13:00 확정" },
     { id: "trip", ico: "✈️", short: "히로시마", label: "히로시마 여행 출발", at: "2027-01-29T13:40:00+09:00", sub: "인천 13:40 출발 · 3박 4일" },
-    { id: "d100", ico: "💍", short: "결혼 100일", label: "결혼 100일 (2026.10.25~)", at: "2027-02-01T00:00:00+09:00", sub: "10월 25일 결혼식 · 히로시마에서 맞는 100일" }
+    { id: "d100", ico: "💍", short: "100일", label: "결혼 100일 (2026.10.25~)", at: "2027-02-01T00:00:00+09:00", sub: "10월 25일 결혼식 · 히로시마에서 맞는 100일" }
   ];
 
   var ddStrip = document.getElementById("ddStrip");
@@ -3846,7 +3954,7 @@
   });
 
   function popShow(html) {
-    detail.innerHTML = html;
+    annivDetail.innerHTML = html;
     popOpen();
     var g = document.getElementById("popGiftMore");
     if (g) {
@@ -4211,7 +4319,7 @@
     };
   }
   function renderAnniv() {
-    if (!detail) { return; }
+    if (!annivDetail) { return; }
     var diffDays = Math.round((annivToday() - annivUtc(ANNIV_BASE)) / 86400000);
     var dayNow = diffDays >= 0 ? diffDays + 1 : diffDays;
     var base = annivAt(1);
@@ -4234,7 +4342,7 @@
         '<span class="an-r">' + right + '</span></li>';
     });
     html += '</ul>' + '<div class="pd-note">결혼식(10/25)을 1일째로 세어 100·200·300일과 1주년(10/25), 500·700·1000일을 표시합니다.</div>';
-    detail.innerHTML = html;
+    annivDetail.innerHTML = html;
   }
 
   /* ══════════ v3.7 · 🎁 짠테크·경품 누적 수익판 ══════════ */
