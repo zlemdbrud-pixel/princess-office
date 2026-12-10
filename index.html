@@ -8,10 +8,10 @@
 <meta name="apple-mobile-web-app-title" content="공주님 비서실">
 <meta name="description" content="공주님 비서실 · 럭키 수석 집사 본부">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<link rel="manifest" href="manifest.json?v=4.4">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-pink-usagi.png?v=4.4">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-pink-usagi.png?v=4.4">
-<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-pink-usagi.png?v=4.4">
+<link rel="manifest" href="manifest.json?v=4.5">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-pink-usagi.png?v=4.5">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-pink-usagi.png?v=4.5">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-pink-usagi.png?v=4.5">
 <title>🎀 공주님 비서실 · 럭키 집사 본부</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1577,7 +1577,7 @@
   .panel,#partDetail,.pd-switch{scroll-margin-top:calc(74px + env(safe-area-inset-top,0px))}
 
   /* ══════════════════════════════════════════════════════════
-     ⚡ v3.6 · 첫 화면 슬림화 + 치이카와 퀵 비서 바 + 임장 체크
+     ⚡ v3.6 · 첫 화면 슬림화 + 치이카와 퀵 비서 바
      ══════════════════════════════════════════════════════════ */
   /* ── 여백 압축 (헤더 · D-Day · 탭 · 복사 칩) ── */
   body{padding:12px 16px 44px}
@@ -1669,87 +1669,6 @@
   html:not(.dark) .qk-c .qk-s{color:#8A6E12}
   html:not(.dark) .qk-d .qk-s{color:#7C5A93}
 
-  /* ── 🏠 임장·매물 체크리스트 ── */
-  .visit{margin-top:12px}
-  .visit-toggle{
-    appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;
-    display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:10px 12px;
-    border-radius:12px;border:1px dashed rgba(243,182,204,.42);background:rgba(243,182,204,.08);
-    color:var(--ink);font-size:12.5px;font-weight:800;letter-spacing:-.02em;
-    transition:background .18s,border-color .18s,transform .14s
-  }
-  .visit-toggle:active{transform:scale(.985)}
-  .vt-ico{font-size:14px;line-height:1}
-  .vt-t{flex:1;text-align:left}
-  .vt-n{font-size:11px;font-weight:800;color:#F7CFDD;font-variant-numeric:tabular-nums}
-  .vt-caret{font-size:11px;color:var(--muted);transition:transform .22s}
-  .visit.open .vt-caret{transform:rotate(180deg)}
-  .visit.open .visit-toggle{background:rgba(243,182,204,.14);border-color:rgba(243,182,204,.58)}
-  .visit-body{margin-top:11px}
-  .visit-input,.visit-memo input{
-    appearance:none;-webkit-appearance:none;font-family:inherit;width:100%;
-    padding:11px 12px;border-radius:11px;border:1px solid rgba(255,224,236,.15);
-    background:rgba(255,255,255,.05);color:var(--ink);font-size:13.5px;font-weight:600;
-    letter-spacing:-.01em
-  }
-  .visit-input::placeholder,.visit-memo input::placeholder{color:var(--muted);font-weight:600;font-size:12.5px}
-  .visit-input:focus,.visit-memo input:focus{outline:none;border-color:#F3B6CC;box-shadow:0 0 0 3px rgba(243,182,204,.16)}
-  .visit-checks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}
-  .vck{
-    appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;
-    display:flex;align-items:center;gap:6px;padding:9px 10px;border-radius:11px;
-    border:1px solid rgba(255,224,236,.12);background:rgba(255,255,255,.04);
-    color:var(--ink-soft);font-size:12px;font-weight:700;letter-spacing:-.03em;
-    transition:background .16s,border-color .16s,color .16s,transform .14s
-  }
-  .vck:active{transform:scale(.97)}
-  .vc-i{font-size:13px;line-height:1}
-  .vck.on{background:linear-gradient(160deg,rgba(243,182,204,.30),rgba(243,182,204,.10));
-    border-color:rgba(243,182,204,.58);color:#FFF1F6;box-shadow:0 5px 12px rgba(214,107,146,.20)}
-  .visit-memo{display:flex;gap:6px;margin-bottom:10px}
-  .visit-memo input{flex:1;min-width:0}
-  .visit-save{
-    appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;flex:0 0 auto;
-    padding:0 14px;border-radius:11px;border:1px solid #F3B6CC;
-    background:linear-gradient(160deg,#F8DDE7,#E9C0D1);color:#3A2A33;
-    font-size:12.5px;font-weight:800;letter-spacing:-.03em
-  }
-  .visit-save:active{transform:scale(.96)}
-  .vi-item{border:1px solid rgba(255,224,236,.10);background:rgba(255,255,255,.035);
-    border-radius:12px;padding:10px 11px;margin-bottom:7px}
-  .vi-top{display:flex;align-items:baseline;gap:7px}
-  .vi-name{flex:1;min-width:0;font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .vi-score{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#A9DCC8;font-variant-numeric:tabular-nums}
-  .vi-memo{font-size:12px;line-height:1.5;color:var(--ink-soft);margin-top:4px;font-weight:500}
-  .vi-tags{font-size:11px;letter-spacing:.08em;margin-top:5px;opacity:.9}
-  .vi-foot{display:flex;align-items:center;gap:6px;margin-top:7px}
-  .vi-date{font-size:10px;font-weight:700;color:var(--muted);margin-right:auto;font-variant-numeric:tabular-nums}
-  .vi-btn{appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;
-    padding:4px 10px;border-radius:999px;border:1px solid rgba(255,224,236,.16);
-    background:transparent;color:var(--ink-soft);font-size:10.5px;font-weight:800}
-  .vi-btn:active{transform:scale(.95)}
-  .vi-btn.del{color:#F7CFDD;border-color:rgba(243,182,204,.30)}
-  .visit-empty{font-size:12px;line-height:1.6;color:var(--muted);font-weight:600;
-    text-align:center;padding:14px 8px}
-  html:not(.dark) .visit-toggle{background:#FCEBF1;border-color:#F0C4D5;color:#3D2731}
-  html:not(.dark) .visit.open .visit-toggle{background:#F9DEE9;border-color:#E84A7F}
-  html:not(.dark) .vt-n{color:#C93164}
-  html:not(.dark) .visit-input,html:not(.dark) .visit-memo input{background:#FFFAF8;border-color:#EAD8DF}
-  html:not(.dark) .visit-input:focus,html:not(.dark) .visit-memo input:focus{
-    border-color:#E84A7F;box-shadow:0 0 0 3px rgba(232,74,127,.10)}
-  html:not(.dark) .vck{background:#FFFCF8;border-color:#EFDDE4;color:#6E525D}
-  html:not(.dark) .vck.on{background:linear-gradient(160deg,#FCEBF1,#FFF7FA);border-color:#E84A7F;color:#B34168}
-  html:not(.dark) .vi-item{background:#FFFCF8;border-color:#F2E3E9}
-  html:not(.dark) .vi-score{color:#1E8E5A}
-  html:not(.dark) .vi-btn{color:#6E525D;border-color:#EAD8DF}
-  html:not(.dark) .vi-btn.del{color:#C93164;border-color:#F4D6E1}
-  .calc-link{appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;
-    display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;
-    padding:8px 11px;border-radius:10px;border:1px dashed rgba(243,182,204,.34);
-    background:rgba(243,182,204,.07);color:#F7CFDD;font-size:11.5px;font-weight:800;letter-spacing:-.02em}
-  .calc-link:active{transform:scale(.985)}
-  html:not(.dark) .calc-link{background:#FCEBF1;border-color:#F0C4D5;color:#C93164}
   .flash{animation:card-flash 1.35s ease-out}
   @keyframes card-flash{
     0%{box-shadow:0 0 0 0 rgba(243,182,204,.85),0 12px 26px rgba(30,24,34,.32)}
@@ -1767,8 +1686,6 @@
     .qk-ch,.qk-ch img{width:31px;height:31px}
     .qk-t{font-size:9.5px}
     .qk-s{font-size:7.5px}
-    .vck{font-size:11px;padding:8px 9px}
-    .visit-save{font-size:11.5px;padding:0 11px}
   }
   @media (prefers-reduced-motion:reduce){
     .qk-ch img{animation:none!important}
@@ -1799,7 +1716,7 @@
 
   /* ── 🧰 도구함: 도구 선택 칩 + 1개씩 전환 ── */
   .tool-cap{font-size:11px;font-weight:800;color:var(--ink-soft);letter-spacing:-.01em;margin:14px 2px 7px}
-  .tool-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:0 0 12px}
+  .tool-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:0 0 12px}
   .tchip{
     appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;padding:9px 1px;
     border-radius:10px;border:1px solid rgba(255,224,236,.13);background:rgba(255,255,255,.05);
@@ -2345,7 +2262,7 @@
 
   <!-- 헤더 -->
   <header class="header">
-    <div class="crown"><img src="assets/usagi-pink.png?v=4.4" alt="핑크 우사기" width="54" height="54"></div>
+    <div class="crown"><img src="assets/usagi-pink.png?v=4.5" alt="핑크 우사기" width="54" height="54"></div>
     <div>
       <div class="h-eyebrow">Princess Office · Chiikawa</div>
       <h1 class="h-title">공주님 비서실 <span class="hh">🎀</span></h1>
@@ -2354,7 +2271,7 @@
     <div class="h-badge"><span class="dot"></span>가동 중</div>
   </header>
   <div class="hdr-bar">
-    <span class="ver-badge">v4.4</span>
+    <span class="ver-badge">v4.5</span>
     <span class="hdr-stamp" id="hdrStamp"></span>
     <button class="refresh-btn" id="hdrRefresh" type="button" title="최신 내용을 다시 불러옵니다">
       <span class="ico" aria-hidden="true">🔄</span><span class="lbl">새로고침</span>
@@ -2581,7 +2498,6 @@
     <div class="tool-chips" role="tablist" aria-label="도구 선택">
       <button class="tchip on" type="button" data-tool="bud" role="tab" aria-selected="true">💰 총자산</button>
       <button class="tchip" type="button" data-tool="calc" role="tab" aria-selected="false">🧮 경매계산</button>
-      <button class="tchip" type="button" data-tool="visit" role="tab" aria-selected="false">🏠 임장체크</button>
       <button class="tchip" type="button" data-tool="rwd" role="tab" aria-selected="false">🎁 짠테크</button>
     </div>
 
@@ -2722,43 +2638,10 @@
         <summary><span>자세히 보기</span></summary>
         <div class="pi-c">취득세는 <b>3.4%</b>(3.3~3.5%) 참고치, 등기·부대비는 <b>900만 원</b>으로 잡았습니다. 실제 취득세는 취득가·보유 주택 수에 따라 달라집니다. 보증금은 법원 매각조건(최저가의 10%) 기준이라 <b>기일 2~3일 전</b> 자기앞수표 1장으로 준비하세요.</div>
       </details>
-      <button class="calc-link" id="calcVisitLink" type="button">🏠 임장 체크리스트도 같이 열기 →</button>
     </div>
     </div>
 
 
-    <div class="tool-pane" data-tool="visit">
-    <!-- 🏠 v3.6 · 임장·매물 체크리스트 -->
-    <div class="card visit" id="visitCard">
-      <span class="pill">🏠 임장·매물 체크리스트</span>
-      <h2>집 보러 갔을 때, 6가지만</h2>
-      <p>채광·수압·소음·동선을 원터치로 남기고 한 줄 메모로 마무리해요.</p>
-      <button class="visit-toggle" id="visitToggle" type="button" aria-expanded="false" aria-controls="visitBody">
-        <span class="vt-ico" aria-hidden="true">✏️</span>
-        <span class="vt-t" id="visitToggleTxt">기록 열기</span>
-        <span class="vt-n" id="visitCount">0건</span>
-        <span class="vt-caret" aria-hidden="true">▾</span>
-      </button>
-      <div class="visit-body" id="visitBody" hidden>
-        <input class="visit-input" id="visitName" type="text" autocomplete="off"
-               placeholder="단지명·동/층 (예: 샘플단지 105동 8층)" aria-label="단지명과 동·층">
-        <div class="visit-checks" id="visitChecks">
-          <button class="vck" type="button" data-vck="sun" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">☀️</span>채광·향</button>
-          <button class="vck" type="button" data-vck="water" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">🚿</span>수압·배수</button>
-          <button class="vck" type="button" data-vck="noise" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">🔇</span>소음·단열</button>
-          <button class="vck" type="button" data-vck="transit" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">🚇</span>역·출근 동선</button>
-          <button class="vck" type="button" data-vck="repair" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">🔧</span>수리·결로 상태</button>
-          <button class="vck" type="button" data-vck="park" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">🅿️</span>주차·단지 관리</button>
-        </div>
-        <div class="visit-memo">
-          <input id="visitMemo" type="text" autocomplete="off" placeholder="한 줄 메모 (예: 오후 햇살 좋음 · 엘리베이터 대기 짧음)" aria-label="한 줄 메모">
-          <button class="visit-save" id="visitSave" type="button">기록 저장</button>
-        </div>
-        <div class="visit-list" id="visitList"></div>
-        <div class="pd-note">체크·메모는 이 브라우저에만 저장돼요. 다음 임장 때 나란히 비교해 보세요.</div>
-      </div>
-    </div>
-    </div>
     <div class="tool-pane" data-tool="rwd">
     <!-- 🎁 v3.7 · 짠테크·경품 누적 수익판 -->
     <div class="card rwd" id="rwdCard">
@@ -2816,7 +2699,7 @@
     </div>
     <div class="foot-en">Keep calm &amp; stay cute</div>
     <div class="f1">👑 공주님 비서실 · 럭키 수석 집사</div>
-    <div class="f2">v4.4 · 2탭(비서실·도구함) · 오피스 맵 2방 · 도구함 4종<br>앱·부동산 동기화 매일 07:00 · 업데이트 2026-12-10 KST<br>등록된 루틴과 오늘 보고만 담았습니다 · 이 기기에만 저장되는 메모 포함</div>
+    <div class="f2">v4.5 · 2탭(비서실·도구함) · 오피스 맵 2방 · 도구함 3종<br>앱·부동산 동기화 매일 07:00 · 업데이트 2026-12-10 KST<br>등록된 루틴과 오늘 보고만 담았습니다 · 이 기기에만 저장되는 메모 포함</div>
   </div>
 </div>
 
@@ -3706,8 +3589,7 @@
   });
 
 
-  /* ══════════ v3.6 · 치이카와 퀵 비서 바 — 누르면 진짜 기능 ══════════ */
-  var visitCardEl = document.getElementById("visitCard");
+  /* ══════════ 공통 헬퍼 — 탭 아래로 스크롤 · 카드 강조 ══════════ */
 
   function scrollBelowTabs(el, extra) {
     if (!el) { return; }
@@ -3723,218 +3605,6 @@
     el.classList.add("flash");
     setTimeout(function () { el.classList.remove("flash"); }, 1400);
   }
-  /* ══════════ v3.6 · 임장·매물 체크리스트 (localStorage) ══════════ */
-  var VISIT_KEY = "princess_visit_v1";
-  var VISIT_ITEMS = [
-    { id: "sun", i: "☀️", t: "채광·향" },
-    { id: "water", i: "🚿", t: "수압·배수" },
-    { id: "noise", i: "🔇", t: "소음·단열" },
-    { id: "transit", i: "🚇", t: "역·출근 동선" },
-    { id: "repair", i: "🔧", t: "수리·결로 상태" },
-    { id: "park", i: "🅿️", t: "주차·단지 관리" }
-  ];
-  var visitBody = document.getElementById("visitBody");
-  var visitToggle = document.getElementById("visitToggle");
-  var visitToggleTxt = document.getElementById("visitToggleTxt");
-  var visitCount = document.getElementById("visitCount");
-  var visitName = document.getElementById("visitName");
-  var visitMemo = document.getElementById("visitMemo");
-  var visitSave = document.getElementById("visitSave");
-  var visitList = document.getElementById("visitList");
-
-  function visitRead() {
-    try {
-      var a = JSON.parse(localStorage.getItem(VISIT_KEY));
-      return Array.isArray(a) ? a : [];
-    } catch (e) { return []; }
-  }
-  function visitWrite(a) {
-    try { localStorage.setItem(VISIT_KEY, JSON.stringify(a)); } catch (e) {}
-  }
-  function visitPad(n) { return (n < 10 ? "0" : "") + n; }
-  function visitDate(ts) {
-    var d = new Date(ts || Date.now());
-    return visitPad(d.getMonth() + 1) + "/" + visitPad(d.getDate());
-  }
-  function visitOpen(open) {
-    if (!visitCardEl || !visitBody) { return; }
-    visitCardEl.classList.toggle("open", !!open);
-    visitBody.hidden = !open;
-    if (visitToggle) { visitToggle.setAttribute("aria-expanded", open ? "true" : "false"); }
-    if (visitToggleTxt) { visitToggleTxt.textContent = open ? "기록 접기" : "기록 열기"; }
-  }
-  function visitChecked() {
-    var o = {}, n = 0;
-    Array.prototype.forEach.call(document.querySelectorAll(".vck"), function (b) {
-      var on = b.classList.contains("on");
-      o[b.getAttribute("data-vck")] = on;
-      if (on) { n++; }
-    });
-    return { checks: o, n: n };
-  }
-  function visitClear() {
-    Array.prototype.forEach.call(document.querySelectorAll(".vck"), function (b) {
-      b.classList.remove("on");
-      b.setAttribute("aria-checked", "false");
-    });
-    if (visitName) { visitName.value = ""; }
-    if (visitMemo) { visitMemo.value = ""; }
-  }
-  function visitScore(it) {
-    var n = 0;
-    VISIT_ITEMS.forEach(function (v) { if (it.checks && it.checks[v.id]) { n++; } });
-    return n + "/6 좋음";
-  }
-  function visitTxt(it) {
-    var on = [], off = [];
-    VISIT_ITEMS.forEach(function (v) {
-      if (it.checks && it.checks[v.id]) { on.push(v.i + " " + v.t); } else { off.push(v.i + " " + v.t); }
-    });
-    var lines = ["🏠 임장 기록 · " + it.name, "체크 " + visitScore(it)];
-    if (on.length) { lines.push("✅ " + on.join(" · ")); }
-    if (off.length) { lines.push("⬜ " + off.join(" · ")); }
-    if (it.memo) { lines.push("📝 " + it.memo); }
-    lines.push("기록 " + visitDate(it.at));
-    return lines.join("\n");
-  }
-  function visitRender() {
-    if (!visitList) { return; }
-    var a = visitRead();
-    if (visitCount) { visitCount.textContent = a.length ? a.length + "건" : "0건"; }
-    visitList.innerHTML = "";
-    if (!a.length) {
-      var em = document.createElement("div");
-      em.className = "visit-empty";
-      em.textContent = "아직 기록이 없어요. 임장 갔을 때 6가지만 눌러 두면 다음에 나란히 비교하기 쉬워요.";
-      visitList.appendChild(em);
-      return;
-    }
-    a.forEach(function (it) {
-      var row = document.createElement("div");
-      row.className = "vi-item";
-
-      var top = document.createElement("div");
-      top.className = "vi-top";
-      var nm = document.createElement("span");
-      nm.className = "vi-name";
-      nm.textContent = it.name || "이름 없는 매물";
-      var sc = document.createElement("span");
-      sc.className = "vi-score";
-      sc.textContent = visitScore(it);
-      top.appendChild(nm);
-      top.appendChild(sc);
-      row.appendChild(top);
-
-      if (it.memo) {
-        var me = document.createElement("div");
-        me.className = "vi-memo";
-        me.textContent = it.memo;
-        row.appendChild(me);
-      }
-
-      var tags = document.createElement("div");
-      tags.className = "vi-tags";
-      tags.textContent = VISIT_ITEMS.map(function (v) {
-        return (it.checks && it.checks[v.id]) ? v.i : "·";
-      }).join(" ");
-      row.appendChild(tags);
-
-      var foot = document.createElement("div");
-      foot.className = "vi-foot";
-      var dt = document.createElement("span");
-      dt.className = "vi-date";
-      dt.textContent = visitDate(it.at);
-      var cp = document.createElement("button");
-      cp.type = "button";
-      cp.className = "vi-btn";
-      cp.textContent = "복사";
-      cp.addEventListener("click", function () {
-        copyText(visitTxt(it), "📋 임장 기록 복사 완료 · 피클에 붙여넣어 주세요");
-      });
-      var dl = document.createElement("button");
-      dl.type = "button";
-      dl.className = "vi-btn del";
-      dl.textContent = "삭제";
-      dl.addEventListener("click", function () {
-        visitWrite(visitRead().filter(function (x) { return x.id !== it.id; }));
-        visitRender();
-        toast("🗑️ 임장 기록 한 건을 지웠어요");
-      });
-      foot.appendChild(dt);
-      foot.appendChild(cp);
-      foot.appendChild(dl);
-      row.appendChild(foot);
-
-      visitList.appendChild(row);
-    });
-  }
-
-  Array.prototype.forEach.call(document.querySelectorAll(".vck"), function (b) {
-    b.addEventListener("click", function () {
-      var on = !b.classList.contains("on");
-      b.classList.toggle("on", on);
-      b.setAttribute("aria-checked", on ? "true" : "false");
-    });
-  });
-  if (visitToggle) {
-    visitToggle.addEventListener("click", function () {
-      visitOpen(!visitCardEl.classList.contains("open"));
-    });
-  }
-  if (visitSave) {
-    visitSave.addEventListener("click", function () {
-      var nm = (visitName && visitName.value ? visitName.value : "").trim().replace(/\s+/g, " ");
-      var memo = (visitMemo && visitMemo.value ? visitMemo.value : "").trim().replace(/\s+/g, " ");
-      var c = visitChecked();
-      if (!nm && !c.n && !memo) {
-        toast("단지명이나 체크를 먼저 남겨 주세요");
-        if (visitName) { visitName.focus(); }
-        return;
-      }
-      var a = visitRead();
-      a.unshift({ id: "v" + Date.now(), name: nm || "이름 없는 매물", checks: c.checks, memo: memo, at: Date.now() });
-      visitWrite(a.slice(0, 60));
-      visitClear();
-      visitRender();
-      toast("🏠 임장 기록 저장 · " + c.n + "/6 좋음");
-    });
-  }
-  var calcVisitLink = document.getElementById("calcVisitLink");
-  if (calcVisitLink) {
-    calcVisitLink.addEventListener("click", function () {
-      showTool("visit");
-      visitOpen(true);
-      toast("🏠 임장 체크리스트로 바꿨어요 · 6가지만 눌러 보세요");
-    });
-  }
-  var chipVisit = document.getElementById("chipVisit");
-  if (chipVisit) {
-    chipVisit.addEventListener("click", function () {
-      showTab("tools");
-      showTool("visit");
-      visitOpen(true);
-      toast("🏠 도구함 · 임장 체크리스트 열었어요");
-    });
-  }
-  var chipBudget = document.getElementById("chipBudget");
-  if (chipBudget) {
-    chipBudget.addEventListener("click", function () {
-      showTab("tools");
-      showTool("bud");
-      toast("💰 도구함 · 총자산과 매수 한도");
-    });
-  }
-  var workToolLink = document.getElementById("workToolLink");
-  if (workToolLink) {
-    workToolLink.addEventListener("click", function () {
-      showTab("tools");
-      showTool("bud");
-      toast("💰 도구함 · 총자산과 매수 한도");
-    });
-  }
-  visitRender();
-  visitOpen(false);
-
   /* ══════════ v3.7 · 🧰 도구함 전환 + 제자리 퀵 팝업 (스크롤 이동 0) ══════════ */
   var quickPop = document.getElementById("quickPop");
   var quickPopBg = document.getElementById("quickPopBg");
