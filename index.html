@@ -1757,6 +1757,363 @@
   @media (prefers-reduced-motion:reduce){
     .qk-ch img{animation:none!important}
   }
+
+  /* ══════════════════════════════════════════════════════
+     ✨ v3.7 · 실용 위젯 3종 — 자금 한도 게이지 · 짠테크 수익판 · 역산 타이머
+     ═══════════════════════════════════════════════════════ */
+  .w37-n{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+  /* ── 공통: 접기 토글 ── */
+  .w37-toggle{
+    appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;
+    display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:10px 12px;
+    border-radius:12px;border:1px dashed rgba(242,156,184,.42);background:rgba(242,156,184,.08);
+    color:var(--ink);font-size:12.5px;font-weight:800;letter-spacing:-.02em;
+    transition:background .18s,border-color .18s,transform .14s
+  }
+  .w37-toggle:active{transform:scale(.985)}
+  .w37-toggle .vt-n{color:#F4B8CC;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bud.open .w37-toggle,.rwd.open .w37-toggle{
+    background:rgba(242,156,184,.15);border-color:rgba(242,156,184,.58)
+  }
+  .bud.open .vt-caret,.rwd.open .vt-caret{transform:rotate(180deg)}
+  html:not(.dark) .w37-toggle{background:#FCEBF1;border-color:#F0C4D5;color:#3D2731}
+  html:not(.dark) .w37-toggle .vt-n{color:#C93164}
+  html:not(.dark) .bud.open .w37-toggle,html:not(.dark) .rwd.open .w37-toggle{background:#F9DEE9;border-color:#E84A7F}
+
+  /* ── ⏰ 역산 타이머 (도구함 카드) ── */
+  .etm-card .etm-body{padding:12px 0 0}
+  .etm-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:11px}
+  .etm-pre,.etm-ch{
+    appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;padding:8px 2px;
+    border-radius:10px;border:1px solid rgba(236,232,240,.13);background:rgba(255,255,255,.05);
+    color:var(--ink-soft);font-size:11px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;
+    font-variant-numeric:tabular-nums;transition:background .16s,border-color .16s,color .16s,transform .14s
+  }
+  .etm-pre:active,.etm-ch:active{transform:scale(.96)}
+  .etm-pre.on{
+    background:linear-gradient(160deg,rgba(242,156,184,.34),rgba(242,156,184,.12));
+    border-color:rgba(242,156,184,.62);color:#FFF1F6
+  }
+  .etm-f{margin-bottom:10px}
+  .etm-fh{display:flex;align-items:baseline;gap:6px;margin-bottom:5px}
+  .etm-fh span{font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--muted)}
+  .etm-fh b{margin-left:auto;font-size:13px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+  .etm-time{
+    appearance:none;-webkit-appearance:none;font-family:inherit;width:100%;margin-bottom:5px;
+    padding:10px 12px;border-radius:11px;border:1px solid rgba(236,232,240,.15);
+    background:rgba(255,255,255,.05);color:var(--ink);font-size:19px;font-weight:800;
+    letter-spacing:-.02em;text-align:center;font-variant-numeric:tabular-nums
+  }
+  .etm-time:focus{outline:none;border-color:#F29CB8;box-shadow:0 0 0 3px rgba(242,156,184,.16)}
+  .etm-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+  .etm-formula{
+    margin:0 0 9px;padding:8px 6px;border-radius:10px;border:1px dashed rgba(242,156,184,.30);
+    background:rgba(242,156,184,.07);color:#F2A9C1;font-size:10.5px;font-weight:800;
+    letter-spacing:-.03em;line-height:1.4;text-align:center
+  }
+  .etm-res{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .etm-r{
+    border-radius:13px;padding:10px 8px 9px;text-align:center;
+    border:1px solid rgba(236,232,240,.12);background:rgba(255,255,255,.045)
+  }
+  .etm-r-l{display:block;font-size:10px;font-weight:800;letter-spacing:.01em;color:var(--muted);margin-bottom:2px}
+  .etm-r-v{
+    display:block;font-size:24px;font-weight:800;line-height:1.1;letter-spacing:-.04em;
+    color:var(--ink);font-variant-numeric:tabular-nums
+  }
+  .etm-r.wake{
+    border-color:rgba(242,156,184,.44);
+    background:linear-gradient(160deg,rgba(242,156,184,.24),rgba(242,156,184,.07))
+  }
+  .etm-r.wake .etm-r-l{color:#F2A9C1}
+  .etm-r.wake .etm-r-v{color:#FFD9E6}
+  .etm-day{margin-top:6px;text-align:center;font-size:10px;font-weight:800;color:#F5DF8D;letter-spacing:-.01em}
+  .etm-map{margin-top:11px}
+  .etm-dest{
+    appearance:none;-webkit-appearance:none;font-family:inherit;width:100%;padding:10px 12px;
+    border-radius:11px;border:1px solid rgba(236,232,240,.15);background:rgba(255,255,255,.05);
+    color:var(--ink);font-size:13px;font-weight:600;letter-spacing:-.01em
+  }
+  .etm-dest::placeholder{color:var(--muted);font-weight:600;font-size:12px}
+  .etm-dest:focus{outline:none;border-color:#8CE0C3;box-shadow:0 0 0 3px rgba(140,224,195,.14)}
+  .etm-mapbtn{
+    display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:6px;
+    padding:10px 8px;border-radius:11px;border:1px solid rgba(3,199,90,.46);
+    background:rgba(3,199,90,.13);color:#8CE0C3;font-size:12.5px;font-weight:800;
+    letter-spacing:-.02em;text-decoration:none
+  }
+  .etm-mapbtn:active{transform:scale(.985)}
+  .etm-hint{margin-top:6px;font-size:10px;font-weight:600;color:var(--muted);line-height:1.5;letter-spacing:-.01em}
+  .etm-hint b{color:var(--ink-soft);font-weight:800}
+  html:not(.dark) .etm-pre,html:not(.dark) .etm-ch{background:#FFFCF8;border-color:#EFDDE4;color:#6E525D}
+  html:not(.dark) .etm-pre.on{background:linear-gradient(160deg,#FCEBF1,#FFF7FA);border-color:#E84A7F;color:#B34168}
+  html:not(.dark) .etm-time{background:#FFFAF8;border-color:#EAD8DF}
+  html:not(.dark) .etm-formula{background:#FCEBF1;border-color:#F0C4D5;color:#B34168}
+  html:not(.dark) .etm-r{background:#FFFCF8;border-color:#F2E3E9}
+  html:not(.dark) .etm-r.wake{background:linear-gradient(160deg,#FCEBF1,#FFF7FA);border-color:#F0C4D5}
+  html:not(.dark) .etm-r.wake .etm-r-l{color:#B34168}
+  html:not(.dark) .etm-r.wake .etm-r-v{color:#C93164}
+  html:not(.dark) .etm-day{color:#9A7415}
+  html:not(.dark) .etm-dest{background:#FFFAF8;border-color:#EAD8DF}
+  html:not(.dark) .etm-mapbtn{background:#EEFBF4;border-color:#BFE6D5;color:#12805A}
+
+  /* ── 🧰 도구함: 도구 선택 칩 + 1개씩 전환 ── */
+  .tool-cap{font-size:11px;font-weight:800;color:var(--ink-soft);letter-spacing:-.01em;margin:14px 2px 7px}
+  .tool-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:0 0 12px}
+  .tchip{
+    appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;padding:9px 1px;
+    border-radius:10px;border:1px solid rgba(236,232,240,.13);background:rgba(255,255,255,.05);
+    color:var(--ink-soft);font-size:9.5px;font-weight:800;letter-spacing:-.05em;white-space:nowrap;
+    line-height:1.15;transition:background .16s,border-color .16s,color .16s,transform .14s
+  }
+  .tchip:active{transform:scale(.95)}
+  .tchip.on{
+    background:linear-gradient(160deg,rgba(242,156,184,.34),rgba(242,156,184,.12));
+    border-color:rgba(242,156,184,.62);color:#FFF1F6
+  }
+  .tool-pane{display:none}
+  .tool-pane.on{display:block;animation:fade .22s ease-out}
+  html:not(.dark) .tchip{background:#FFFCF8;border-color:#EFDDE4;color:#6E525D}
+  html:not(.dark) .tchip.on{background:linear-gradient(160deg,#FCEBF1,#FFF7FA);border-color:#E84A7F;color:#B34168}
+
+  /* ── 🏦 자산 현황 (엑셀형) ── */
+  .bud-sum{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+  .bud-sb{border-radius:13px;padding:9px 10px;border:1px solid rgba(236,232,240,.12);background:rgba(255,255,255,.04)}
+  .bud-sb.own{border-color:rgba(140,224,195,.34);background:linear-gradient(160deg,rgba(140,224,195,.14),rgba(140,224,195,.04))}
+  .bud-sb.loan{border-color:rgba(242,156,184,.34);background:linear-gradient(160deg,rgba(242,156,184,.16),rgba(242,156,184,.04))}
+  .bud-sl{display:block;font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.01em}
+  .bud-sv{display:block;margin-top:2px;font-size:19px;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+  .bud-sb.own .bud-sv{color:#8CE0C3}
+  .bud-sb.loan .bud-sv{color:#FFD9E6}
+  .ast-head{display:flex;align-items:baseline;gap:8px;margin:13px 0 6px}
+  .ast-head span:first-child{flex:1;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:-.01em}
+  .ast-head-n{font-size:10px;font-weight:800;color:#F4B8CC;font-variant-numeric:tabular-nums}
+  .ast-row{
+    display:grid;grid-template-columns:52px 1fr 66px 24px;align-items:center;gap:5px;
+    padding:5px 0;border-bottom:1px dashed rgba(236,232,240,.09)
+  }
+  .ast-row:last-child{border-bottom:0}
+  .ast-kind{
+    appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;padding:8px 0;
+    border-radius:8px;border:1px solid rgba(236,232,240,.14);background:rgba(255,255,255,.05);
+    color:var(--ink-soft);font-size:9.5px;font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap
+  }
+  .ast-kind.own{background:rgba(140,224,195,.16);border-color:rgba(140,224,195,.46);color:#A9EDD5}
+  .ast-kind.loan{background:rgba(242,156,184,.16);border-color:rgba(242,156,184,.46);color:#FFD3E1}
+  .ast-kind:active{transform:scale(.95)}
+  .ast-name,.ast-amt input{
+    appearance:none;-webkit-appearance:none;font-family:inherit;width:100%;min-width:0;
+    padding:7px 8px;border-radius:8px;border:1px solid rgba(236,232,240,.14);
+    background:rgba(255,255,255,.05);color:var(--ink);font-size:12px;font-weight:700;letter-spacing:-.02em
+  }
+  .ast-name:focus,.ast-amt input:focus{outline:none;border-color:#F29CB8;box-shadow:0 0 0 3px rgba(242,156,184,.16)}
+  .ast-amt{position:relative;display:flex;align-items:center}
+  .ast-amt input{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;font-size:12.5px;padding-right:15px}
+  .ast-amt span{position:absolute;right:5px;font-size:9px;font-weight:800;color:var(--muted);pointer-events:none}
+  .ast-del{
+    appearance:none;font-family:inherit;cursor:pointer;width:24px;height:24px;border-radius:50%;
+    border:1px solid rgba(236,232,240,.16);background:transparent;color:var(--muted);
+    font-size:10px;font-weight:800;line-height:1;padding:0
+  }
+  .ast-del:active{transform:scale(.9);color:#FFD3E1}
+  .ast-add{
+    appearance:none;font-family:inherit;cursor:pointer;width:100%;margin-top:9px;padding:9px;
+    border-radius:10px;border:1px dashed rgba(242,156,184,.42);background:rgba(242,156,184,.07);
+    color:#F4B8CC;font-size:11.5px;font-weight:800;letter-spacing:-.02em
+  }
+  .ast-add:active{transform:scale(.985)}
+  .bud-copy{
+    appearance:none;font-family:inherit;cursor:pointer;width:100%;margin-top:10px;padding:11px;
+    border-radius:11px;border:1px solid rgba(140,224,195,.46);background:rgba(140,224,195,.12);
+    color:#A9EDD5;font-size:12px;font-weight:800;letter-spacing:-.02em
+  }
+  .bud-copy:active{transform:scale(.985)}
+  html:not(.dark) .bud-sb{background:#FFFCF8;border-color:#F2E3E9}
+  html:not(.dark) .bud-sb.own{background:#EEFBF4;border-color:#BFE6D5}
+  html:not(.dark) .bud-sb.loan{background:#FCEBF1;border-color:#F0C4D5}
+  html:not(.dark) .bud-sb.own .bud-sv{color:#12805A}
+  html:not(.dark) .bud-sb.loan .bud-sv{color:#C93164}
+  html:not(.dark) .ast-head-n{color:#C93164}
+  html:not(.dark) .ast-row{border-bottom-color:#F2E3E9}
+  html:not(.dark) .ast-kind{background:#FFFCF8;border-color:#EFDDE4;color:#6E525D}
+  html:not(.dark) .ast-kind.own{background:#EEFBF4;border-color:#BFE6D5;color:#12805A}
+  html:not(.dark) .ast-kind.loan{background:#FCEBF1;border-color:#F0C4D5;color:#B34168}
+  html:not(.dark) .ast-name,html:not(.dark) .ast-amt input{background:#FFFAF8;border-color:#EAD8DF}
+  html:not(.dark) .ast-del{color:#A0838D;border-color:#EAD8DF}
+  html:not(.dark) .ast-add{background:#FCEBF1;border-color:#F0C4D5;color:#C93164}
+  html:not(.dark) .bud-copy{background:#EEFBF4;border-color:#BFE6D5;color:#12805A}
+
+  /* ── 제자리 퀵 팝업 (바텀시트) ── */
+  .modal{
+    position:fixed;inset:0;z-index:130;display:flex;align-items:flex-end;justify-content:center;
+    padding:0 12px calc(12px + env(safe-area-inset-bottom,0px));
+    background:rgba(10,9,13,.55);opacity:0;transition:opacity .2s ease
+  }
+  .modal[hidden]{display:none}
+  .modal.on{opacity:1}
+  .modal-bg{position:absolute;inset:0}
+  .modal-wrap{position:relative;width:100%;max-width:456px}
+  .modal-sheet{
+    max-height:74vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    border-radius:20px;transform:translateY(16px);transition:transform .26s cubic-bezier(.34,1.56,.64,1)
+  }
+  .modal.on .modal-sheet{transform:none}
+  .modal-sheet .sheet{margin:0;border-radius:20px}
+  .modal-sheet .pd-head{padding-right:32px}
+  .modal-x{
+    position:absolute;top:9px;right:9px;z-index:3;width:30px;height:30px;border-radius:50%;
+    appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;line-height:1;padding:0;
+    border:1px solid rgba(236,232,240,.16);background:rgba(28,26,34,.9);color:#F2EEF7;
+    font-size:13px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.35)
+  }
+  html:not(.dark) .modal-x{background:#fff;border-color:#EAD8DF;color:#6E525D;box-shadow:0 6px 16px rgba(74,43,56,.16)}
+
+  /* ── 🏦 자금 한도 게이지 ── */
+  .bud-body{margin-top:11px}
+  .bud-f{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+  .bud-fl{flex:0 0 60px;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:-.02em;line-height:1.25}
+  .bud-st{flex:1;min-width:0;display:flex;align-items:center;gap:4px}
+  .bud-st input{
+    appearance:none;-webkit-appearance:none;font-family:inherit;flex:1;min-width:0;
+    padding:8px 6px;border-radius:9px;border:1px solid rgba(236,232,240,.15);
+    background:rgba(255,255,255,.05);color:var(--ink);font-size:14px;font-weight:800;
+    text-align:right;font-variant-numeric:tabular-nums;letter-spacing:-.02em
+  }
+  .bud-st input:focus{outline:none;border-color:#F29CB8;box-shadow:0 0 0 3px rgba(242,156,184,.16)}
+  .bud-b,.bud-mode{
+    appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;flex:0 0 auto;
+    width:30px;height:32px;border-radius:9px;border:1px solid rgba(236,232,240,.14);
+    background:rgba(255,255,255,.055);color:var(--ink-soft);font-size:13px;font-weight:800;
+    line-height:1;padding:0
+  }
+  .bud-mode{width:auto;padding:0 8px;font-size:11px;letter-spacing:-.02em}
+  .bud-mode.on{
+    background:linear-gradient(160deg,rgba(242,156,184,.32),rgba(242,156,184,.10));
+    border-color:rgba(242,156,184,.60);color:#FFF1F6
+  }
+  .bud-b:active,.bud-mode:active{transform:scale(.94)}
+  .bud-u{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--muted);width:12px;text-align:center}
+  .bud-res{
+    margin-top:11px;border-radius:13px;border:1px solid rgba(236,232,240,.12);
+    background:rgba(255,255,255,.04);padding:10px 11px
+  }
+  .bud-line{display:flex;align-items:baseline;gap:8px;padding:3px 0}
+  .bud-line span{flex:1;min-width:0;font-size:11.5px;font-weight:700;color:var(--ink-soft);letter-spacing:-.02em}
+  .bud-line b{flex:0 0 auto;font-size:15px;font-weight:800;color:var(--ink)}
+  .bud-line.net span{color:#F2A9C1;font-weight:800}
+  .bud-line.net b{font-size:21px;color:#FFD9E6}
+  .bud-line.sub b{font-size:12px;color:var(--muted)}
+  .bud-sub{font-size:10.5px;font-weight:700;color:var(--muted);text-align:right;letter-spacing:-.01em}
+  .bud-goal{margin-top:10px}
+  .bud-gauge{height:10px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden}
+  .bud-fill{
+    height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,#F7B9CD,#D96F95);
+    transition:width .45s cubic-bezier(.34,1.56,.64,1)
+  }
+  .bud-fill.ok{background:linear-gradient(90deg,#8CE0C3,#3FBF8F)}
+  .bud-gl{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+  .bud-gl span:first-child{flex:1;font-size:11px;font-weight:800;color:var(--ink-soft);letter-spacing:-.02em}
+  .bud-gl span:last-child{font-size:11px;font-weight:800;color:#F4B8CC;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bud-gl span:last-child.ok{color:#8CE0C3}
+  html:not(.dark) .bud-st input{background:#FFFAF8;border-color:#EAD8DF}
+  html:not(.dark) .bud-b,html:not(.dark) .bud-mode{background:#FFFCF8;border-color:#EFDDE4;color:#6E525D}
+  html:not(.dark) .bud-mode.on{background:#FCEBF1;border-color:#E84A7F;color:#B34168}
+  html:not(.dark) .bud-res{background:#FFFCF8;border-color:#F2E3E9}
+  html:not(.dark) .bud-line.net span{color:#B34168}
+  html:not(.dark) .bud-line.net b{color:#C93164}
+  html:not(.dark) .bud-gauge{background:#F4E4EB}
+  html:not(.dark) .bud-gl span:last-child{color:#C93164}
+  html:not(.dark) .bud-gl span:last-child.ok{color:#1E8E5A}
+
+  /* ── 🎁 짠테크·경품 누적 수익판 ── */
+  .rwd-big{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+  .rwd-b{border-radius:13px;padding:9px 10px;border:1px solid rgba(236,232,240,.12);background:rgba(255,255,255,.04)}
+  .rwd-b.total{
+    border-color:rgba(242,156,184,.40);
+    background:linear-gradient(160deg,rgba(242,156,184,.22),rgba(242,156,184,.06))
+  }
+  .rwd-l{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.01em}
+  .rwd-b.total .rwd-l{color:#F2A9C1}
+  .rwd-n{
+    font-style:normal;background:rgba(255,255,255,.10);border-radius:999px;padding:1px 6px;
+    font-size:9px;font-weight:800;color:var(--ink-soft);font-variant-numeric:tabular-nums
+  }
+  .rwd-v{display:block;margin-top:3px;font-size:19px;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+  .rwd-b.total .rwd-v{font-size:21px;color:#FFD9E6}
+  .rwd-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:9px}
+  .rwd-pre{
+    appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;padding:8px 2px;
+    border-radius:10px;border:1px solid rgba(236,232,240,.13);background:rgba(255,255,255,.05);
+    color:var(--ink-soft);font-size:10px;font-weight:800;letter-spacing:-.04em;white-space:nowrap;
+    transition:background .16s,border-color .16s,transform .14s
+  }
+  .rwd-pre:active{transform:scale(.95);background:rgba(242,156,184,.18)}
+  .rwd-body{margin-top:11px}
+  .rwd-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:7px}
+  .rwd-cat{
+    appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;padding:8px 2px;
+    border-radius:10px;border:1px solid rgba(236,232,240,.12);background:rgba(255,255,255,.04);
+    color:var(--ink-soft);font-size:10.5px;font-weight:800;letter-spacing:-.04em;white-space:nowrap
+  }
+  .rwd-cat.on{
+    background:linear-gradient(160deg,rgba(242,156,184,.30),rgba(242,156,184,.10));
+    border-color:rgba(242,156,184,.58);color:#FFF1F6
+  }
+  .rwd-form{display:flex;gap:5px;margin-bottom:7px}
+  .rwd-form input{
+    appearance:none;-webkit-appearance:none;font-family:inherit;min-width:0;padding:10px 11px;
+    border-radius:11px;border:1px solid rgba(236,232,240,.15);background:rgba(255,255,255,.05);
+    color:var(--ink);font-size:13px;font-weight:600;letter-spacing:-.01em
+  }
+  #rwdName{flex:1.6}
+  #rwdAmt{flex:1;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+  .rwd-form input::placeholder{color:var(--muted);font-weight:600;font-size:11.5px}
+  .rwd-form input:focus{outline:none;border-color:#F29CB8;box-shadow:0 0 0 3px rgba(242,156,184,.16)}
+  .rwd-add{
+    appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;width:100%;
+    padding:10px;border-radius:11px;border:1px solid #F29CB8;margin-bottom:9px;
+    background:linear-gradient(160deg,#F7B9CD,#D96F95);color:#241820;
+    font-size:12.5px;font-weight:800;letter-spacing:-.03em
+  }
+  .rwd-add:active{transform:scale(.98)}
+  .rw-item{
+    display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:11px;margin-bottom:5px;
+    border:1px solid rgba(236,232,240,.10);background:rgba(255,255,255,.035)
+  }
+  .rw-ico{flex:0 0 auto;font-size:12px;line-height:1}
+  .rw-name{flex:1;min-width:0;font-size:12px;font-weight:700;color:var(--ink);letter-spacing:-.02em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rw-amt{flex:0 0 auto;font-size:12.5px;font-weight:800;color:#8CE0C3;font-variant-numeric:tabular-nums}
+  .rw-del{
+    flex:0 0 auto;appearance:none;font-family:inherit;cursor:pointer;width:24px;height:24px;
+    border-radius:50%;border:1px solid rgba(236,232,240,.16);background:transparent;
+    color:var(--muted);font-size:11px;font-weight:800;line-height:1;padding:0
+  }
+  .rw-del:active{transform:scale(.9)}
+  .rwd-empty{font-size:11.5px;line-height:1.6;color:var(--muted);font-weight:600;text-align:center;padding:12px 6px}
+  html:not(.dark) .rwd-b{background:#FFFCF8;border-color:#F2E3E9}
+  html:not(.dark) .rwd-b.total{background:linear-gradient(160deg,#FCEBF1,#FFF7FA);border-color:#F0C4D5}
+  html:not(.dark) .rwd-b.total .rwd-l{color:#B34168}
+  html:not(.dark) .rwd-b.total .rwd-v{color:#C93164}
+  html:not(.dark) .rwd-n{background:#F2E3E9;color:#6E525D}
+  html:not(.dark) .rwd-pre,html:not(.dark) .rwd-cat{background:#FFFCF8;border-color:#EFDDE4;color:#6E525D}
+  html:not(.dark) .rwd-cat.on{background:#FCEBF1;border-color:#E84A7F;color:#B34168}
+  html:not(.dark) .rwd-form input{background:#FFFAF8;border-color:#EAD8DF}
+  html:not(.dark) .rw-item{background:#FFFCF8;border-color:#F2E3E9}
+  html:not(.dark) .rw-amt{color:#1E8E5A}
+  html:not(.dark) .rw-del{color:#A0838D;border-color:#EAD8DF}
+
+  @media (max-width:380px){
+    .etm-r-v{font-size:21px}
+    .etm-pre,.etm-ch{font-size:10px;padding:8px 1px}
+    .etm-formula{font-size:9.5px}
+    .rwd-v{font-size:17px}
+    .rwd-b.total .rwd-v{font-size:19px}
+    .rwd-pre{font-size:9px}
+    .bud-fl{flex-basis:54px;font-size:10px}
+  }
 </style>
 <script>
   /* v3.3 · 저장된 테마가 라이트면 첫 페인트 전에 다크를 해제 (기본값 = 소프트 다크) */
@@ -1797,7 +2154,7 @@
     <div class="h-badge"><span class="dot"></span>가동 중</div>
   </header>
   <div class="hdr-bar">
-    <span class="ver-badge">v3.6</span>
+    <span class="ver-badge">v3.7</span>
     <span class="hdr-stamp" id="hdrStamp"></span>
     <button class="refresh-btn" id="hdrRefresh" type="button" title="최신 내용을 다시 불러옵니다">
       <span class="ico" aria-hidden="true">🔄</span><span class="lbl">새로고침</span>
@@ -1844,7 +2201,7 @@
     <button class="tab on" data-tab="map" role="tab" aria-selected="true"><span class="ico"><img src="chiikawa-c1.png?v=5" alt=""></span><span class="tab-t">오피스 맵</span><span class="tab-en">Map</span></button>
     <button class="tab" data-tab="meet" role="tab" aria-selected="false"><span class="ico"><img src="chiikawa-c2.png?v=5" alt=""></span><span class="tab-t">회의실</span><span class="tab-en">Meet</span></button>
     <button class="tab" data-tab="work" role="tab" aria-selected="false"><span class="ico"><img src="chiikawa-c3.png?v=5" alt=""></span><span class="tab-t">작업실</span><span class="tab-en">Work</span></button>
-    <button class="tab" data-tab="status" role="tab" aria-selected="false"><span class="ico"><img src="chiikawa-c4.png?v=5" alt=""></span><span class="tab-t">비서현황</span><span class="tab-en">Status</span></button>
+    <button class="tab" data-tab="tools" role="tab" aria-selected="false"><span class="ico"><img src="chiikawa-c4.png?v=5" alt=""></span><span class="tab-t">도구함</span><span class="tab-en">Tools</span></button>
     <button class="tab" data-tab="memo" role="tab" aria-selected="false"><span class="ico"><img src="chiikawa-c1.png?v=5" alt=""></span><span class="tab-t">메모</span><span class="tab-en">Memo</span></button>
   </nav>
 
@@ -1883,6 +2240,7 @@
       <span class="chip gold">⚖️ 3차 1/20</span>
       <button class="chip" id="chipTrip" type="button">🧳 여행 준비</button>
       <button class="chip" id="chipVisit" type="button">🏠 임장 체크</button>
+      <button class="chip" id="chipBudget" type="button">🏦 자금 한도</button>
     </div>
 
     <div class="omap" aria-label="치이카와 오피스 맵">
@@ -1924,8 +2282,6 @@
       </div>
     </div>
 
-    <div class="sheet" id="partDetail"></div>
-
     <!-- 🎟️ 경품 발표 캘린더 -->
     <div class="card" id="giftCard">
       <span class="pill">🎟️ 경품 발표</span>
@@ -1941,97 +2297,6 @@
         <summary><span>자세히 보기</span></summary>
         <div class="pi-c">12/23 Q9·Q20·Q21 · 12/24 Q11·Q19 · 12/30 Q10 · 12/31 Q7 · 2027-01-08 Q8</div>
       </details>
-    </div>
-
-    <!-- 🏛️ 작전실 · 경매 자금 계산기 -->
-    <div class="card" id="calcCard" style="margin-top:12px">
-      <span class="pill">🏛️ 경매 자금 계산기</span>
-      <h2>총자금·부족분까지</h2>
-      <p>낙찰가와 내 자본을 넣으면 한 번에 나옵니다.</p>
-      <div class="calc-in">
-        <input id="calcIn" type="text" inputmode="decimal" autocomplete="off" placeholder="낙찰가 (예: 8.9)" aria-label="낙찰가 억원">
-        <span class="unit">억원</span>
-      </div>
-      <div class="calc-in cap">
-        <input id="calcCap" type="text" inputmode="decimal" autocomplete="off" placeholder="내 자본 (선택)" aria-label="내 자본 억원">
-        <span class="unit">억원</span>
-      </div>
-      <div class="quick">
-        <button type="button" class="preset" data-preset="9.5">9.5억</button>
-        <button type="button" class="preset" data-preset="10.8">10.8억</button>
-        <button type="button" class="preset" data-preset="11.5">11.5억</button>
-        <button type="button" data-step="-0.5">−0.5</button>
-        <button type="button" data-step="-0.1">−0.1</button>
-        <button type="button" data-step="0.1">+0.1</button>
-        <button type="button" data-step="0.5">+0.5</button>
-        <button type="button" id="calcClear">지우기</button>
-      </div>
-      <div class="calc-res">
-        <div class="calc-row main">
-          <div class="cr-l">입찰보증금<small>낙찰가의 10%</small></div>
-          <div class="cr-v" id="resDep">—</div>
-        </div>
-        <div class="calc-row">
-          <div class="cr-l">잔금<small>낙찰가의 90%</small></div>
-          <div class="cr-v" id="resBal">—</div>
-        </div>
-        <div class="calc-row">
-          <div class="cr-l">예상 취득세<small>3.4% 참고</small></div>
-          <div class="cr-v" id="resTax">—</div>
-        </div>
-        <div class="calc-row">
-          <div class="cr-l">등기·부대비<small>약 900만 원</small></div>
-          <div class="cr-v" id="resEtc">—</div>
-        </div>
-        <div class="calc-row">
-          <div class="cr-l">20% 기준<small>매각조건이 20%일 때</small></div>
-          <div class="cr-v" id="res20">—</div>
-        </div>
-        <div class="calc-row total">
-          <div class="cr-l">총 필요 자금<small>낙찰가 + 취득세 + 부대비</small></div>
-          <div class="cr-v" id="resTotal">—</div>
-        </div>
-        <div class="calc-row">
-          <div class="cr-l">내 자본 대비<small>부족분·여유</small></div>
-          <div class="cr-v" id="resGap">—</div>
-        </div>
-      </div>
-      <details class="more">
-        <summary><span>자세히 보기</span></summary>
-        <div class="pi-c">취득세는 <b>3.4%</b>(3.3~3.5%) 참고치, 등기·부대비는 <b>900만 원</b>으로 잡았습니다. 실제 취득세는 취득가·보유 주택 수에 따라 달라집니다. 보증금은 법원 매각조건(최저가의 10%) 기준이라 <b>기일 2~3일 전</b> 자기앞수표 1장으로 준비하세요.</div>
-      </details>
-      <button class="calc-link" id="calcVisitLink" type="button">🏠 임장 체크리스트도 같이 열기 →</button>
-    </div>
-
-    <!-- 🏠 v3.6 · 임장·매물 체크리스트 -->
-    <div class="card visit" id="visitCard">
-      <span class="pill">🏠 임장·매물 체크리스트</span>
-      <h2>집 보러 갔을 때, 6가지만</h2>
-      <p>채광·수압·소음·동선을 원터치로 남기고 한 줄 메모로 마무리해요.</p>
-      <button class="visit-toggle" id="visitToggle" type="button" aria-expanded="false" aria-controls="visitBody">
-        <span class="vt-ico" aria-hidden="true">✏️</span>
-        <span class="vt-t" id="visitToggleTxt">기록 열기</span>
-        <span class="vt-n" id="visitCount">0건</span>
-        <span class="vt-caret" aria-hidden="true">▾</span>
-      </button>
-      <div class="visit-body" id="visitBody" hidden>
-        <input class="visit-input" id="visitName" type="text" autocomplete="off"
-               placeholder="단지명·동/층 (예: 샘플단지 105동 8층)" aria-label="단지명과 동·층">
-        <div class="visit-checks" id="visitChecks">
-          <button class="vck" type="button" data-vck="sun" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">☀️</span>채광·향</button>
-          <button class="vck" type="button" data-vck="water" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">🚿</span>수압·배수</button>
-          <button class="vck" type="button" data-vck="noise" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">🔇</span>소음·단열</button>
-          <button class="vck" type="button" data-vck="transit" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">🚇</span>역·출근 동선</button>
-          <button class="vck" type="button" data-vck="repair" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">🔧</span>수리·결로 상태</button>
-          <button class="vck" type="button" data-vck="park" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">🅿️</span>주차·단지 관리</button>
-        </div>
-        <div class="visit-memo">
-          <input id="visitMemo" type="text" autocomplete="off" placeholder="한 줄 메모 (예: 오후 햇살 좋음 · 엘리베이터 대기 짧음)" aria-label="한 줄 메모">
-          <button class="visit-save" id="visitSave" type="button">기록 저장</button>
-        </div>
-        <div class="visit-list" id="visitList"></div>
-        <div class="pd-note">체크·메모는 이 브라우저에만 저장돼요. 다음 임장 때 나란히 비교해 보세요.</div>
-      </div>
     </div>
   </section>
 
@@ -2109,13 +2374,29 @@
     </div>
   </section>
 
-  <!-- ══ 작업실 ══ -->
+  <!-- ══ 작업실 (구 작업실 + 비서현황 통합) ══ -->
   <section class="panel" id="panel-work">
     <div class="card has-sticker">
       <img class="card-sticker" src="chiikawa-c3.png?v=5" alt="" loading="lazy">
-      <span class="pill">📋 작업실</span>
-      <h2>1회성 4건 · 매일 6건</h2>
+      <span class="pill">📋 작업실 · 12/10</span>
+      <h2>오늘 완료 3건 · 루틴 10건</h2>
       <p>알아서 돌아가고 결과만 보고합니다.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="n">10<small>건</small></div><div class="l">루틴·예약</div></div>
+      <div class="stat"><div class="n">3<small>건</small></div><div class="l">오늘 완료</div></div>
+      <div class="stat"><div class="n">3<small>건</small></div><div class="l">결정 대기</div></div>
+    </div>
+
+    <div class="card">
+      <span class="sec-label"><img class="mini" src="chiikawa-c4.png?v=5" alt="" loading="lazy">오늘 마친 일</span>
+      <ul class="mini-list">
+        <li><span class="ml-d">05:53</span><span class="ml-t">아침 브리핑 · 메일 1건 · 일정 0건</span></li>
+        <li><span class="ml-d">07:35</span><span class="ml-t">강서 소식 · 스케이트장 <b>12/14 예약</b></span></li>
+        <li><span class="ml-d">07:46</span><span class="ml-t">15개 단지 <b>354건</b>(-4)</span></li>
+      </ul>
+      <div class="pd-note">📌 오늘 하루 비·이슬비, 체감 0°C. 우산 챙기세요.</div>
     </div>
 
     <span class="sec-label"><img class="mini" src="chiikawa-c3.png?v=5" alt="" loading="lazy">1회성 예약 <span class="cnt">4건</span></span>
@@ -2202,41 +2483,312 @@
         <div class="pi-c">숨고는 리뷰 5.0, 포트폴리오 2건 공개 상태입니다. 업체 사이트는 HTTPS·네이버 소유확인까지 끝났고 담당자 피드백을 기다립니다. 남은 결정은 스마트견적 캐시 충전과 총 경력 표기입니다.</div>
       </details>
     </div>
+
+    <div class="card">
+      <span class="pill">📊 자산·생활</span>
+      <h2>한도·적립 요약</h2>
+      <ul class="mini-list">
+        <li><span class="ml-d">한도</span><span class="ml-t">매수 <b>10.0~10.5억</b> · 12억 초과 시 생애최초 감면 상실</span></li>
+        <li><span class="ml-d">매일</span><span class="ml-t">09:30 출석체크 · ISA 정액 적립</span></li>
+        <li><span class="ml-d">12/14</span><span class="ml-t">마곡 스케이트장 10:00 예약</span></li>
+      </ul>
+      <button class="calc-link" id="workToolLink" type="button">🏦 도구함에서 자금 한도 계산하기 →</button>
+    </div>
   </section>
 
-  <!-- ══ 비서현황 ══ -->
-  <section class="panel" id="panel-status">
-    <div class="card has-sticker">
-      <img class="card-sticker" src="chiikawa-c4.png?v=5" alt="" loading="lazy">
-      <span class="pill">📊 비서현황 · 12/10</span>
-      <h2>오늘의 비서실</h2>
-      <p>루틴·완료·대기만 남겼습니다.</p>
+  <!-- ══ 도구함 (구 비서현황 자리) ══ -->
+  <section class="panel" id="panel-tools">
+    <div class="tool-cap">🧰 도구함 · 고친 값은 바로 저장돼요</div>
+
+    <div class="tool-chips" role="tablist" aria-label="도구 선택">
+      <button class="tchip on" type="button" data-tool="bud" role="tab" aria-selected="true">🏦 자금한도</button>
+      <button class="tchip" type="button" data-tool="calc" role="tab" aria-selected="false">🧮 경매계산</button>
+      <button class="tchip" type="button" data-tool="visit" role="tab" aria-selected="false">🏠 임장체크</button>
+      <button class="tchip" type="button" data-tool="rwd" role="tab" aria-selected="false">🎁 짠테크</button>
+      <button class="tchip" type="button" data-tool="etm" role="tab" aria-selected="false">⏰ 역산타이머</button>
     </div>
 
-    <div class="stats">
-      <div class="stat"><div class="n">10<small>건</small></div><div class="l">루틴·예약</div></div>
-      <div class="stat"><div class="n">3<small>건</small></div><div class="l">오늘 완료</div></div>
-      <div class="stat"><div class="n">3<small>건</small></div><div class="l">대기 안건</div></div>
+    <div class="tool-pane on" data-tool="bud">
+    <!-- 🏦 v3.7 · 자산 현황 관리 + 매수 자금 한도 게이지 -->
+    <div class="card bud" id="budCard">
+      <span class="pill">🏦 자산 현황 · 매수 한도</span>
+      <h2>얼마까지 살 수 있나</h2>
+      <p>항목·금액을 고치는 즉시 저장되고, 한도까지 바로 다시 계산됩니다.</p>
+
+      <div class="bud-sum">
+        <div class="bud-sb own">
+          <span class="bud-sl">자기자본 합계</span>
+          <b class="bud-sv w37-n" id="budOwn">2억</b>
+        </div>
+        <div class="bud-sb loan">
+          <span class="bud-sl">대출 합계</span>
+          <b class="bud-sv w37-n" id="budLoanSum">6억</b>
+        </div>
+      </div>
+
+      <div class="ast-head">
+        <span>자산 항목 · 눌러서 고치기</span>
+        <span class="ast-head-n w37-n" id="budItemCnt">4개</span>
+      </div>
+      <div class="ast-list" id="budList"></div>
+      <button class="ast-add" id="budAdd" type="button">＋ 자산 항목 추가</button>
+
+      <div class="bud-res">
+        <div class="bud-line">
+          <span>총 조달 가능 금액</span>
+          <b class="w37-n" id="budGross">8억</b>
+        </div>
+        <div class="bud-line net">
+          <span>순수 매수 한도</span>
+          <b class="w37-n" id="budNet">7.69억</b>
+        </div>
+        <div class="bud-sub" id="budNetKor">= 7억 6,900만 원</div>
+        <div class="bud-line sub">
+          <span>부대비용</span>
+          <b class="w37-n" id="budMiscOut">0.31억</b>
+        </div>
+      </div>
+
+      <div class="bud-f">
+        <span class="bud-fl">부대비용</span>
+        <div class="bud-st">
+          <button class="bud-b" type="button" data-bud="misc:-0.5" aria-label="부대비용 줄이기">−</button>
+          <input id="budMisc" type="text" inputmode="decimal" autocomplete="off" value="4" aria-label="부대비용">
+          <button class="bud-mode on" type="button" data-budmode="pct" aria-pressed="true">%</button>
+          <button class="bud-mode" type="button" data-budmode="amt" aria-pressed="false">억</button>
+          <button class="bud-b" type="button" data-bud="misc:0.5" aria-label="부대비용 늘리기">＋</button>
+        </div>
+      </div>
+      <div class="bud-f">
+        <span class="bud-fl">목표 매수가</span>
+        <div class="bud-st">
+          <button class="bud-b" type="button" data-bud="target:-0.5" aria-label="목표 매수가 줄이기">−</button>
+          <input id="budTarget" type="text" inputmode="decimal" autocomplete="off" value="10" aria-label="목표 매수가 억원">
+          <span class="bud-u">억</span>
+          <button class="bud-b" type="button" data-bud="target:0.5" aria-label="목표 매수가 늘리기">＋</button>
+        </div>
+      </div>
+
+      <div class="bud-goal">
+        <div class="bud-gauge"><div class="bud-fill" id="budFill"></div></div>
+        <div class="bud-gl">
+          <span id="budGoalTxt">목표 10억 · 77%</span>
+          <span id="budGapTxt">2.31억 부족</span>
+        </div>
+      </div>
+
+      <button class="bud-copy" id="budCopy" type="button">📋 바뀐 자산 요약 복사 (럭키 전달용)</button>
+      <div class="pd-note">기본값은 예시 항목입니다. 고친 내용은 이 브라우저에만 저장되고, 복사해 럭키에게 보내면 실제 엑셀에 반영해 드립니다.</div>
+    </div>
     </div>
 
-    <div class="card">
-      <span class="sec-label"><img class="mini" src="chiikawa-c4.png?v=5" alt="" loading="lazy">오늘 마친 일</span>
-      <ul class="mini-list">
-        <li><span class="ml-d">05:53</span><span class="ml-t">아침 브리핑 · 메일 1건 · 일정 0건</span></li>
-        <li><span class="ml-d">07:35</span><span class="ml-t">강서 소식 · 스케이트장 <b>12/14 예약</b></span></li>
-        <li><span class="ml-d">07:46</span><span class="ml-t">15개 단지 <b>354건</b>(-4)</span></li>
-      </ul>
-      <div class="pd-note">📌 오늘 하루 비·이슬비, 체감 0°C. 우산 챙기세요.</div>
+    <div class="tool-pane" data-tool="calc">
+    <!-- 🏛️ 작전실 · 경매 자금 계산기 -->
+    <div class="card" id="calcCard">
+      <span class="pill">🏛️ 경매 자금 계산기</span>
+      <h2>총자금·부족분까지</h2>
+      <p>낙찰가와 내 자본을 넣으면 한 번에 나옵니다.</p>
+      <div class="calc-in">
+        <input id="calcIn" type="text" inputmode="decimal" autocomplete="off" placeholder="낙찰가 (예: 8.9)" aria-label="낙찰가 억원">
+        <span class="unit">억원</span>
+      </div>
+      <div class="calc-in cap">
+        <input id="calcCap" type="text" inputmode="decimal" autocomplete="off" placeholder="내 자본 (선택)" aria-label="내 자본 억원">
+        <span class="unit">억원</span>
+      </div>
+      <div class="quick">
+        <button type="button" class="preset" data-preset="9.5">9.5억</button>
+        <button type="button" class="preset" data-preset="10.8">10.8억</button>
+        <button type="button" class="preset" data-preset="11.5">11.5억</button>
+        <button type="button" data-step="-0.5">−0.5</button>
+        <button type="button" data-step="-0.1">−0.1</button>
+        <button type="button" data-step="0.1">+0.1</button>
+        <button type="button" data-step="0.5">+0.5</button>
+        <button type="button" id="calcClear">지우기</button>
+      </div>
+      <div class="calc-res">
+        <div class="calc-row main">
+          <div class="cr-l">입찰보증금<small>낙찰가의 10%</small></div>
+          <div class="cr-v" id="resDep">—</div>
+        </div>
+        <div class="calc-row">
+          <div class="cr-l">잔금<small>낙찰가의 90%</small></div>
+          <div class="cr-v" id="resBal">—</div>
+        </div>
+        <div class="calc-row">
+          <div class="cr-l">예상 취득세<small>3.4% 참고</small></div>
+          <div class="cr-v" id="resTax">—</div>
+        </div>
+        <div class="calc-row">
+          <div class="cr-l">등기·부대비<small>약 900만 원</small></div>
+          <div class="cr-v" id="resEtc">—</div>
+        </div>
+        <div class="calc-row">
+          <div class="cr-l">20% 기준<small>매각조건이 20%일 때</small></div>
+          <div class="cr-v" id="res20">—</div>
+        </div>
+        <div class="calc-row total">
+          <div class="cr-l">총 필요 자금<small>낙찰가 + 취득세 + 부대비</small></div>
+          <div class="cr-v" id="resTotal">—</div>
+        </div>
+        <div class="calc-row">
+          <div class="cr-l">내 자본 대비<small>부족분·여유</small></div>
+          <div class="cr-v" id="resGap">—</div>
+        </div>
+      </div>
+      <details class="more">
+        <summary><span>자세히 보기</span></summary>
+        <div class="pi-c">취득세는 <b>3.4%</b>(3.3~3.5%) 참고치, 등기·부대비는 <b>900만 원</b>으로 잡았습니다. 실제 취득세는 취득가·보유 주택 수에 따라 달라집니다. 보증금은 법원 매각조건(최저가의 10%) 기준이라 <b>기일 2~3일 전</b> 자기앞수표 1장으로 준비하세요.</div>
+      </details>
+      <button class="calc-link" id="calcVisitLink" type="button">🏠 임장 체크리스트도 같이 열기 →</button>
+    </div>
     </div>
 
-    <div class="card">
-      <span class="sec-label"><img class="mini" src="chiikawa-c2.png?v=5" alt="" loading="lazy">답을 기다리는 안건</span>
-      <ul class="pd-list">
-        <li>동작상떼빌 3차 — 입찰가·3월 잔금 조달</li>
-        <li>남해 연휴 — KTX+렌터카 비교 여부</li>
-        <li>히로시마 일정표 — 최신본 재발급 여부</li>
-      </ul>
+
+    <div class="tool-pane" data-tool="visit">
+    <!-- 🏠 v3.6 · 임장·매물 체크리스트 -->
+    <div class="card visit" id="visitCard">
+      <span class="pill">🏠 임장·매물 체크리스트</span>
+      <h2>집 보러 갔을 때, 6가지만</h2>
+      <p>채광·수압·소음·동선을 원터치로 남기고 한 줄 메모로 마무리해요.</p>
+      <button class="visit-toggle" id="visitToggle" type="button" aria-expanded="false" aria-controls="visitBody">
+        <span class="vt-ico" aria-hidden="true">✏️</span>
+        <span class="vt-t" id="visitToggleTxt">기록 열기</span>
+        <span class="vt-n" id="visitCount">0건</span>
+        <span class="vt-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="visit-body" id="visitBody" hidden>
+        <input class="visit-input" id="visitName" type="text" autocomplete="off"
+               placeholder="단지명·동/층 (예: 샘플단지 105동 8층)" aria-label="단지명과 동·층">
+        <div class="visit-checks" id="visitChecks">
+          <button class="vck" type="button" data-vck="sun" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">☀️</span>채광·향</button>
+          <button class="vck" type="button" data-vck="water" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">🚿</span>수압·배수</button>
+          <button class="vck" type="button" data-vck="noise" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">🔇</span>소음·단열</button>
+          <button class="vck" type="button" data-vck="transit" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">🚇</span>역·출근 동선</button>
+          <button class="vck" type="button" data-vck="repair" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">🔧</span>수리·결로 상태</button>
+          <button class="vck" type="button" data-vck="park" role="checkbox" aria-checked="false"><span class="vc-i" aria-hidden="true">🅿️</span>주차·단지 관리</button>
+        </div>
+        <div class="visit-memo">
+          <input id="visitMemo" type="text" autocomplete="off" placeholder="한 줄 메모 (예: 오후 햇살 좋음 · 엘리베이터 대기 짧음)" aria-label="한 줄 메모">
+          <button class="visit-save" id="visitSave" type="button">기록 저장</button>
+        </div>
+        <div class="visit-list" id="visitList"></div>
+        <div class="pd-note">체크·메모는 이 브라우저에만 저장돼요. 다음 임장 때 나란히 비교해 보세요.</div>
+      </div>
     </div>
+    </div>
+    <div class="tool-pane" data-tool="rwd">
+    <!-- 🎁 v3.7 · 짠테크·경품 누적 수익판 -->
+    <div class="card rwd" id="rwdCard">
+      <span class="pill">🎁 짠테크 수익판</span>
+      <h2>쌓인 기프티콘·포인트</h2>
+      <p>받은 것만 적으면 이번 달·누적이 자동으로 쌓입니다.</p>
+      <div class="rwd-big">
+        <div class="rwd-b">
+          <span class="rwd-l">이번 달</span>
+          <b class="rwd-v w37-n" id="rwdMonth">0원</b>
+        </div>
+        <div class="rwd-b total">
+          <span class="rwd-l">총 누적 <i class="rwd-n w37-n" id="rwdCnt">0건</i></span>
+          <b class="rwd-v w37-n" id="rwdTotal">0원</b>
+        </div>
+      </div>
+      <div class="rwd-presets">
+        <button class="rwd-pre" type="button" data-rwd-pre="스타벅스 아아:4500:gift">☕ 아아 4,500원</button>
+        <button class="rwd-pre" type="button" data-rwd-pre="배라 아이스크림:3900:gift">🍦 배라 3,900원</button>
+        <button class="rwd-pre" type="button" data-rwd-pre="네이버페이 포인트:1000:point">💳 포인트 1,000원</button>
+      </div>
+      <button class="w37-toggle" id="rwdToggle" type="button" aria-expanded="false" aria-controls="rwdBody">
+        <span class="vt-ico" aria-hidden="true">✏️</span>
+        <span class="vt-t" id="rwdToggleTxt">직접 기록 열기</span>
+        <span class="vt-n" id="rwdToggleNum">0건</span>
+        <span class="vt-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="rwd-body" id="rwdBody" hidden>
+        <div class="rwd-cats">
+          <button class="rwd-cat on" type="button" data-rwd-cat="gift">☕ 기프티콘</button>
+          <button class="rwd-cat" type="button" data-rwd-cat="point">💳 포인트</button>
+          <button class="rwd-cat" type="button" data-rwd-cat="thing">🎁 현물</button>
+        </div>
+        <div class="rwd-form">
+          <input id="rwdName" type="text" autocomplete="off" placeholder="품목 (예: 스타벅스 아아)" aria-label="품목">
+          <input id="rwdAmt" type="text" inputmode="numeric" autocomplete="off" placeholder="금액" aria-label="금액 원">
+        </div>
+        <button class="rwd-add" id="rwdAdd" type="button">＋ 기록</button>
+        <div class="rwd-list" id="rwdList"></div>
+        <div class="pd-note">기록은 이 브라우저에만 저장됩니다. 받은 날이 이번 달이면 ‘이번 달’에도 더해져요.</div>
+      </div>
+    </div>
+    </div>
+
+
+    <div class="tool-pane" data-tool="etm">
+    <!-- ⏰ v3.7 · 출근·약속 역산 타이머 -->
+    <div class="card etm-card" id="etmCard" style="margin-top:12px">
+      <span class="pill">⏰ 출근·약속 역산</span>
+      <h2>도착만 넣으면 기상·출발</h2>
+      <p>이동·준비 시간을 거꾸로 빼서 계산합니다.</p>
+      <div class="etm-body" id="etmBody">
+      <div class="etm-presets">
+        <button class="etm-pre" type="button" data-etm-pre="08:00:35:40">08:00 출근</button>
+        <button class="etm-pre" type="button" data-etm-pre="19:30:45:30">19:30 약속</button>
+        <button class="etm-pre" type="button" data-etm-pre="10:00:40:50">10:00 외출</button>
+      </div>
+
+      <div class="etm-f">
+        <div class="etm-fh"><span>도착 시각</span></div>
+        <input class="etm-time" id="etmArrive" type="time" step="300" value="08:00" aria-label="도착 시각">
+        <div class="etm-chips">
+          <button class="etm-ch" type="button" data-etm-t="-30">−30분</button>
+          <button class="etm-ch" type="button" data-etm-t="-10">−10분</button>
+          <button class="etm-ch" type="button" data-etm-t="10">+10분</button>
+          <button class="etm-ch" type="button" data-etm-t="30">+30분</button>
+        </div>
+      </div>
+
+      <div class="etm-f">
+        <div class="etm-fh"><span>이동 시간</span><b id="etmTravel">35분</b></div>
+        <div class="etm-chips">
+          <button class="etm-ch" type="button" data-etm-d="travel:-10">−10분</button>
+          <button class="etm-ch" type="button" data-etm-d="travel:-5">−5분</button>
+          <button class="etm-ch" type="button" data-etm-d="travel:5">+5분</button>
+          <button class="etm-ch" type="button" data-etm-d="travel:10">+10분</button>
+        </div>
+      </div>
+
+      <div class="etm-f">
+        <div class="etm-fh"><span>준비 시간</span><b id="etmPrep">40분</b></div>
+        <div class="etm-chips">
+          <button class="etm-ch" type="button" data-etm-d="prep:-10">−10분</button>
+          <button class="etm-ch" type="button" data-etm-d="prep:-5">−5분</button>
+          <button class="etm-ch" type="button" data-etm-d="prep:5">+5분</button>
+          <button class="etm-ch" type="button" data-etm-d="prep:10">+10분</button>
+        </div>
+      </div>
+
+      <p class="etm-formula">출발 = 도착 − 이동시간 · 기상 = 출발 − 준비시간</p>
+
+      <div class="etm-res">
+        <div class="etm-r">
+          <span class="etm-r-l">🏠 집 출발</span>
+          <b class="etm-r-v" id="etmOut">07:25</b>
+        </div>
+        <div class="etm-r wake">
+          <span class="etm-r-l">⏰ 기상</span>
+          <b class="etm-r-v" id="etmWake">06:45</b>
+        </div>
+      </div>
+      <div class="etm-day" id="etmDay" hidden>🌙 기상이 전날 밤이에요</div>
+
+      <div class="etm-map">
+        <input class="etm-dest" id="etmDest" type="text" autocomplete="off" placeholder="목적지 (예: 광명역, 강남역)" aria-label="목적지">
+        <a class="etm-mapbtn" id="etmMapBtn" href="https://map.naver.com/p/directions" target="_blank" rel="noopener noreferrer">🗺️ 네이버지도에서 시간 보기</a>
+        <div class="etm-hint">지도에서 소요 시간을 확인해 위 <b>이동 시간</b>에 넣으면 끝. 목적지는 이 브라우저에만 저장돼요.</div>
+      </div>
+      </div>
+    </div>
+    </div>
+
   </section>
 
   <!-- ══ 메모 ══ -->
@@ -2246,6 +2798,10 @@
       <span class="pill">📝 메모</span>
       <h2>할 일 · 메모 · 기억할 것</h2>
       <p>체크와 메모는 이 아이폰에만 저장됩니다.</p>
+    </div>
+
+    <div class="card" id="tripCard">
+      <div id="tripMount"></div>
     </div>
 
     <div class="card">
@@ -2313,7 +2869,18 @@
     </div>
     <div class="foot-en">Keep calm &amp; stay cute</div>
     <div class="f1">👑 공주님 비서실 · 럭키 수석 집사</div>
-    <div class="f2">v3.6 · 럭키 집사 비서실 · 치이카와 퀵 비서 · 업데이트 2026-12-10 20:20 KST<br>기준 시각 2026-12-10 (목) 07:46<br>등록된 루틴과 오늘 보고만 담았습니다 · 이 기기에만 저장되는 메모 포함</div>
+    <div class="f2">v3.7 · 럭키 집사 비서실 · 치이카와 퀵 비서 · 업데이트 2026-12-10 20:20 KST<br>기준 시각 2026-12-10 (목) 07:46<br>등록된 루틴과 오늘 보고만 담았습니다 · 이 기기에만 저장되는 메모 포함</div>
+  </div>
+</div>
+
+<!-- v3.7 · 제자리 퀵 팝업 (방 요약 · 경품 · 히로시마) -->
+<div class="modal" id="quickPop" hidden>
+  <div class="modal-bg" id="quickPopBg"></div>
+  <div class="modal-wrap">
+    <button class="modal-x" id="quickPopX" type="button" aria-label="닫기">✕</button>
+    <div class="modal-sheet">
+      <div class="sheet" id="partDetail"></div>
+    </div>
   </div>
 </div>
 
@@ -2397,7 +2964,7 @@
     map: document.getElementById("panel-map"),
     meet: document.getElementById("panel-meet"),
     work: document.getElementById("panel-work"),
-    status: document.getElementById("panel-status"),
+    tools: document.getElementById("panel-tools"),
     memo: document.getElementById("panel-memo")
   };
 
@@ -2508,9 +3075,21 @@
     });
     html += "</ul>";
     if (p.note) { html += '<div class="pd-note">' + p.note + "</div>"; }
-    if (key === "trip") { html += tripHTML(); }
+    if (key === "trip") {
+      html += '<button class="calc-link" id="tripGoMemo" type="button">🧳 준비 체크리스트 열기 →</button>';
+    }
     detail.innerHTML = html;
-    if (key === "trip") { bindTrip(); }
+    if (key === "trip") {
+      var tgm = document.getElementById("tripGoMemo");
+      if (tgm) {
+        tgm.addEventListener("click", function () {
+          popClose();
+          showTab("memo");
+          setTimeout(function () { scrollBelowTabs(tripCardEl, 8); flashCard(tripCardEl); }, 220);
+          toast("🧳 메모 탭 · 히로시마 준비 체크리스트");
+        });
+      }
+    }
     Array.prototype.forEach.call(detail.querySelectorAll(".pd-switch button"), function (b) {
       b.addEventListener("click", function () { renderPart(b.getAttribute("data-go")); });
     });
@@ -2526,6 +3105,7 @@
   badges.forEach(function (b) {
     b.addEventListener("click", function () {
       renderPart(b.getAttribute("data-part"));
+      popOpen();
     });
   });
 
@@ -2760,8 +3340,9 @@
   }
 
   document.getElementById("chipTrip").addEventListener("click", function () {
-    renderPart("trip");
-    detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    showTab("memo");
+    setTimeout(function () { scrollBelowTabs(tripCardEl, 8); flashCard(tripCardEl); }, 200);
+    toast("🧳 메모 탭 · 히로시마 준비 체크리스트");
   });
 
   /* ══════════ v2.0 · 퀵 메모 & 럭키에게 시킬 일 ══════════ */
@@ -3313,30 +3894,18 @@
       if (key === "rooms") {
         showTab("map");
         renderPart("home");
-        setTimeout(function () { scrollBelowTabs(detail, 4); flashCard(detail); }, 80);
-        toast("🏠 매물·경매 방 · 15개 단지 354건 지켜보는 중");
+        popOpen();
+        toast("🏠 부동산·경매 방 · 15개 단지 354건");
       } else if (key === "calc") {
-        showTab("map");
-        setTimeout(function () {
-          scrollBelowTabs(calcCard, 4);
-          flashCard(calcCard);
-          var ci = document.getElementById("calcIn");
-          if (ci) { try { ci.focus({ preventScroll: true }); } catch (e) { ci.focus(); } }
-        }, 80);
-        toast("🧮 경매 계산기 · 낙찰가만 넣으면 총자금까지");
+        showTab("tools");
+        showTool("calc");
+        toast("🧮 도구함 · 경매 계산기");
       } else if (key === "gift") {
-        showTab("map");
-        setTimeout(function () { scrollBelowTabs(giftCard, 4); flashCard(giftCard); }, 80);
-        toast("🎁 경품 발표 · 다음 발표 12/14(월) · 21건 응모");
+        popShow(giftPopHTML());
+        toast("🎟️ 경품 발표 요약");
       } else if (key === "trip") {
-        showTab("map");
-        renderPart("trip");
-        setTimeout(function () {
-          var ck = document.getElementById("tripCk");
-          scrollBelowTabs(ck || detail, 4);
-          flashCard(ck || detail);
-        }, 80);
-        toast("✈️ 히로시마 준비 체크리스트 · 남은 것만 보면 돼요");
+        popShow(tripPopHTML());
+        toast("🧳 히로시마 준비 요약");
       }
     });
   });
@@ -3520,22 +4089,672 @@
   var calcVisitLink = document.getElementById("calcVisitLink");
   if (calcVisitLink) {
     calcVisitLink.addEventListener("click", function () {
+      showTool("visit");
       visitOpen(true);
-      setTimeout(function () { scrollBelowTabs(visitCardEl, 8); flashCard(visitCardEl); }, 60);
-      toast("🏠 임장 체크리스트 열었어요 · 6가지만 눌러 보세요");
+      toast("🏠 임장 체크리스트로 바꿨어요 · 6가지만 눌러 보세요");
     });
   }
   var chipVisit = document.getElementById("chipVisit");
   if (chipVisit) {
     chipVisit.addEventListener("click", function () {
-      showTab("map");
+      showTab("tools");
+      showTool("visit");
       visitOpen(true);
-      setTimeout(function () { scrollBelowTabs(visitCardEl, 8); flashCard(visitCardEl); }, 80);
-      toast("🏠 임장 체크리스트 열었어요");
+      toast("🏠 도구함 · 임장 체크리스트 열었어요");
+    });
+  }
+  var chipBudget = document.getElementById("chipBudget");
+  if (chipBudget) {
+    chipBudget.addEventListener("click", function () {
+      showTab("tools");
+      showTool("bud");
+      toast("🏦 도구함 · 자산 현황·매수 한도");
+    });
+  }
+  var workToolLink = document.getElementById("workToolLink");
+  if (workToolLink) {
+    workToolLink.addEventListener("click", function () {
+      showTab("tools");
+      showTool("bud");
+      toast("🏦 도구함 · 자산 현황·매수 한도");
     });
   }
   visitRender();
   visitOpen(false);
+
+  /* ══════════ v3.7 · 🧰 도구함 전환 + 제자리 퀵 팝업 (스크롤 이동 0) ══════════ */
+  var quickPop = document.getElementById("quickPop");
+  var tripCardEl = document.getElementById("tripCard");
+  var quickPopBg = document.getElementById("quickPopBg");
+  var quickPopX = document.getElementById("quickPopX");
+
+  function popOpen() {
+    if (!quickPop) { return; }
+    quickPop.hidden = false;
+    void quickPop.offsetWidth;
+    quickPop.classList.add("on");
+    var sc = quickPop.querySelector(".modal-sheet");
+    if (sc) { sc.scrollTop = 0; }
+  }
+  function popClose() {
+    if (!quickPop) { return; }
+    quickPop.classList.remove("on");
+    setTimeout(function () {
+      if (!quickPop.classList.contains("on")) { quickPop.hidden = true; }
+    }, 260);
+  }
+  if (quickPopBg) { quickPopBg.addEventListener("click", popClose); }
+  if (quickPopX) { quickPopX.addEventListener("click", popClose); }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && quickPop && !quickPop.hidden) { popClose(); }
+  });
+
+  function giftPopHTML() {
+    return '<div class="pd-head"><div class="pd-emoji">🎟️</div><div>' +
+      '<div class="pd-name">경품 발표 요약</div>' +
+      '<div class="pd-sub">응모 21건 · 매일 13:00 확인</div></div></div>' +
+      '<div class="pd-note" style="margin:0 0 10px">다음 발표 <b>12/14(월)</b> · 가뭄정보포털 만족도 <b>Q12</b></div>' +
+      '<ul class="mini-list">' +
+      '<li><span class="ml-d">12/14 월</span><span class="ml-t">가뭄정보포털 만족도 <b>Q12</b></span></li>' +
+      '<li><span class="ml-d">12/15 화</span><span class="ml-t">건강도시 4행시 <b>Q14</b></span></li>' +
+      '<li><span class="ml-d">12/16 수</span><span class="ml-t">시흥 유튜브 <b>Q16</b> · 장애통계 <b>Q17</b></span></li>' +
+      '<li><span class="ml-d">12/18 금</span><span class="ml-t">식품이력 <b>Q4</b> · 광주교통공사 <b>Q15</b></span></li>' +
+      '</ul>' +
+      '<div class="pd-note">당첨되면 바로 알려드리고 수령 정보만 그때 여쭙습니다.</div>' +
+      '<button class="calc-link" id="popGiftMore" type="button">🎁 짠테크 수익판도 열기 →</button>';
+  }
+
+  function tripPopHTML() {
+    var st = tripState(), done = 0, left = [];
+    TRIP.forEach(function (it) {
+      if (st[it.id]) { done++; } else if (left.length < 4) { left.push(it.t); }
+    });
+    var pct = Math.round(done / TRIP.length * 100);
+    var rest = TRIP.length - done;
+    return '<div class="pd-head"><div class="pd-emoji">🧳</div><div>' +
+      '<div class="pd-name">히로시마 준비</div>' +
+      '<div class="pd-sub">2027-01-29 출발 · 3박 4일 · 남은 ' + rest + '건</div></div></div>' +
+      '<div class="ck-bar"><div class="prog"><i style="width:' + pct + '%"></i></div>' +
+      '<span class="ck-count">' + done + ' / ' + TRIP.length + ' 완료</span></div>' +
+      (left.length
+        ? '<ul class="pd-list">' + left.map(function (t) { return "<li>" + t + "</li>"; }).join("") + '</ul>'
+        : '<div class="pd-note">모두 체크했어요 🎉</div>') +
+      '<button class="calc-link" id="popTripMore" type="button">🧳 메모 탭에서 전체 체크리스트 →</button>';
+  }
+
+  function popShow(html) {
+    detail.innerHTML = html;
+    popOpen();
+    var g = document.getElementById("popGiftMore");
+    if (g) {
+      g.addEventListener("click", function () {
+        popClose();
+        showTab("tools");
+        showTool("rwd");
+      });
+    }
+    var t = document.getElementById("popTripMore");
+    if (t) {
+      t.addEventListener("click", function () {
+        popClose();
+        showTab("memo");
+        setTimeout(function () { scrollBelowTabs(tripCardEl, 8); flashCard(tripCardEl); }, 220);
+      });
+    }
+  }
+
+  function showTool(key) {
+    Array.prototype.forEach.call(document.querySelectorAll(".tool-pane"), function (p) {
+      p.classList.toggle("on", p.getAttribute("data-tool") === key);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".tchip"), function (b) {
+      var on = b.getAttribute("data-tool") === key;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    /* 필요할 때만 도구함 머리로 작게 올린다 (다른 탭·카드로 이동하지 않음) */
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var panel = document.getElementById("panel-tools");
+    if (y > 0 && panel) {
+      var top = y + panel.getBoundingClientRect().top - tabsStickTop() - 4;
+      if (y > top + 4) { window.scrollTo({ top: Math.max(0, top), behavior: "smooth" }); }
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".tchip"), function (b) {
+    b.addEventListener("click", function () { showTool(b.getAttribute("data-tool")); });
+  });
+
+  /* ══════════ v3.7 · ⏰ 출근·약속 역산 타이머 ══════════ */
+  var ETM_KEY = "princess_timer_v1";
+  var etmArrive = document.getElementById("etmArrive");
+  var etmTravelTxt = document.getElementById("etmTravel");
+  var etmPrepTxt = document.getElementById("etmPrep");
+  var etmOutTxt = document.getElementById("etmOut");
+  var etmWakeTxt = document.getElementById("etmWake");
+  var etmDayNote = document.getElementById("etmDay");
+  var etmDest = document.getElementById("etmDest");
+  var etmMapBtn = document.getElementById("etmMapBtn");
+  var etm = { arrive: "08:00", travel: 35, prep: 40, dest: "" };
+
+  function etmNum(v, def, lo, hi) {
+    var n = parseFloat(String(v == null ? "" : v).replace(/[^0-9.]/g, ""));
+    if (!isFinite(n)) { return def; }
+    return Math.max(lo, Math.min(hi, Math.round(n)));
+  }
+  function etmMin(t) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(String(t || ""));
+    if (!m) { return null; }
+    var h = parseInt(m[1], 10), mi = parseInt(m[2], 10);
+    if (h > 23 || mi > 59) { return null; }
+    return h * 60 + mi;
+  }
+  function etmHM(v) {
+    var t = ((Math.round(v) % 1440) + 1440) % 1440;
+    return pad2(Math.floor(t / 60)) + ":" + pad2(t % 60);
+  }
+  function etmWrite() { try { localStorage.setItem(ETM_KEY, JSON.stringify(etm)); } catch (e) {} }
+  function etmRender() {
+    var arr = etmMin(etm.arrive);
+    if (arr == null) { arr = 8 * 60; etm.arrive = "08:00"; }
+    var out = arr - etm.travel;
+    var wake = out - etm.prep;
+    if (etmArrive && etmArrive.value !== etmHM(arr)) { etmArrive.value = etmHM(arr); }
+    if (etmTravelTxt) { etmTravelTxt.textContent = etm.travel + "분"; }
+    if (etmPrepTxt) { etmPrepTxt.textContent = etm.prep + "분"; }
+    if (etmOutTxt) { etmOutTxt.textContent = etmHM(out); }
+    if (etmWakeTxt) { etmWakeTxt.textContent = etmHM(wake); }
+    if (etmDayNote) { etmDayNote.hidden = !(wake < 0 || out < 0); }
+    if (etmDest && etmDest.value !== etm.dest) { etmDest.value = etm.dest; }
+    if (etmMapBtn) {
+      var d = String(etm.dest || "").trim();
+      etmMapBtn.href = d
+        ? "https://map.naver.com/p/search/" + encodeURIComponent(d)
+        : "https://map.naver.com/p/directions";
+    }
+    etmPresetSync();
+  }
+  function etmPresetSync() {
+    var a = etmMin(etm.arrive);
+    var now = a == null ? "" : etmHM(a);
+    Array.prototype.forEach.call(document.querySelectorAll(".etm-pre"), function (b) {
+      var p = (b.getAttribute("data-etm-pre") || "").split(":");
+      var on = p.length === 3 && p[0] === now && parseFloat(p[1]) === etm.travel && parseFloat(p[2]) === etm.prep;
+      b.classList.toggle("on", !!on);
+    });
+  }
+  function etmRead() {
+    try {
+      var o = JSON.parse(localStorage.getItem(ETM_KEY));
+      if (!o || typeof o !== "object") { return; }
+      if (etmMin(o.arrive) != null) { etm.arrive = o.arrive; }
+      etm.travel = etmNum(o.travel, 35, 0, 600);
+      etm.prep = etmNum(o.prep, 40, 0, 600);
+      if (typeof o.dest === "string") { etm.dest = o.dest.slice(0, 40); }
+    } catch (e) {}
+  }
+  if (etmArrive) {
+    var etmArriveSync = function () {
+      if (etmMin(etmArrive.value) != null) {
+        etm.arrive = etmArrive.value.slice(0, 5);
+        etmWrite();
+        etmRender();
+      }
+    };
+    etmArrive.addEventListener("input", etmArriveSync);
+    etmArrive.addEventListener("change", etmArriveSync);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-etm-t]"), function (b) {
+    b.addEventListener("click", function () {
+      var d = parseInt(b.getAttribute("data-etm-t"), 10) || 0;
+      var a = etmMin(etm.arrive);
+      if (a == null) { a = 480; }
+      etm.arrive = etmHM(a + d);
+      etmWrite(); etmRender();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-etm-d]"), function (b) {
+    b.addEventListener("click", function () {
+      var p = (b.getAttribute("data-etm-d") || "").split(":");
+      var d = parseInt(p[1], 10) || 0;
+      if (p[0] === "travel") { etm.travel = Math.max(0, Math.min(600, etm.travel + d)); }
+      else { etm.prep = Math.max(0, Math.min(600, etm.prep + d)); }
+      etmWrite(); etmRender();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".etm-pre"), function (b) {
+    b.addEventListener("click", function () {
+      var p = (b.getAttribute("data-etm-pre") || "").split(":");
+      if (p.length !== 3) { return; }
+      etm.arrive = p[0];
+      etm.travel = etmNum(p[1], 35, 0, 600);
+      etm.prep = etmNum(p[2], 40, 0, 600);
+      etmWrite(); etmRender();
+      toast("⏰ " + p[0] + " 도착 기준으로 계산했어요");
+    });
+  });
+  if (etmDest) {
+    etmDest.addEventListener("input", function () {
+      etm.dest = etmDest.value.slice(0, 40);
+      etmWrite();
+      var d = etm.dest.trim();
+      if (etmMapBtn) {
+        etmMapBtn.href = d
+          ? "https://map.naver.com/p/search/" + encodeURIComponent(d)
+          : "https://map.naver.com/p/directions";
+      }
+    });
+  }
+  if (etmMapBtn) {
+    etmMapBtn.addEventListener("click", function () {
+      var d = String(etm.dest || "").trim();
+      toast(d ? "🗺️ 네이버지도에서 ‘" + d + "’ 시간 확인" : "🗺️ 네이버지도 길찾기를 열게요");
+    });
+  }
+
+  /* ══════════ v3.7 · 🏦 자산 현황(엑셀형) + 매수 한도 ══════════ */
+  var AST_KEY = "princess_assets_v1";
+  var astList = document.getElementById("budList");
+  var ast = {
+    items: [
+      { id: "a1", name: "보유 예금·적금 (만기 포함)", amt: 1.0, kind: "own" },
+      { id: "a2", name: "투자 계좌 (주식·ISA)", amt: 0.5, kind: "own" },
+      { id: "a3", name: "기타·지원 예정", amt: 0.5, kind: "own" },
+      { id: "a4", name: "대출 한도", amt: 6.0, kind: "loan" }
+    ],
+    mode: "pct",
+    misc: 4,
+    target: 10
+  };
+
+  function astNum(v, def) {
+    var n = parseFloat(String(v == null ? "" : v).replace(/[^0-9.]/g, ""));
+    if (!isFinite(n) || n < 0) { return def; }
+    return Math.round(Math.min(n, 100) * 100) / 100;
+  }
+  function astStr(n) {
+    var v = Math.round((Number(n) || 0) * 100) / 100;
+    return v % 1 === 0 ? String(v) : v.toFixed(2).replace(/0$/, "");
+  }
+  function budFmt(v) { return astStr(v) + "억"; }
+  function budKor(v) {
+    var won = Math.round((Number(v) || 0) * 100000000);
+    var eok = Math.floor(won / 100000000);
+    var man = Math.round((won % 100000000) / 10000);
+    if (man >= 10000) { eok += 1; man -= 10000; }
+    var out = [];
+    if (eok) { out.push(eok + "억"); }
+    if (man) { out.push(String(man).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "만"); }
+    return (out.length ? out.join(" ") : "0") + " 원";
+  }
+  function astWrite() { try { localStorage.setItem(AST_KEY, JSON.stringify(ast)); } catch (e) {} }
+  function astRead() {
+    try {
+      var o = JSON.parse(localStorage.getItem(AST_KEY));
+      if (!o || typeof o !== "object") { return; }
+      if (Array.isArray(o.items) && o.items.length) {
+        ast.items = o.items.slice(0, 24).map(function (it, i) {
+          return {
+            id: String(it.id || ("a" + i)),
+            name: String(it.name || "항목").slice(0, 24),
+            amt: astNum(it.amt, 0),
+            kind: it.kind === "loan" ? "loan" : "own"
+          };
+        });
+      }
+      ast.mode = o.mode === "amt" ? "amt" : "pct";
+      ast.misc = astNum(o.misc, 4);
+      ast.target = astNum(o.target, 10);
+    } catch (e) {}
+  }
+  function astCalc() {
+    var own = 0, loan = 0;
+    ast.items.forEach(function (it) {
+      if (it.kind === "loan") { loan += it.amt; } else { own += it.amt; }
+    });
+    var gross = own + loan;
+    var misc = ast.mode === "pct"
+      ? gross * (ast.misc / 100) / (1 + ast.misc / 100)
+      : Math.min(ast.misc, gross);
+    var net = Math.max(0, gross - misc);
+    var pct = ast.target > 0 ? (net / ast.target) * 100 : 0;
+    return { own: own, loan: loan, gross: gross, misc: misc, net: net, pct: pct, gap: net - ast.target };
+  }
+  function astPaint() {
+    var r = astCalc();
+    var setTxt = function (id, txt) {
+      var el = document.getElementById(id);
+      if (el) { el.textContent = txt; }
+    };
+    setTxt("budOwn", budFmt(r.own));
+    setTxt("budLoanSum", budFmt(r.loan));
+    setTxt("budItemCnt", ast.items.length + "개");
+    setTxt("budGross", budFmt(r.gross));
+    setTxt("budNet", budFmt(r.net));
+    setTxt("budNetKor", "= " + budKor(r.net));
+    setTxt("budMiscOut", budFmt(r.misc));
+    setTxt("budGoalTxt", "목표 " + budFmt(ast.target) + " · " + Math.round(r.pct) + "%");
+    var gapEl = document.getElementById("budGapTxt");
+    if (gapEl) {
+      gapEl.textContent = r.gap >= 0 ? budFmt(r.gap) + " 여유" : budFmt(-r.gap) + " 부족";
+      gapEl.classList.toggle("ok", r.gap >= 0);
+    }
+    var fill = document.getElementById("budFill");
+    if (fill) {
+      fill.style.width = Math.max(0, Math.min(100, r.pct)) + "%";
+      fill.classList.toggle("ok", r.gap >= 0);
+    }
+  }
+  function astRow(it) {
+    var row = document.createElement("div");
+    row.className = "ast-row";
+    row.setAttribute("data-id", it.id);
+
+    var kd = document.createElement("button");
+    kd.type = "button";
+    kd.className = "ast-kind " + it.kind;
+    kd.textContent = it.kind === "loan" ? "대출" : "자기자본";
+    kd.setAttribute("aria-label", "구분 바꾸기");
+    kd.addEventListener("click", function () {
+      it.kind = it.kind === "loan" ? "own" : "loan";
+      astWrite(); astRender(); astPaint();
+      toast(it.kind === "loan" ? "💳 대출 항목으로 바꿨어요" : "💰 자기자본 항목으로 바꿨어요");
+    });
+
+    var nm = document.createElement("input");
+    nm.className = "ast-name";
+    nm.type = "text";
+    nm.autocomplete = "off";
+    nm.maxLength = 24;
+    nm.value = it.name;
+    nm.setAttribute("aria-label", "항목명");
+    nm.addEventListener("input", function () {
+      it.name = nm.value.slice(0, 24);
+      astWrite();
+    });
+
+    var aw = document.createElement("div");
+    aw.className = "ast-amt";
+    var am = document.createElement("input");
+    am.type = "text";
+    am.inputMode = "decimal";
+    am.autocomplete = "off";
+    am.value = astStr(it.amt);
+    am.setAttribute("aria-label", "금액 억원");
+    var u = document.createElement("span");
+    u.textContent = "억";
+    aw.appendChild(am);
+    aw.appendChild(u);
+    am.addEventListener("input", function () {
+      it.amt = astNum(am.value, 0);
+      astWrite(); astPaint();
+    });
+    am.addEventListener("blur", function () { am.value = astStr(it.amt); });
+
+    var del = document.createElement("button");
+    del.type = "button";
+    del.className = "ast-del";
+    del.textContent = "✕";
+    del.setAttribute("aria-label", "항목 삭제");
+    del.addEventListener("click", function () {
+      if (ast.items.length <= 1) { toast("항목은 하나 이상 남겨 두세요"); return; }
+      ast.items = ast.items.filter(function (x) { return x.id !== it.id; });
+      astWrite(); astRender(); astPaint();
+      toast("🗑️ ‘" + it.name + "’ 항목을 지웠어요");
+    });
+
+    row.appendChild(kd);
+    row.appendChild(nm);
+    row.appendChild(aw);
+    row.appendChild(del);
+    return row;
+  }
+  function astRender() {
+    if (!astList) { return; }
+    astList.innerHTML = "";
+    ast.items.forEach(function (it) { astList.appendChild(astRow(it)); });
+  }
+  var budAddBtn = document.getElementById("budAdd");
+  if (budAddBtn) {
+    budAddBtn.addEventListener("click", function () {
+      ast.items.push({ id: "a" + Date.now(), name: "새 항목", amt: 0, kind: "own" });
+      astWrite(); astRender(); astPaint();
+      var names = astList ? astList.querySelectorAll(".ast-name") : [];
+      var last = names[names.length - 1];
+      if (last) { last.focus(); last.select(); }
+      toast("＋ 항목 추가 · 이름과 금액을 고쳐 주세요");
+    });
+  }
+  var budMiscEl = document.getElementById("budMisc");
+  var budTargetEl = document.getElementById("budTarget");
+  function budSyncInputs() {
+    if (budMiscEl && document.activeElement !== budMiscEl) { budMiscEl.value = astStr(ast.misc); }
+    if (budTargetEl && document.activeElement !== budTargetEl) { budTargetEl.value = astStr(ast.target); }
+    Array.prototype.forEach.call(document.querySelectorAll(".bud-mode"), function (x) {
+      var on = x.getAttribute("data-budmode") === ast.mode;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  if (budMiscEl) {
+    budMiscEl.addEventListener("input", function () {
+      ast.misc = astNum(budMiscEl.value, 0);
+      astWrite(); astPaint();
+    });
+    budMiscEl.addEventListener("blur", function () { budMiscEl.value = astStr(ast.misc); });
+  }
+  if (budTargetEl) {
+    budTargetEl.addEventListener("input", function () {
+      ast.target = astNum(budTargetEl.value, 0);
+      astWrite(); astPaint();
+    });
+    budTargetEl.addEventListener("blur", function () { budTargetEl.value = astStr(ast.target); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".bud-mode"), function (b) {
+    b.addEventListener("click", function () {
+      ast.mode = b.getAttribute("data-budmode") === "amt" ? "amt" : "pct";
+      astWrite(); astPaint(); budSyncInputs();
+      toast(ast.mode === "pct" ? "부대비용을 매수가의 %로 계산해요" : "부대비용을 금액(억)으로 계산해요");
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".bud-b[data-bud]"), function (b) {
+    b.addEventListener("click", function () {
+      var p = (b.getAttribute("data-bud") || "").split(":");
+      var k = p[0];
+      var d = parseFloat(p[1]) || 0;
+      if (k === "misc") {
+        if (ast.mode === "amt") { d = d / 10; }
+        ast.misc = Math.max(0, Math.round((ast.misc + d) * 100) / 100);
+      } else {
+        ast.target = Math.max(0, Math.round((ast.target + d) * 100) / 100);
+      }
+      astWrite(); astPaint(); budSyncInputs();
+    });
+  });
+  var budCopy = document.getElementById("budCopy");
+  if (budCopy) {
+    budCopy.addEventListener("click", function () {
+      var r = astCalc();
+      var d = new Date();
+      var stamp = d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+      var lines = [];
+      lines.push("🏦 자산 현황 · " + stamp + " 비서실에서 수정");
+      lines.push("자기자본 " + budFmt(r.own) + " · 대출 " + budFmt(r.loan) + " → 총 조달 " + budFmt(r.gross));
+      lines.push("부대비용 " + (ast.mode === "pct" ? ast.misc + "%" : budFmt(ast.misc)) +
+        " 제외 순수 매수 한도 " + budFmt(r.net) + " (" + budKor(r.net) + ")");
+      lines.push("목표 " + budFmt(ast.target) + " 대비 " + Math.round(r.pct) + "% · " +
+        (r.gap >= 0 ? budFmt(r.gap) + " 여유" : budFmt(-r.gap) + " 부족"));
+      ast.items.forEach(function (it) {
+        lines.push("- " + it.name + " " + astStr(it.amt) + "억 [" + (it.kind === "loan" ? "대출" : "자기자본") + "]");
+      });
+      copyText(lines.join("\n"), "📋 자산 요약 복사 완료 · 럭키에게 붙여넣어 주세요");
+    });
+  }
+
+  /* ══════════ v3.7 · 🎁 짠테크·경품 누적 수익판 ══════════ */
+  var RWD_KEY = "princess_reward_v1";
+  var RWD_CAT = {
+    gift: { i: "☕", n: "기프티콘" },
+    point: { i: "💳", n: "포인트" },
+    thing: { i: "🎁", n: "현물" }
+  };
+  var rwdItems = [];
+  var rwdCat = "gift";
+  var rwdListEl = document.getElementById("rwdList");
+  var rwdNameEl = document.getElementById("rwdName");
+  var rwdAmtEl = document.getElementById("rwdAmt");
+  var rwdAddBtn = document.getElementById("rwdAdd");
+  var rwdToggle = document.getElementById("rwdToggle");
+  var rwdBody = document.getElementById("rwdBody");
+  var rwdToggleTxt = document.getElementById("rwdToggleTxt");
+
+  function rwdWon(n) {
+    return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "원";
+  }
+  function rwdWrite() {
+    try { localStorage.setItem(RWD_KEY, JSON.stringify(rwdItems.slice(0, 200))); } catch (e) {}
+  }
+  function rwdRead() {
+    rwdItems = [];
+    try {
+      var a = JSON.parse(localStorage.getItem(RWD_KEY));
+      if (Array.isArray(a)) {
+        rwdItems = a.slice(0, 200).map(function (x, i) {
+          return {
+            id: String(x.id || ("r" + i)),
+            name: String(x.name || "기프티콘").slice(0, 24),
+            amt: Math.max(0, Math.min(10000000, Math.round(Number(x.amt) || 0))),
+            cat: RWD_CAT[x.cat] ? x.cat : "gift",
+            at: Number(x.at) || Date.now()
+          };
+        });
+      }
+    } catch (e) { rwdItems = []; }
+  }
+  function rwdPaint() {
+    var now = new Date();
+    var y = now.getFullYear(), m = now.getMonth();
+    var month = 0, total = 0;
+    rwdItems.forEach(function (it) {
+      total += it.amt;
+      var d = new Date(it.at);
+      if (d.getFullYear() === y && d.getMonth() === m) { month += it.amt; }
+    });
+    var setTxt = function (id, txt) {
+      var el = document.getElementById(id);
+      if (el) { el.textContent = txt; }
+    };
+    setTxt("rwdMonth", rwdWon(month));
+    setTxt("rwdTotal", rwdWon(total));
+    setTxt("rwdCnt", rwdItems.length + "건");
+    setTxt("rwdToggleNum", rwdItems.length + "건");
+  }
+  function rwdRender() {
+    rwdPaint();
+    if (!rwdListEl) { return; }
+    rwdListEl.innerHTML = "";
+    if (!rwdItems.length) {
+      var em = document.createElement("div");
+      em.className = "rwd-empty";
+      em.textContent = "아직 기록이 없어요. 위 프리셋을 누르거나 직접 적어 보세요.";
+      rwdListEl.appendChild(em);
+      return;
+    }
+    rwdItems.forEach(function (it) {
+      var row = document.createElement("div");
+      row.className = "rw-item";
+      var ic = document.createElement("span");
+      ic.className = "rw-ico";
+      ic.textContent = RWD_CAT[it.cat].i;
+      var nm = document.createElement("span");
+      nm.className = "rw-name";
+      nm.textContent = it.name;
+      var am = document.createElement("span");
+      am.className = "rw-amt";
+      am.textContent = rwdWon(it.amt);
+      var dl = document.createElement("button");
+      dl.type = "button";
+      dl.className = "rw-del";
+      dl.textContent = "✕";
+      dl.setAttribute("aria-label", "기록 삭제");
+      dl.addEventListener("click", function () {
+        rwdItems = rwdItems.filter(function (x) { return x.id !== it.id; });
+        rwdWrite(); rwdRender();
+        toast("🗑️ 기록 한 건을 지웠어요");
+      });
+      row.appendChild(ic);
+      row.appendChild(nm);
+      row.appendChild(am);
+      row.appendChild(dl);
+      rwdListEl.appendChild(row);
+    });
+  }
+  function rwdAdd(name, amt, cat) {
+    var n = String(name == null ? "" : name).replace(/\s+/g, " ").trim().slice(0, 24);
+    var a = Math.round(Number(String(amt == null ? "" : amt).replace(/[^0-9]/g, "")) || 0);
+    var c = RWD_CAT[cat] ? cat : "gift";
+    if (!a) { toast("금액을 숫자로 먼저 적어 주세요"); return; }
+    rwdItems.unshift({ id: "r" + Date.now(), name: n || RWD_CAT[c].n, amt: Math.min(a, 10000000), cat: c, at: Date.now() });
+    rwdWrite(); rwdRender();
+    toast("🎁 " + (n || RWD_CAT[c].n) + " " + rwdWon(a) + " 기록했어요");
+  }
+  if (rwdAddBtn) {
+    rwdAddBtn.addEventListener("click", function () {
+      rwdAdd(rwdNameEl ? rwdNameEl.value : "", rwdAmtEl ? rwdAmtEl.value : "", rwdCat);
+      if (rwdNameEl) { rwdNameEl.value = ""; }
+      if (rwdAmtEl) { rwdAmtEl.value = ""; }
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".rwd-cat"), function (b) {
+    b.addEventListener("click", function () {
+      rwdCat = b.getAttribute("data-rwd-cat") || "gift";
+      Array.prototype.forEach.call(document.querySelectorAll(".rwd-cat"), function (x) {
+        x.classList.toggle("on", x === b);
+      });
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".rwd-pre"), function (b) {
+    b.addEventListener("click", function () {
+      var p = (b.getAttribute("data-rwd-pre") || "").split(":");
+      if (p.length !== 3) { return; }
+      rwdAdd(p[0], p[1], p[2]);
+    });
+  });
+  if (rwdToggle) {
+    rwdToggle.addEventListener("click", function () {
+      var open = !(rwdBody && !rwdBody.hidden);
+      if (rwdBody) { rwdBody.hidden = !open; }
+      var card = document.getElementById("rwdCard");
+      if (card) { card.classList.toggle("open", open); }
+      rwdToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (rwdToggleTxt) { rwdToggleTxt.textContent = open ? "직접 기록 접기" : "직접 기록 열기"; }
+    });
+  }
+
+  /* ══════════ v3.7 · 히로시마 체크리스트를 메모 탭에 ══════════ */
+  var tripMount = document.getElementById("tripMount");
+  if (tripMount) {
+    tripMount.innerHTML = tripHTML();
+    var tk = document.getElementById("tripCk");
+    if (tk) {
+      tk.style.marginTop = "0";
+      tk.style.paddingTop = "0";
+      tk.style.borderTop = "0";
+      var lbl = tk.querySelector(".sec-label");
+      if (lbl) { lbl.className = "pill"; lbl.textContent = "🧳 여행 준비 체크리스트"; }
+    }
+    bindTrip();
+  }
+
+  /* 초기 값 불러오기 (저장된 게 있으면 그대로) */
+  astRead();
+  astRender();
+  astPaint();
+  budSyncInputs();
+  etmRead();
+  etmRender();
+  rwdRead();
+  rwdRender();
+  showTool("bud");
 
   renderPart("hq");
 })();
