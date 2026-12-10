@@ -1934,6 +1934,40 @@
   html:not(.dark) .bud-sb.loan{background:#FCEBF1;border-color:#F0C4D5}
   html:not(.dark) .bud-sb.own .bud-sv{color:#12805A}
   html:not(.dark) .bud-sb.loan .bud-sv{color:#C93164}
+  .ast-reset{
+    appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;display:block;width:100%;
+    margin-top:6px;padding:7px;border-radius:10px;border:1px solid rgba(236,232,240,.14);background:transparent;
+    color:var(--muted);font-size:10.5px;font-weight:800;letter-spacing:-.02em
+  }
+  .ast-reset:active{transform:scale(.985);color:#F4B8CC}
+  html:not(.dark) .ast-reset{border-color:#EFDDE4;color:#8A6C77}
+
+  /* ── v3.8 · 💍 기념일 계산기 ── */
+  .an-big{
+    display:flex;align-items:baseline;justify-content:center;gap:7px;margin:2px 0 14px;padding:13px 10px;
+    border-radius:14px;border:1px solid rgba(242,156,184,.36);
+    background:linear-gradient(160deg,rgba(242,156,184,.16),rgba(242,156,184,.04))
+  }
+  .an-big-l{font-size:11px;font-weight:800;color:var(--muted)}
+  .an-big-n{font-size:34px;font-weight:800;letter-spacing:-.04em;color:#FFD9E6;font-variant-numeric:tabular-nums;line-height:1}
+  html:not(.dark) .an-big-n{color:#C93164}
+  .an-list{list-style:none;margin:0;padding:0}
+  .an-row{
+    display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:8px;
+    padding:9px 10px;border-radius:10px;margin-bottom:6px;
+    border:1px solid rgba(236,232,240,.12);background:rgba(255,255,255,.04)
+  }
+  .an-n{font-size:11.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+  .an-d{font-size:11px;font-weight:700;color:var(--ink-soft);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .an-r{font-size:10.5px;font-weight:800;color:#F4B8CC;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .an-row.now{border-color:rgba(140,224,195,.46);background:linear-gradient(160deg,rgba(140,224,195,.16),rgba(140,224,195,.04))}
+  .an-row.now .an-r{color:#8CE0C3}
+  .an-row.done{opacity:.62}
+  .an-row.done .an-r{color:var(--muted)}
+  html:not(.dark) .an-row{background:#FFFCF8;border-color:#F2E3E9}
+  html:not(.dark) .an-r{color:#B34168}
+  html:not(.dark) .an-row.now{background:#EEFBF4;border-color:#BFE6D5}
+  html:not(.dark) .an-row.now .an-r{color:#12805A}
   html:not(.dark) .ast-head-n{color:#C93164}
   html:not(.dark) .ast-row{border-bottom-color:#F2E3E9}
   html:not(.dark) .ast-kind{background:#FFFCF8;border-color:#EFDDE4;color:#6E525D}
@@ -2092,6 +2126,11 @@
     color:var(--muted);font-size:11px;font-weight:800;line-height:1;padding:0
   }
   .rw-del:active{transform:scale(.9)}
+  .rw-src{
+    flex:0 0 auto;padding:2px 5px;border-radius:6px;border:1px solid rgba(242,156,184,.42);
+    background:rgba(242,156,184,.14);color:#F4B8CC;font-size:8.5px;font-weight:800;letter-spacing:-.03em;line-height:1.3
+  }
+  html:not(.dark) .rw-src{border-color:#F0C4D5;background:#FCEBF1;color:#B34168}
   .rwd-empty{font-size:11.5px;line-height:1.6;color:var(--muted);font-weight:600;text-align:center;padding:12px 6px}
   html:not(.dark) .rwd-b{background:#FFFCF8;border-color:#F2E3E9}
   html:not(.dark) .rwd-b.total{background:linear-gradient(160deg,#FCEBF1,#FFF7FA);border-color:#F0C4D5}
@@ -2154,7 +2193,7 @@
     <div class="h-badge"><span class="dot"></span>가동 중</div>
   </header>
   <div class="hdr-bar">
-    <span class="ver-badge">v3.7</span>
+    <span class="ver-badge">v3.8</span>
     <span class="hdr-stamp" id="hdrStamp"></span>
     <button class="refresh-btn" id="hdrRefresh" type="button" title="최신 내용을 다시 불러옵니다">
       <span class="ico" aria-hidden="true">🔄</span><span class="lbl">새로고침</span>
@@ -2513,39 +2552,40 @@
     <div class="card bud" id="budCard">
       <span class="pill">🏦 자산 현황 · 매수 한도</span>
       <h2>얼마까지 살 수 있나</h2>
-      <p>항목·금액을 고치는 즉시 저장되고, 한도까지 바로 다시 계산됩니다.</p>
+      <p>엑셀 자산 항목 11개 틀에 금액을 채워 두었습니다. 고치는 즉시 저장되고 한도까지 바로 다시 계산됩니다.</p>
 
       <div class="bud-sum">
         <div class="bud-sb own">
           <span class="bud-sl">자기자본 합계</span>
-          <b class="bud-sv w37-n" id="budOwn">2억</b>
+          <b class="bud-sv w37-n" id="budOwn">3.96억</b>
         </div>
         <div class="bud-sb loan">
           <span class="bud-sl">대출 합계</span>
-          <b class="bud-sv w37-n" id="budLoanSum">6억</b>
+          <b class="bud-sv w37-n" id="budLoanSum">6.5억</b>
         </div>
       </div>
 
       <div class="ast-head">
         <span>자산 항목 · 눌러서 고치기</span>
-        <span class="ast-head-n w37-n" id="budItemCnt">4개</span>
+        <span class="ast-head-n w37-n" id="budItemCnt">11개</span>
       </div>
       <div class="ast-list" id="budList"></div>
       <button class="ast-add" id="budAdd" type="button">＋ 자산 항목 추가</button>
+      <button class="ast-reset" id="astReset" type="button">↺ 엑셀 기본틀 불러오기</button>
 
       <div class="bud-res">
         <div class="bud-line">
           <span>총 조달 가능 금액</span>
-          <b class="w37-n" id="budGross">8억</b>
+          <b class="w37-n" id="budGross">10.46억</b>
         </div>
         <div class="bud-line net">
           <span>순수 매수 한도</span>
-          <b class="w37-n" id="budNet">7.69억</b>
+          <b class="w37-n" id="budNet">10.06억</b>
         </div>
-        <div class="bud-sub" id="budNetKor">= 7억 6,900만 원</div>
+        <div class="bud-sub" id="budNetKor">= 10억 577만 원</div>
         <div class="bud-line sub">
           <span>부대비용</span>
-          <b class="w37-n" id="budMiscOut">0.31억</b>
+          <b class="w37-n" id="budMiscOut">0.4억</b>
         </div>
       </div>
 
@@ -2572,13 +2612,13 @@
       <div class="bud-goal">
         <div class="bud-gauge"><div class="bud-fill" id="budFill"></div></div>
         <div class="bud-gl">
-          <span id="budGoalTxt">목표 10억 · 77%</span>
-          <span id="budGapTxt">2.31억 부족</span>
+          <span id="budGoalTxt">목표 10억 · 101%</span>
+          <span id="budGapTxt">0.06억 여유</span>
         </div>
       </div>
 
       <button class="bud-copy" id="budCopy" type="button">📋 바뀐 자산 요약 복사 (럭키 전달용)</button>
-      <div class="pd-note">기본값은 예시 항목입니다. 고친 내용은 이 브라우저에만 저장되고, 복사해 럭키에게 보내면 실제 엑셀에 반영해 드립니다.</div>
+      <div class="pd-note">기본값은 엑셀 자산 항목 11개 틀입니다. 고친 내용은 이 브라우저에만 저장되고, 복사해 럭키에게 보내면 실제 엑셀에 반영해 드립니다.</div>
     </div>
     </div>
 
@@ -2682,7 +2722,7 @@
     <div class="card rwd" id="rwdCard">
       <span class="pill">🎁 짠테크 수익판</span>
       <h2>쌓인 기프티콘·포인트</h2>
-      <p>받은 것만 적으면 이번 달·누적이 자동으로 쌓입니다.</p>
+      <p>당첨 확인 후 럭키가 자동으로 올리고, 직접 받은 것도 적으면 이번 달·누적이 함께 쌓입니다.</p>
       <div class="rwd-big">
         <div class="rwd-b">
           <span class="rwd-l">이번 달</span>
@@ -2716,7 +2756,7 @@
         </div>
         <button class="rwd-add" id="rwdAdd" type="button">＋ 기록</button>
         <div class="rwd-list" id="rwdList"></div>
-        <div class="pd-note">기록은 이 브라우저에만 저장됩니다. 받은 날이 이번 달이면 ‘이번 달’에도 더해져요.</div>
+        <div class="pd-note">럭키가 올린 기록(‘럭키’ 표시)과 직접 적은 기록이 함께 표시됩니다. 직접 적은 건 이 브라우저에만 저장되고, 받은 날이 이번 달이면 ‘이번 달’에도 더해져요.</div>
       </div>
     </div>
     </div>
@@ -2869,7 +2909,7 @@
     </div>
     <div class="foot-en">Keep calm &amp; stay cute</div>
     <div class="f1">👑 공주님 비서실 · 럭키 수석 집사</div>
-    <div class="f2">v3.7 · 럭키 집사 비서실 · 치이카와 퀵 비서 · 도구함 5종 · 업데이트 2026-12-10 KST<br>기준 시각 2026-12-10 (목) 07:46<br>등록된 루틴과 오늘 보고만 담았습니다 · 이 기기에만 저장되는 메모 포함</div>
+    <div class="f2">v3.8 · 럭키 집사 비서실 · 도구함 5종 · 자산 11개 항목 틀 · 기념일 계산기 · 업데이트 2026-12-10 KST<br>기준 시각 2026-12-10 (목) 21:44<br>등록된 루틴과 오늘 보고만 담았습니다 · 이 기기에만 저장되는 메모 포함</div>
   </div>
 </div>
 
@@ -3181,7 +3221,10 @@
       b.className = "dd-chip";
       b.setAttribute("aria-pressed", "false");
       b.innerHTML = "<span>" + it.ico + "</span>" + it.short + " <b></b>";
-      b.addEventListener("click", function () { ddSel = it.id; ddManual = true; ddRender(); });
+      b.addEventListener("click", function () {
+        ddSel = it.id; ddManual = true; ddRender();
+        if (it.id === "d100") { renderAnniv(); popOpen(); toast("💍 기념일 · 100일 단위 계산기"); }
+      });
       ddBtns[it.id] = { btn: b, num: b.querySelector("b") };
       ddStrip.appendChild(b);
     });
@@ -4354,13 +4397,46 @@
   /* ══════════ v3.7 · 🏦 자산 현황(엑셀형) + 매수 한도 ══════════ */
   var AST_KEY = "princess_assets_v1";
   var astList = document.getElementById("budList");
+  /* v3.8 · 엑셀 자산 항목 11개 틀 (자기자본 9 · 대출 2) */
+  var AST_TEMPLATE = [
+    { name: "ISA 계좌", amt: 0.87, kind: "own" },
+    { name: "발행어음 (5월 만기)", amt: 0.65, kind: "own" },
+    { name: "NPL 회수금", amt: 0.40, kind: "own" },
+    { name: "적금", amt: 0.34, kind: "own" },
+    { name: "해외투자", amt: 0.14, kind: "own" },
+    { name: "주택청약", amt: 0.09, kind: "own" },
+    { name: "전세보증금 (6월)", amt: 0.47, kind: "own" },
+    { name: "가족 지원 1 (6월)", amt: 0.50, kind: "own" },
+    { name: "가족 지원 2 (9월)", amt: 0.50, kind: "own" },
+    { name: "주택담보대출", amt: 6.00, kind: "loan" },
+    { name: "사내대출", amt: 0.50, kind: "loan" }
+  ];
+  /* v3.7 시절 기본 예시 4개 — 손대지 않았으면 v3.8 틀로 바꿉니다 */
+  var AST_OLD = [
+    { name: "보유 예금·적금 (만기 포함)", amt: 1.0 },
+    { name: "투자 계좌 (주식·ISA)", amt: 0.5 },
+    { name: "기타·지원 예정", amt: 0.5 },
+    { name: "대출 한도", amt: 6.0 }
+  ];
+
+  function astTemplate() {
+    return AST_TEMPLATE.map(function (t, i) {
+      return { id: "a" + (i + 1), name: t.name, amt: t.amt, kind: t.kind };
+    });
+  }
+  function astIsOldDefault(o) {
+    if (!o || !Array.isArray(o.items) || o.items.length !== 4) { return false; }
+    for (var i = 0; i < 4; i++) {
+      var it = o.items[i] || {};
+      if (String(it.name == null ? "" : it.name) !== AST_OLD[i].name) { return false; }
+      var n = parseFloat(String(it.amt == null ? "" : it.amt).replace(/[^0-9.]/g, ""));
+      if (!isFinite(n) || Math.abs(n - AST_OLD[i].amt) > 0.001) { return false; }
+    }
+    return true;
+  }
+
   var ast = {
-    items: [
-      { id: "a1", name: "보유 예금·적금 (만기 포함)", amt: 1.0, kind: "own" },
-      { id: "a2", name: "투자 계좌 (주식·ISA)", amt: 0.5, kind: "own" },
-      { id: "a3", name: "기타·지원 예정", amt: 0.5, kind: "own" },
-      { id: "a4", name: "대출 한도", amt: 6.0, kind: "loan" }
-    ],
+    items: astTemplate(),
     mode: "pct",
     misc: 4,
     target: 10
@@ -4388,10 +4464,18 @@
   }
   function astWrite() { try { localStorage.setItem(AST_KEY, JSON.stringify(ast)); } catch (e) {} }
   function astRead() {
+    var migrated = false;
     try {
       var o = JSON.parse(localStorage.getItem(AST_KEY));
-      if (!o || typeof o !== "object") { return; }
-      if (Array.isArray(o.items) && o.items.length) {
+      if (!o || typeof o !== "object") {
+        ast.items = astTemplate();
+        astWrite();
+        return;
+      }
+      if (astIsOldDefault(o)) {
+        ast.items = astTemplate();
+        migrated = true;
+      } else if (Array.isArray(o.items) && o.items.length) {
         ast.items = o.items.slice(0, 24).map(function (it, i) {
           return {
             id: String(it.id || ("a" + i)),
@@ -4405,6 +4489,7 @@
       ast.misc = astNum(o.misc, 4);
       ast.target = astNum(o.target, 10);
     } catch (e) {}
+    if (migrated) { astWrite(); }
   }
   function astCalc() {
     var own = 0, loan = 0;
@@ -4589,15 +4674,96 @@
       copyText(lines.join("\n"), "📋 자산 요약 복사 완료 · 럭키에게 붙여넣어 주세요");
     });
   }
+  var astResetBtn = document.getElementById("astReset");
+  if (astResetBtn) {
+    astResetBtn.addEventListener("click", function () {
+      var sig = function (list) {
+        return list.map(function (it) { return it.name + "|" + astStr(it.amt) + "|" + it.kind; }).join(",");
+      };
+      if (sig(ast.items) === sig(astTemplate())) {
+        toast("이미 엑셀 11개 항목 틀 그대로예요");
+        return;
+      }
+      var ok = true;
+      try {
+        ok = window.confirm("엑셀 자산 항목 11개 틀을 다시 불러올까요?\n지금 적어 둔 항목·금액은 지워집니다.");
+      } catch (e) {}
+      if (!ok) { return; }
+      ast.items = astTemplate();
+      astWrite(); astRender(); astPaint();
+      toast("↺ 엑셀 11개 항목 틀을 불러왔어요 · 숫자만 고쳐 주세요");
+    });
+  }
+
+  /* ══════════ v3.8 · 💍 기념일 · 100일 단위 계산기 ══════════ */
+  var ANNIV_BASE = "2026-10-24";
+  var ANNIV_SET = [
+    { n: 100, label: "100일" },
+    { n: 200, label: "200일" },
+    { n: 300, label: "300일" },
+    { n: 365, label: "1주년" },
+    { n: 500, label: "500일" },
+    { n: 700, label: "700일" },
+    { n: 1000, label: "1000일" }
+  ];
+  var KO_DOW = ["일", "월", "화", "수", "목", "금", "토"];
+
+  function annivUtc(str) {
+    var p = String(str).split("-");
+    return Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  }
+  function annivToday() {
+    var k = new Date(Date.now() + 9 * 3600000);
+    return Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+  }
+  function annivAt(n) {
+    var d = new Date(annivUtc(ANNIV_BASE) + n * 86400000);
+    return {
+      ymd: d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate()),
+      dow: KO_DOW[d.getUTCDay()]
+    };
+  }
+  function renderAnniv() {
+    if (!detail) { return; }
+    var dayNow = Math.round((annivToday() - annivUtc(ANNIV_BASE)) / 86400000);
+    var base = annivAt(0);
+    var html = '<div class="pd-head"><div class="pd-emoji">💍</div><div>' +
+      '<div class="pd-name">기념일 · 100일 단위 계산기</div>' +
+      '<div class="pd-sub">기준일 ' + base.ymd + ' (' + base.dow + ')부터 세는 날짜</div>' +
+      '</div></div>' +
+      '<div class="an-big"><span class="an-big-l">오늘</span><b class="an-big-n">' +
+      (dayNow >= 0 ? "+" + dayNow : "-" + Math.abs(dayNow)) + '</b><span class="an-big-l">' +
+      (dayNow >= 0 ? "일째" : "일 남음") + '</span></div>' +
+      '<ul class="an-list">';
+    ANNIV_SET.forEach(function (m) {
+      var d = annivAt(m.n);
+      var left = m.n - dayNow;
+      var state = left > 0 ? "soon" : (left === 0 ? "now" : "done");
+      var right = left > 0 ? "D-" + left : (left === 0 ? "오늘 🎉" : "지남 ✓");
+      html += '<li class="an-row ' + state + '">' +
+        '<span class="an-n">' + m.label + '</span>' +
+        '<span class="an-d">' + d.ymd + ' (' + d.dow + ')</span>' +
+        '<span class="an-r">' + right + '</span></li>';
+    });
+    html += '</ul>' + '<div class="pd-note">기준일에서 100·200·300일과 1주년, 500·700·1000일을 더한 날짜입니다. 오늘 이후는 남은 날, 지난 날은 체크로 표시합니다.</div>';
+    detail.innerHTML = html;
+  }
 
   /* ══════════ v3.7 · 🎁 짠테크·경품 누적 수익판 ══════════ */
   var RWD_KEY = "princess_reward_v1";
+  var RWD_HIDE_KEY = "princess_reward_hidden_v1";
+  /* v3.8 · 럭키가 당첨 확인 후 1줄씩 추가해 푸시하는 기본 당첨 목록
+     예: { id: "lucky-20261210-1", name: "스타벅스 아메리카노", amt: 4500, cat: "gift", at: 1765339200000 }
+     id는 절대 중복되지 않게 날짜를 붙이고, 지우는 건 사용자 쪽 hidden 목록에만 기록한다. */
+  var LUCKY_REWARDS = [];
   var RWD_CAT = {
     gift: { i: "☕", n: "기프티콘" },
     point: { i: "💳", n: "포인트" },
     thing: { i: "🎁", n: "현물" }
   };
-  var rwdItems = [];
+  var rwdLocal = [];    /* 공주님님이 브라우저에서 직접 적은 것 (localStorage) */
+  var rwdHidden = [];   /* 럭키가 올린 항목 중 사용자가 지운 id */
+  var rwdItems = [];    /* 화면에 보이는 합본 */
   var rwdCat = "gift";
   var rwdListEl = document.getElementById("rwdList");
   var rwdNameEl = document.getElementById("rwdName");
@@ -4611,24 +4777,52 @@
     return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "원";
   }
   function rwdWrite() {
-    try { localStorage.setItem(RWD_KEY, JSON.stringify(rwdItems.slice(0, 200))); } catch (e) {}
+    try {
+      localStorage.setItem(RWD_KEY, JSON.stringify(rwdLocal.slice(0, 200).map(function (x) {
+        return { id: x.id, name: x.name, amt: x.amt, cat: x.cat, at: x.at };
+      })));
+    } catch (e) {}
+  }
+  function rwdHideWrite() {
+    try { localStorage.setItem(RWD_HIDE_KEY, JSON.stringify(rwdHidden.slice(0, 200))); } catch (e) {}
+  }
+  function rwdNorm(x, i, src) {
+    return {
+      id: String(x.id || (src + "-" + i)),
+      name: String(x.name || RWD_CAT[x.cat] && RWD_CAT[x.cat].n || "기프티콘").slice(0, 24),
+      amt: Math.max(0, Math.min(10000000, Math.round(Number(x.amt) || 0))),
+      cat: RWD_CAT[x.cat] ? x.cat : "gift",
+      at: Number(x.at) || Date.now(),
+      src: src
+    };
+  }
+  /* 럭키 목록 + 내 목록을 id 기준으로 합친다 (내가 고친 게 우선, 지운 럭키 항목은 제외) */
+  function rwdMerge() {
+    var seen = {}, hid = {}, out = [];
+    rwdHidden.forEach(function (id) { hid[id] = 1; });
+    rwdLocal.forEach(function (it) { out.push(it); seen[it.id] = 1; });
+    LUCKY_REWARDS.forEach(function (x, i) {
+      var it = rwdNorm(x, i, "lucky");
+      if (seen[it.id] || hid[it.id]) { return; }
+      out.push(it);
+    });
+    out.sort(function (a, b) { return b.at - a.at; });
+    rwdItems = out;
   }
   function rwdRead() {
-    rwdItems = [];
+    rwdLocal = [];
+    rwdHidden = [];
     try {
       var a = JSON.parse(localStorage.getItem(RWD_KEY));
       if (Array.isArray(a)) {
-        rwdItems = a.slice(0, 200).map(function (x, i) {
-          return {
-            id: String(x.id || ("r" + i)),
-            name: String(x.name || "기프티콘").slice(0, 24),
-            amt: Math.max(0, Math.min(10000000, Math.round(Number(x.amt) || 0))),
-            cat: RWD_CAT[x.cat] ? x.cat : "gift",
-            at: Number(x.at) || Date.now()
-          };
-        });
+        rwdLocal = a.slice(0, 200).map(function (x, i) { return rwdNorm(x, i, "me"); });
       }
-    } catch (e) { rwdItems = []; }
+    } catch (e) { rwdLocal = []; }
+    try {
+      var h = JSON.parse(localStorage.getItem(RWD_HIDE_KEY));
+      if (Array.isArray(h)) { rwdHidden = h.map(String).slice(0, 200); }
+    } catch (e) { rwdHidden = []; }
+    rwdMerge();
   }
   function rwdPaint() {
     var now = new Date();
@@ -4677,12 +4871,25 @@
       dl.textContent = "✕";
       dl.setAttribute("aria-label", "기록 삭제");
       dl.addEventListener("click", function () {
-        rwdItems = rwdItems.filter(function (x) { return x.id !== it.id; });
-        rwdWrite(); rwdRender();
-        toast("🗑️ 기록 한 건을 지웠어요");
+        if (it.src === "lucky") {
+          if (rwdHidden.indexOf(it.id) < 0) { rwdHidden.push(it.id); }
+          rwdHidden = rwdHidden.slice(-200);
+          rwdHideWrite();
+        } else {
+          rwdLocal = rwdLocal.filter(function (x) { return x.id !== it.id; });
+          rwdWrite();
+        }
+        rwdMerge(); rwdRender();
+        toast(it.src === "lucky" ? "🗑️ 럭키가 올린 기록을 이 기기에서 숨겼어요" : "🗑️ 기록 한 건을 지웠어요");
       });
       row.appendChild(ic);
       row.appendChild(nm);
+      if (it.src === "lucky") {
+        var sc = document.createElement("span");
+        sc.className = "rw-src";
+        sc.textContent = "럭키";
+        row.appendChild(sc);
+      }
       row.appendChild(am);
       row.appendChild(dl);
       rwdListEl.appendChild(row);
@@ -4693,8 +4900,8 @@
     var a = Math.round(Number(String(amt == null ? "" : amt).replace(/[^0-9]/g, "")) || 0);
     var c = RWD_CAT[cat] ? cat : "gift";
     if (!a) { toast("금액을 숫자로 먼저 적어 주세요"); return; }
-    rwdItems.unshift({ id: "r" + Date.now(), name: n || RWD_CAT[c].n, amt: Math.min(a, 10000000), cat: c, at: Date.now() });
-    rwdWrite(); rwdRender();
+    rwdLocal.unshift({ id: "r" + Date.now(), name: n || RWD_CAT[c].n, amt: Math.min(a, 10000000), cat: c, at: Date.now(), src: "me" });
+    rwdWrite(); rwdMerge(); rwdRender();
     toast("🎁 " + (n || RWD_CAT[c].n) + " " + rwdWon(a) + " 기록했어요");
   }
   if (rwdAddBtn) {
