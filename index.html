@@ -8,10 +8,10 @@
 <meta name="apple-mobile-web-app-title" content="공주님 비서실">
 <meta name="description" content="공주님 비서실 · 럭키 수석 집사 본부">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<link rel="manifest" href="manifest.json?v=4.5">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-pink-usagi.png?v=4.5">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-pink-usagi.png?v=4.5">
-<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-pink-usagi.png?v=4.5">
+<link rel="manifest" href="manifest.json?v=4.6">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-pink-usagi.png?v=4.6">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-pink-usagi.png?v=4.6">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-pink-usagi.png?v=4.6">
 <title>🎀 공주님 비서실 · 럭키 집사 본부</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2278,6 +2278,110 @@
     .tt-tab .tt-n{font-size:10px;padding:1px 5px}
   }
 
+
+  /* ══════════════════════════════════════════════════════════
+     🏗️ v4.6 · 상하위 위계 정리 + 한글 단어 단위 줄바꿈
+     ① 📝 내 투두리스트(독립 상위) ② 🏰 분야별 현황(방 2개 + 하위 상세)
+     ══════════════════════════════════════════════════════════ */
+
+  /* ── 한글은 단어 단위로 끊고, 긴 영문·숫자만 예외로 넘긴다 ── */
+  body, p, div, span, b, strong, em, i, li, summary, h1, h2, h3, button, label, input, textarea{
+    word-break:keep-all;overflow-wrap:break-word;line-break:strict
+  }
+  .note-t,.tt-memo,.pd-list li,.pi-t,.pi-c,.pd-note{word-break:keep-all;overflow-wrap:break-word}
+
+  /* ── 상위 섹션 공통 머리글 (01/02 번호 + 영문 라벨 + 제목 + 부제) ── */
+  .sec-block{margin-top:20px}
+  .sec-block:first-of-type{margin-top:10px}
+  .sec-hd{position:relative;padding:0 4px 0 13px;margin-bottom:10px}
+  .sec-hd::before{content:"";position:absolute;left:0;top:2px;bottom:1px;width:3px;border-radius:3px;
+    background:linear-gradient(180deg,#F3B6CC,rgba(243,182,204,.18))}
+  .sec-top{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+  .sec-no{
+    display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;
+    border-radius:6px;background:linear-gradient(160deg,rgba(243,182,204,.34),rgba(243,182,204,.10));
+    border:1px solid rgba(243,182,204,.48);color:#FFF1F6;
+    font-size:9.5px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:0
+  }
+  .sec-k{font-size:8.5px;font-weight:900;letter-spacing:.17em;color:#F0AEC5;text-transform:uppercase;white-space:nowrap}
+  .sec-h{margin:0;font-size:17.5px;font-weight:900;letter-spacing:-.04em;color:var(--ink);line-height:1.25}
+  .sec-sub{margin:4px 0 0;font-size:12px;font-weight:650;color:var(--muted);letter-spacing:-.02em;line-height:1.45}
+
+  /* ── ① 투두리스트 카드 ── */
+  .tt-card{margin-top:0}
+  .tt-card .tt-tabs{margin:0 0 12px}
+  .tt-card .note-item{border-radius:13px}
+  .tt-card .pd-note{margin-top:12px}
+
+  /* ── ② 분야별 현황 묶음 (방 2개 + 그 방의 하위 상세) ── */
+  .fieldwrap{
+    padding:10px 10px 11px;border-radius:24px;
+    border:1.5px dashed rgba(243,182,204,.30);
+    background:linear-gradient(180deg,rgba(243,182,204,.05),rgba(243,182,204,.012))
+  }
+  .fieldwrap .omap{margin-top:0}
+  .omap-eyebrow.ko{letter-spacing:.01em;font-size:10px;font-weight:800}
+
+  /* 방 상세 = 같은 묶음 안의 하위 영역 (점선 구분선 + 경로 표시) */
+  .odetail{margin-top:11px;padding-top:11px;border-top:1px dashed rgba(243,182,204,.28)}
+  .od-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+    padding:0 32px 0 3px;margin-bottom:9px;min-height:18px}
+  .od-crumb{display:inline-flex;align-items:center;gap:5px;min-width:0;font-size:10.5px;font-weight:800;letter-spacing:-.01em}
+  .od-crumb b{font-weight:800;color:#F0AEC5;white-space:nowrap}
+  .od-crumb i{font-style:normal;font-size:10px;color:rgba(243,182,204,.7)}
+  .od-crumb span{font-weight:900;color:#FFF1F6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .od-tag{font-size:9px;font-weight:900;padding:2px 6px;border-radius:999px;letter-spacing:-.01em;
+    background:rgba(243,182,204,.15);border:1px solid rgba(243,182,204,.32);color:#F7CFDD;white-space:nowrap}
+  .odetail .sheet{border-radius:18px}
+  .od-x{top:10px;right:9px}
+
+  /* ── 방 상세 안: 항목이 바뀌는 지점을 눈에 띄게 ── */
+  .pd-item{padding:0 0 13px;margin-bottom:13px;border-bottom:1px dashed rgba(243,182,204,.15)}
+  .pd-item::before{display:none}
+  .pd-item:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
+  .pd-list li.pd-item{font-size:14px}
+  .pi-t{margin-bottom:0;line-height:1.5}
+  .pi-s{margin-top:4px;font-size:11.5px;font-weight:700;color:var(--muted);
+    letter-spacing:-.01em;line-height:1.5;font-variant-numeric:tabular-nums}
+  html:not(.dark) .pi-s{color:#9A7684}
+  /* '자세히 보기'는 제목보다 한 단계 낮게 — 작은 글씨 링크처럼 */
+  .pd-item .more{margin-top:5px}
+  .pd-item .more>summary{
+    background:transparent;border:1px dashed rgba(243,182,204,.26);color:var(--muted);
+    font-size:11.5px;font-weight:800;padding:4px 10px;min-height:27px
+  }
+  .pd-item .more>summary::after{content:""}
+  .pd-item .more[open]>summary{background:rgba(243,182,204,.12);border-style:solid;border-color:rgba(243,182,204,.38);color:#F7CFDD}
+  .pd-item .more .pi-c{margin-top:8px;line-height:1.8}
+  .pi-k{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;vertical-align:1.5px;
+    background:rgba(243,182,204,.17);border:1px solid rgba(243,182,204,.34);
+    color:#F7CFDD;font-size:9.5px;font-weight:900;letter-spacing:-.01em;white-space:nowrap}
+  .pd-list b{font-weight:900}
+  .more{margin-top:7px}
+
+  /* 라이트 모드 */
+  html:not(.dark) .sec-hd::before{background:linear-gradient(180deg,#E84A7F,rgba(232,74,127,.18))}
+  html:not(.dark) .sec-no{background:linear-gradient(160deg,#FCEBF1,#FFF7FA);border-color:#F0C4D5;color:#C93164}
+  html:not(.dark) .sec-k{color:#C93164}
+  html:not(.dark) .fieldwrap{border-color:#EFD3DE;background:linear-gradient(180deg,#FFFCFE,#FFF8FB)}
+  html:not(.dark) .odetail{border-top-color:#EFD3DE}
+  html:not(.dark) .od-crumb b{color:#C93164}
+  html:not(.dark) .od-crumb i{color:#D89AB2}
+  html:not(.dark) .od-crumb span{color:#3D2731}
+  html:not(.dark) .od-tag{background:#FCEBF1;border-color:#F0C4D5;color:#C93164}
+  html:not(.dark) .pd-item{border-bottom-color:rgba(232,74,127,.10)}
+  html:not(.dark) .pd-item .more>summary{background:transparent;border-color:#F0D8E2;color:#8A6472}
+  html:not(.dark) .pd-item .more[open]>summary{background:#FCEBF1;border-color:#EFC6D6;color:#C93164}
+  html:not(.dark) .pi-k{background:#FCEBF1;border-color:#F0C4D5;color:#C93164}
+
+  /* 좁은 화면 */
+  @media (max-width:380px){
+    .sec-h{font-size:16.5px}
+    .sec-sub{font-size:11.5px}
+    .od-crumb{font-size:10px}
+    .od-tag{display:none}
+  }
+
 </style>
 <script>
   /* v3.3 · 저장된 테마가 라이트면 첫 페인트 전에 다크를 해제 (기본값 = 소프트 다크) */
@@ -2309,7 +2413,7 @@
 
   <!-- 헤더 -->
   <header class="header">
-    <div class="crown"><img src="assets/usagi-pink.png?v=4.5" alt="핑크 우사기" width="54" height="54"></div>
+    <div class="crown"><img src="assets/usagi-pink.png?v=4.6" alt="핑크 우사기" width="54" height="54"></div>
     <div>
       <div class="h-eyebrow">Princess Office · Chiikawa</div>
       <h1 class="h-title">공주님 비서실 <span class="hh">🎀</span></h1>
@@ -2318,7 +2422,7 @@
     <div class="h-badge"><span class="dot"></span>가동 중</div>
   </header>
   <div class="hdr-bar">
-    <span class="ver-badge">v4.5</span>
+    <span class="ver-badge">v4.6</span>
     <span class="hdr-stamp" id="hdrStamp"></span>
     <button class="refresh-btn" id="hdrRefresh" type="button" title="최신 내용을 다시 불러옵니다">
       <span class="ico" aria-hidden="true">🔄</span><span class="lbl">새로고침</span>
@@ -2384,73 +2488,90 @@
     <button class="tab" data-tab="tools" role="tab" aria-selected="false"><span class="ico"><img src="chiikawa-c4.png?v=5" alt=""></span><span class="tab-t">도구함</span><span class="tab-en">Tools</span></button>
   </nav>
 
-  <!-- ══ 오피스 맵 ══ -->
+  <!-- ══ v4.6 · 비서실 = 상위 2섹션 (① 내 투두리스트 · ② 분야별 현황) ══ -->
   <section class="panel on" id="panel-map">
-    <div class="omap" aria-label="치이카와 오피스 맵">
-      <div class="omap-top">
-        <span class="omap-eyebrow">Office map · Chiikawa</span>
-        <span class="omap-hint">방을 누르면 펼쳐져요</span>
-      </div>
-      <div class="omap-grid">
-        <button class="room on" type="button" data-part="home">
-          <span class="room-ch ch-b"><img src="chiikawa-c2.png?v=5" alt="하치와레" loading="lazy"></span>
-          <span class="room-body"><span class="room-t">부동산·경매</span><span class="room-s">354건 · 3차 1/20</span></span>
-          <span class="room-en">HOME</span>
-        </button>
-        <button class="room" type="button" data-part="gift">
-          <span class="room-ch ch-d"><img src="chiikawa-c3.png?v=5" alt="우사기" loading="lazy"></span>
-          <span class="room-body"><span class="room-t">경품·이벤트</span><span class="room-s">21건 · 발표 12/14</span></span>
-          <span class="room-en">GIFT</span>
-        </button>
-      </div>
-    </div>
 
-    <!-- v4.3 · 방 상세는 팝업 대신 오피스맵 바로 아래에 인라인으로 -->
-    <div class="odetail" id="officeDetail" aria-live="polite">
-      <button class="od-x" id="officeDetailX" type="button" aria-label="방 상세 접기" title="접기">✕</button>
-      <div class="sheet" id="partDetail"></div>
-    </div>
-
-    <!-- ══ v4.5 · 📝 투두리스트 — 해야 할 일 · 결정해야 할 일 (localStorage) ══ -->
-    <div class="card tt-card" id="todoCard">
-      <span class="pill">📝 투두리스트</span>
-      <h2>해야 할 일 · 결정해야 할 일</h2>
-      <p>체크·메모는 이 기기에만 저장돼요. <b>결정해야 할 일</b>은 럭키가 대화에서 진행 중인 안건으로 채워 넣습니다.</p>
-
-      <div class="tt-tabs" role="tablist" aria-label="투두 구분">
-        <button class="tt-tab on" type="button" data-tt="todo" role="tab" aria-selected="true">✅ 해야 할 일<b class="tt-n" id="todoCount">0/0</b></button>
-        <button class="tt-tab" type="button" data-tt="dec" role="tab" aria-selected="false">⏳ 결정해야 할 일<b class="tt-n" id="decCount">0</b></button>
+    <!-- ── 상위 섹션 ① 📝 내 투두리스트 — 부동산·경매와 무관한 독립 섹션 ── -->
+    <section class="sec-block" id="secTodo" aria-labelledby="secTodoH">
+      <div class="sec-hd">
+        <div class="sec-top"><span class="sec-no">01</span><span class="sec-k">To-do list</span></div>
+        <h2 class="sec-h" id="secTodoH">📝 내 투두리스트</h2>
+        <p class="sec-sub">해야 할 일 · 결정해야 할 일</p>
       </div>
 
-      <div class="tt-pane on" data-tt-pane="todo">
-        <div class="note-add">
-          <input id="todoInput" type="text" maxlength="120" autocomplete="off" placeholder="예) 네이버페이 포인트 리뷰 쓰기" aria-label="할 일 입력">
-          <button type="button" id="todoAdd">＋ 추가</button>
+      <div class="card tt-card" id="todoCard">
+        <div class="tt-tabs" role="tablist" aria-label="투두 구분">
+          <button class="tt-tab on" type="button" data-tt="todo" role="tab" aria-selected="true">✅ 해야 할 일<b class="tt-n" id="todoCount">0/0</b></button>
+          <button class="tt-tab" type="button" data-tt="dec" role="tab" aria-selected="false">⏳ 결정해야 할 일<b class="tt-n" id="decCount">0</b></button>
         </div>
-        <div class="prog tt-prog"><i id="todoProg" style="width:0%"></i></div>
-        <div class="tt-list" id="todoList"></div>
-        <div class="note-foot">
-          <button type="button" id="todoClearDone">완료 지우기</button>
+
+        <div class="tt-pane on" data-tt-pane="todo">
+          <div class="note-add">
+            <input id="todoInput" type="text" maxlength="120" autocomplete="off" placeholder="예) 네이버페이 포인트 리뷰 쓰기" aria-label="할 일 입력">
+            <button type="button" id="todoAdd">＋ 추가</button>
+          </div>
+          <div class="prog tt-prog"><i id="todoProg" style="width:0%"></i></div>
+          <div class="tt-list" id="todoList"></div>
+          <div class="note-foot">
+            <button type="button" id="todoClearDone">완료 지우기</button>
+          </div>
         </div>
+
+        <div class="tt-pane" data-tt-pane="dec">
+          <div class="note-add">
+            <input id="decInput" type="text" maxlength="120" autocomplete="off" placeholder="예) 1월 입찰가 얼마로 갈지" aria-label="결정할 일 입력">
+            <button type="button" id="decAdd">＋ 추가</button>
+          </div>
+          <div class="tt-list" id="decList"></div>
+          <div class="note-foot">
+            <button type="button" id="decClearDone">결정 완료 지우기</button>
+          </div>
+        </div>
+
+        <div class="pd-note">체크한 항목은 아래로 내려가고, <b>완료 지우기</b>로 한 번에 정리돼요.<br>체크·메모는 이 기기에만 저장되고, 결정할 안건은 럭키가 채워 넣어요.</div>
+      </div>
+    </section>
+
+    <!-- ── 상위 섹션 ② 🏰 분야별 현황 — 하위 방 2개 + 고른 방의 상세 ── -->
+    <section class="sec-block" id="secField" aria-labelledby="secFieldH">
+      <div class="sec-hd">
+        <div class="sec-top"><span class="sec-no">02</span><span class="sec-k">Field status · Office map</span></div>
+        <h2 class="sec-h" id="secFieldH">🏰 분야별 현황</h2>
+        <p class="sec-sub">방을 고르면 아래에 그 방의 상세가 펼쳐져요</p>
       </div>
 
-      <div class="tt-pane" data-tt-pane="dec">
-        <div class="note-add">
-          <input id="decInput" type="text" maxlength="120" autocomplete="off" placeholder="예) 1월 입찰가 얼마로 갈지" aria-label="결정할 일 입력">
-          <button type="button" id="decAdd">＋ 추가</button>
+      <div class="fieldwrap">
+        <div class="omap" aria-label="분야별 현황 · 방 2개">
+          <div class="omap-top">
+            <span class="omap-eyebrow ko">🏠 하위 방 · 2개</span>
+            <span class="omap-hint" id="omapHint">↓ 아래 상세</span>
+          </div>
+          <div class="omap-grid">
+            <button class="room on" type="button" data-part="home">
+              <span class="room-ch ch-b"><img src="chiikawa-c2.png?v=5" alt="하치와레" loading="lazy"></span>
+              <span class="room-body"><span class="room-t">부동산·경매</span><span class="room-s">354건 · 3차 1/20</span></span>
+              <span class="room-en">HOME</span>
+            </button>
+            <button class="room" type="button" data-part="gift">
+              <span class="room-ch ch-d"><img src="chiikawa-c3.png?v=5" alt="우사기" loading="lazy"></span>
+              <span class="room-body"><span class="room-t">경품·이벤트</span><span class="room-s">21건 · 발표 12/14</span></span>
+              <span class="room-en">GIFT</span>
+            </button>
+          </div>
         </div>
-        <div class="tt-list" id="decList"></div>
-        <div class="note-foot">
-          <button type="button" id="decClearDone">결정 완료 지우기</button>
+
+        <!-- 고른 방의 하위 상세 — 오피스 맵과 같은 묶음 안 -->
+        <div class="odetail" id="officeDetail" aria-live="polite">
+          <div class="od-bar">
+            <span class="od-crumb"><b>🏰 분야별 현황</b><i aria-hidden="true">›</i><span id="odParent">🏠 부동산·경매</span></span>
+            <span class="od-tag">고른 방 상세</span>
+          </div>
+          <button class="od-x" id="officeDetailX" type="button" aria-label="방 상세 접기" title="접기">✕</button>
+          <div class="sheet" id="partDetail"></div>
         </div>
       </div>
-
-      <div class="pd-note">정해진 안건은 체크해 주세요. 체크한 항목은 아래로 내려가고, 완료 지우기로 한 번에 정리됩니다.</div>
-    </div>
+    </section>
   </section>
-
-
-  <!-- ══ 도구함 ══ -->  </section>
 
 
   <!-- ══ 도구함 ══ -->
@@ -2661,7 +2782,7 @@
     </div>
     <div class="foot-en">Keep calm &amp; stay cute</div>
     <div class="f1">👑 공주님 비서실 · 럭키 수석 집사</div>
-    <div class="f2">v4.5 · 2탭(비서실·도구함) · 오피스 맵 2방 · 도구함 3종<br>앱·부동산 동기화 매일 07:00 · 12/10 KST 업데이트<br>등록된 루틴과 오늘 보고만 담았습니다 · 이 기기에만 저장되는 메모 포함</div>
+    <div class="f2">v4.6 · 2탭(비서실·도구함) · 투두리스트 · 분야별 현황 2방 · 도구함 3종<br>앱·부동산 동기화 매일 07:00 · 12/10 KST 업데이트<br>등록된 루틴과 오늘 보고만 담았습니다 · 이 기기에만 저장되는 메모 포함</div>
   </div>
 </div>
 
@@ -2690,22 +2811,22 @@
       name: "부동산·경매 · 하치와레",
       sub: "감시 15개 단지 · 12/10",
       items: [
-        { t: "15개 단지 354건 (-4)", d: "신길우성1차 64㎡ <b>13억</b> 신규 · 개봉아이파크 84㎡ <b>11억 8,000</b> 인하 · 개봉푸르지오 59㎡ <b>9억 7,000</b> 실거래" },
-        { t: "동작상떼빌 3차 · 1/20 · 8억 8,960만", d: "101동 906호(2026타경100495), 보증금 8,896만. 2차 유찰로 감정가 64%까지 내려와 예산권에 들어왔습니다. 1/5 대출 가심사·체납 확인, 1/18 수표·서류 점검." },
-        { t: "12억 이하 추적 4건", d: "한마을 119동 2201호 1/21 7억 6,240만(최우선) · 대림동신동아 2동 213호 1/21 5억 1,680만 · 건영신림5차 906호 1/7 5억 8,048만 · 에셀비전21 601호 12/22 6억 200만" }
+        { k: "매물", t: "감시 15개 단지", s: "12/10 기준 354건 · 4건 줄었어요", d: "신길우성1차 64㎡ <b>13억</b> 신규<br>개봉아이파크 84㎡ <b>11억 8,000</b> 인하<br>개봉푸르지오 59㎡ <b>9억 7,000</b> 실거래" },
+        { k: "경매", t: "동작상떼빌 3차", s: "1/20 입찰 · 낙찰 하한 8억 8,960만", d: "101동 906호 (2026타경100495)<br>2차 유찰 · 감정가 64%까지 하락<br>예산권에 들어왔습니다<br>1/5 대출 가심사 · 체납 확인<br>1/18 수표·서류 점검" },
+        { k: "추적", t: "12억 이하 물건 4건", s: "12/22 · 1/7 · 1/21 입찰", d: "한마을 119동 2201호 · 1/21<br><b>7억 6,240만</b> · 최우선<br>대림동신동아 2동 213호 · 1/21<br><b>5억 1,680만</b><br>건영신림5차 906호 · 1/7<br><b>5억 8,048만</b><br>에셀비전21 601호 · 12/22<br><b>6억 200만</b>" }
       ],
-      note: "계산기에 낙찰가·자본을 넣으면 부족분까지 나옵니다."
+      note: "계산기에 낙찰가와 자본을 넣으면 부족분까지 나와요."
     },
     gift: {
       emoji: "🎁",
       name: "경품·이벤트 · 우사기",
       sub: "응모 21건 · 매일 13:00 확인",
       items: [
-        { t: "응모 21건 완료", d: "인천공항공사·재정경제부·기후에너지환경부 등 21건에 응모했습니다. 로그인·AI 대리응답 금지 13건은 제외했어요." },
-        { t: "12/14(일) 국가가뭄정보포털 사용자 만족도 이벤트 발표", d: "기후에너지환경부 주최. 이어서 12/15 건강도시 4행시(노원구) → 12/16 시흥시 유튜브 투표·장애통계 퀴즈." },
-        { t: "12/18(목) 식품이력퀴즈 · 광주교통공사 만족도 발표", d: "12/23 방송통계 OX퀴즈(통계청)·양평군 설문·FiPA 유튜브 / 12/24 성평등가족부 만족도·서울시 10대 뉴스 / 12/30 경기도 뉴스레터 / 12/31 파주시 설문 / 1/8 서울교육청 캠페인." }
+        { k: "응모", t: "21건 완료", s: "로그인·AI 대리응답 금지 13건 제외", d: "인천공항공사 · 재정경제부 · 기후에너지환경부 등 21건에 응모했습니다." },
+        { k: "발표", t: "국가가뭄정보포털 만족도", s: "12/14(일) · 기후에너지환경부", d: "이어서 12/15 건강도시 4행시(노원구)<br>12/16 시흥시 유튜브 투표 · 장애통계 퀴즈" },
+        { k: "일정", t: "식품이력퀴즈 · 광주교통공사", s: "12/18(목) 만족도 발표", d: "12/23 방송통계 OX퀴즈(통계청) · 양평군 설문<br>12/24 성평등가족부 만족도 · 서울시 10대 뉴스<br>12/30 경기도 뉴스레터<br>12/31 파주시 설문 · 1/8 서울교육청 캠페인" }
       ],
-      note: "당첨되면 바로 알려드리고, 수령 정보만 그때 여쭙습니다."
+      note: "당첨되면 바로 알려드리고, 수령 정보만 그때 여쭐게요."
     },
   };
 
@@ -2807,12 +2928,16 @@
   function renderPart(key) {
     var p = PARTS[key];
     if (!p) { return; }
+    var odParent = document.getElementById("odParent");
+    if (odParent) { odParent.textContent = p.emoji + " " + p.name.split(" · ")[0]; }
     var html = '<div class="pd-head"><div class="pd-emoji">' + p.emoji + '</div>' +
       '<div><div class="pd-name">' + p.name + '</div><div class="pd-sub">' + p.sub + '</div></div></div>' +
       '<ul class="pd-list">';
     p.items.forEach(function (it) {
       if (typeof it === "string") { html += "<li>" + it + "</li>"; return; }
-      html += '<li class="pd-item"><div class="pi-t">' + it.t + "</div>";
+      html += '<li class="pd-item"><div class="pi-t">' +
+        (it.k ? '<span class="pi-k">' + it.k + "</span>" : "") + it.t + "</div>";
+      if (it.s) { html += '<div class="pi-s">' + it.s + "</div>"; }
       if (it.d) {
         html += '<details class="more"><summary><span>자세히 보기</span></summary>' +
           '<div class="pi-c">' + it.d + "</div></details>";
@@ -2826,12 +2951,16 @@
     void detail.offsetWidth;
     detail.style.animation = "";
     if (officeDetail) { officeDetail.classList.add("on"); }
+    var oh = document.getElementById("omapHint");
+    if (oh) { oh.textContent = "↓ 아래 상세"; }
     partOn(key);
   }
 
   function partClose() {
     if (officeDetail) { officeDetail.classList.remove("on"); }
     partOn(null);
+    var oh = document.getElementById("omapHint");
+    if (oh) { oh.textContent = "방을 누르면 펼쳐져요"; }
   }
 
   /* v4.3 · 방 카드를 누르면 팝업 대신 바로 아래 인라인 상세가 바뀐다 (스크롤 이동 없음) */
@@ -3143,18 +3272,18 @@
   /* ↓ 아침 브리핑(my-day-preparation)이 이 두 배열만 갱신하면 화면에 그대로 반영됩니다.
        id를 유지한 채 text·tag만 고치면 공주님님이 체크·메모한 내용은 그대로 남습니다. */
   var DEFAULT_TODOS = [
-    { id: "td1", text: "💳 네이버페이 앱에서 구매확정 · 포인트 리뷰 쓰기" },
-    { id: "td2", text: "📦 29CM 자주 팬티 배송 확인 · 리뷰 쓰기" },
-    { id: "td3", text: "🎟️ 무신사·29CM 세일 쿠폰 확인 (월·목 09:50)" },
-    { id: "td4", text: "⛸️ 마곡 스케이트장 12/14 10:00 예약 오픈 확인" },
-    { id: "td5", text: "⚖️ 동작상떼빌 1/5 대출 가심사 · 체납 확인" }
+    { id: "td1", text: "💳 네이버페이 포인트 리뷰 쓰기", tag: "구매확정 먼저" },
+    { id: "td2", text: "📦 29CM 자주 팬티 배송 확인", tag: "도착하면 리뷰" },
+    { id: "td3", text: "🎟️ 무신사·29CM 세일 쿠폰 받기", tag: "월·목 09:50" },
+    { id: "td4", text: "⛸️ 마곡 스케이트장 예약 오픈", tag: "12/14 10:00" },
+    { id: "td5", text: "⚖️ 동작상떼빌 대출 가심사", tag: "1/5 · 체납 확인" }
   ];
   var DEFAULT_DECISIONS = [
-    { id: "dc1", text: "동작상떼빌 3차(1/20) 입찰가 · 3월 잔금 자금 조달", tag: "1/20 입찰" },
-    { id: "dc2", text: "삼일절 남해 항공권 vs KTX+렌터카 선택", tag: "2/26~3/1" },
-    { id: "dc3", text: "경매 신규 후보(에셀비전21 · 한마을 · 대림동신동아) 관심 여부", tag: "12/22 · 1/21" },
-    { id: "dc4", text: "일반 매물 15개 단지 상한선 조정 여부", tag: "감시 15단지" },
-    { id: "dc5", text: "히로시마 일정표(1/30 처방·주사 반영) PDF 재발급", tag: "1/29 출발" }
+    { id: "dc1", text: "동작상떼빌 3차 입찰가 결정", tag: "1/20 입찰 · 3월 잔금 조달" },
+    { id: "dc2", text: "삼일절 남해 항공권 vs KTX", tag: "2/26~3/1" },
+    { id: "dc3", text: "경매 신규 후보 3곳 볼지", tag: "12/22 · 1/21" },
+    { id: "dc4", text: "감시 15개 단지 상한선 조정", tag: "매물 354건 기준" },
+    { id: "dc5", text: "히로시마 일정표 PDF 재발급", tag: "1/29 출발 · 1/30 처방 반영" }
   ];
 
   var ttTodoList = document.getElementById("todoList");
