@@ -1640,10 +1640,12 @@
     }
 
     var list = trips.filter(matches);
+    var filtering = state.filter !== 'all' || state.year !== 'all';
     var heroOn = !!(hero && matches(hero));
-    if (heroOn) list = list.filter(function (t) { return t.id !== hero.id; });
+    /* 기본 화면에서는 히어로와 같은 여행을 목록에서 빼고, 필터를 건 화면에서는 목록에도 그대로 보여 준다 */
+    if (heroOn && !filtering) list = list.filter(function (t) { return t.id !== hero.id; });
     if (!list.length) {
-      if (!heroOn) html += '<div class="empty">이 조건에 맞는 기록이 없어요.</div>';
+      if (!heroOn || filtering) html += '<div class="empty">이 조건에 맞는 기록이 없어요.</div>';
     } else {
       var byYear = {};
       list.forEach(function (t) { var y = yearOf(t.start); (byYear[y] = byYear[y] || []).push(t); });
