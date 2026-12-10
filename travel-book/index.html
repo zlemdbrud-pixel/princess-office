@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#FAF8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F12" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="여행 기록장">
+<meta name="description" content="나만의 여행 기록장">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="travel-book-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<title>여행 기록장</title>
+<script>
+(function () {
+  try {
+    var s = localStorage.getItem('tl3_theme');
+    var dark = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #FAF8F5;
+    --paper-2: #F3EFE8;
+    --ink: #1C1917;
+    --ink-2: #57534E;
+    --muted: #8C837C;
+    --line: #EAE4DC;
+    --line-2: #F2EDE5;
+    --accent: #C86D51;
+    --accent-soft: #F8EAE4;
+    --wash: #FFFFFF;
+    --shadow: 0 24px 48px -28px rgba(28, 25, 23, .45);
+    --serif: Hahmlet, 'Bodoni Moda', 'Apple SD Gothic Neo', serif;
+    --display: 'Bodoni Moda', Hahmlet, Georgia, serif;
+    --sans: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', system-ui, sans-serif;
+    --narrow: 'Barlow Condensed', Pretendard, sans-serif;
+  }
+  /* 다크: 손으로 고르면 그 값, 처음이면 기기 설정을 따른다 (head 스크립트가 data-theme을 정한다) */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #0E0F12;
+    --paper-2: #16171B;
+    --ink: #F1F1F3;
+    --ink-2: #C3C5CB;
+    --muted: #8E9199;
+    --line: #272931;
+    --line-2: #1E1F25;
+    --accent: #E28A6D;
+    --accent-soft: #2A211E;
+    --wash: #16171B;
+    --shadow: 0 24px 48px -24px rgba(0, 0, 0, .72);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 132px; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.62;
+    overflow-x: hidden;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  body.locked { overflow: hidden; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  img { display: block; }
+  .app { max-width: 100%; margin: 0 auto; padding: 0 18px calc(56px + env(safe-area-inset-bottom)); }
+  @media (min-width: 820px) { .app { max-width: 940px; padding-left: 28px; padding-right: 28px; } }
+
+  /* ============ masthead ============ */
+  .mast {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--paper);
+    padding: 12px 18px 0;
+    margin: 0 -18px;
+    border-bottom: 1px solid transparent;
+  }
+  .mast.stuck { border-bottom-color: var(--line); }
+  @media (min-width: 820px) { .mast { padding-left: 28px; padding-right: 28px; margin: 0 -28px; } }
+  .mast-top {
+    display: flex; align-items: baseline; gap: 10px;
+    margin-bottom: 12px;
+    max-height: 24px;
+    overflow: hidden;
+    transition: max-height .22s ease, opacity .18s ease, margin-bottom .22s ease;
+  }
+  .mast.stuck .mast-top { max-height: 0; opacity: 0; margin-bottom: 0; }
+  .brand-en {
+    display: block;
+    font-family: var(--display);
+    font-size: 11px;
+    letter-spacing: .34em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .brand-ko {
+    font-family: var(--serif);
+    font-size: 9.5px;
+    color: var(--muted);
+    letter-spacing: .02em;
+  }
+  .mast-dday { text-align: right; padding-bottom: 1px; }
+  .mast-dday b {
+    display: block;
+    font-family: var(--display);
+    font-size: 15px;
+    letter-spacing: .06em;
+    font-variant-numeric: tabular-nums;
+  }
+  .mast-dday span {
+    display: block;
+    font-family: var(--narrow);
+    font-size: 9.5px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .mast-row { display: flex; align-items: flex-end; gap: 10px; }
+  .macts { display: flex; gap: 6px; align-items: center; flex: 0 0 auto; padding-bottom: 8px; }
+  .mact {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    font-family: var(--narrow);
+    font-size: 10px;
+    letter-spacing: .06em;
+    color: var(--muted);
+    transition: color .18s, border-color .18s;
+  }
+  .mact:active { color: var(--accent); border-color: var(--accent); }
+  .mact .ico { font-size: 11px; line-height: 1; }
+
+  .tabs {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    flex: 1 1 auto;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    position: relative;
+    flex: 0 0 auto;
+    padding: 0 0 11px;
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: -.01em;
+    transition: color .18s;
+  }
+  .tab::after {
+    content: '';
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: 1.5px;
+    background: transparent;
+    transition: background .18s;
+  }
+  .tab.on { color: var(--ink); }
+  .tab.on::after { background: var(--ink); }
+
+  /* ============ views ============ */
+  .view { display: none; padding-top: 20px; }
+  .view.on { display: block; animation: fade .32s ease both; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .kicker {
+    font-family: var(--narrow);
+    font-size: 10px;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .sec-head {
+    display: flex; align-items: baseline; gap: 10px;
+    margin: 34px 0 16px;
+  }
+  .sec-head .kicker { flex: 1; }
+  .sec-head .count {
+    font-family: var(--display);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: .1em;
+  }
+  .rule { height: 1px; background: var(--line); border: 0; margin: 0; }
+
+  /* ============ hero ============ */
+  .hero { position: relative; display: block; width: 100%; text-align: left; cursor: pointer; }
+  .hero-fig {
+    position: relative;
+    display: block;
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+    background: var(--paper-2);
+  }
+  @media (min-width: 820px) { .hero-fig { aspect-ratio: 16 / 9; } }
+  .hero-fig img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+  .hero-fig::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(20,18,16,.34) 0%, rgba(20,18,16,0) 34%, rgba(20,18,16,.18) 58%, rgba(20,18,16,.78) 100%);
+  }
+  .hero-top {
+    position: absolute;
+    display: flex; top: 16px; left: 16px; right: 16px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    color: #fff;
+    z-index: 2;
+  }
+  .hero-top .tag {
+    font-family: var(--narrow);
+    font-size: 9.5px;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(255,255,255,.55);
+  }
+  .hero-top .d {
+    font-family: var(--display);
+    font-size: 13px;
+    letter-spacing: .08em;
+  }
+  .hero-body {
+    position: absolute; display: block; left: 18px; right: 18px; bottom: 18px;
+    color: #fff;
+    z-index: 2;
+  }
+  .hero-en {
+    display: block;
+    font-family: var(--display);
+    font-size: 23px;
+    letter-spacing: .15em;
+    line-height: 1.1;
+  }
+  .hero-ko {
+    display: none;
+    font-family: var(--serif);
+    font-size: 15px;
+    opacity: .92;
+    margin-top: 6px;
+    letter-spacing: -.01em;
+  }
+  .hero-meta {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+    letter-spacing: .01em;
+    opacity: .9;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero-cta {
+    margin-top: 10px;
+    display: inline-flex; align-items: center; gap: 7px;
+    font-family: var(--serif);
+    font-size: 11.5px;
+    letter-spacing: .01em;
+    padding-bottom: 2px;
+    border-bottom: 1px solid rgba(255,255,255,.6);
+    color: #fff;
+  }
+  .hero-cta i { font-style: normal; transition: transform .2s; }
+  .hero.noimg .hero-fig { background: linear-gradient(158deg, var(--paper-2) 0%, var(--line-2) 100%); }
+  .hero.noimg .hero-fig::after { display: none; }
+  .hero.noimg .hero-top, .hero.noimg .hero-body { color: var(--ink); }
+  .hero.noimg .hero-top .tag { border-bottom-color: var(--line); }
+  .hero.noimg .hero-cta { color: var(--ink); border-color: var(--line); background: transparent; }
+  .hero:active .hero-cta i { transform: translateX(3px); }
+
+  /* ============ archive grid ============ */
+  .year-row {
+    display: flex; align-items: baseline; gap: 12px;
+    margin: 30px 0 14px;
+  }
+  .year-row .y {
+    font-family: var(--display);
+    font-size: 26px;
+    letter-spacing: .06em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .year-row .n {
+    font-family: var(--narrow);
+    font-size: 9.5px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .year-row .ln { flex: 1; height: 1px; background: var(--line); transform: translateY(-4px); }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 14px; }
+  @media (min-width: 700px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 28px 18px; } }
+  @media (min-width: 1000px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .tcard { display: block; text-align: left; width: 100%; }
+  .tcard-fig {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--paper-2);
+  }
+  .tcard-fig img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .7s cubic-bezier(.2,.7,.2,1);
+  }
+  .tcard:active .tcard-fig img { transform: scale(1.03); }
+  .tcard-ph {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif);
+    font-size: 30px;
+    color: var(--muted);
+    background: linear-gradient(150deg, var(--paper-2), var(--line-2));
+  }
+  .tcard-cap { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tcard-en {
+    font-family: var(--narrow);
+    font-size: 9px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .tcard-name {
+    font-family: var(--serif);
+    font-size: 14.5px;
+    letter-spacing: -.01em;
+    line-height: 1.25;
+  }
+  .tcard-meta {
+    display: block;
+    font-size: 10.5px;
+    color: var(--ink-2);
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .01em;
+  }
+  .tcard-who {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tcard-who b { font-weight: 500; color: var(--accent); }
+
+  /* ============ guide head ============ */
+  .ghead { padding-top: 2px; }
+  .gtitle {
+    font-family: var(--serif);
+    font-size: 27px;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+    margin: 8px 0 0;
+    font-weight: 500;
+  }
+  .gmeta {
+    margin-top: 7px;
+    font-size: 12px;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .01em;
+  }
+  .gsub { margin-top: 2px; font-size: 11.5px; color: var(--muted); }
+
+  .quick { display: flex; gap: 7px; margin-top: 14px; flex-wrap: wrap; }
+  .qbtn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 11px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font-size: 11.5px;
+    letter-spacing: .01em;
+    color: var(--ink);
+    background: var(--wash);
+    transition: border-color .2s, color .2s;
+  }
+  .qbtn:active { border-color: var(--accent); color: var(--accent); }
+  .qbtn .ar { color: var(--accent); font-size: 10px; }
+
+  /* ============ fold (details) ============ */
+  details.fold {
+    margin-top: 18px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  details.fold > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 13px 0;
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--serif);
+    font-size: 13px;
+    letter-spacing: -.01em;
+  }
+  details.fold > summary::-webkit-details-marker { display: none; }
+  details.fold > summary .k {
+    flex: 1;
+    font-family: var(--narrow);
+    font-size: 9.5px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  details.fold > summary .plus {
+    font-family: var(--display);
+    font-size: 13px;
+    color: var(--muted);
+    transition: transform .2s;
+  }
+  details.fold[open] > summary .plus { transform: rotate(45deg); }
+  details.fold .fold-body { padding: 2px 0 16px; }
+
+  .fline {
+    display: flex; align-items: baseline; gap: 10px;
+    padding: 9px 0;
+    border-top: 1px dotted var(--line);
+    font-size: 12px;
+  }
+  .fline:first-child { border-top: 0; }
+  .fline .no {
+    font-family: var(--display);
+    font-size: 11px;
+    letter-spacing: .04em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .fline .nm { flex: 1; min-width: 0; font-size: 12px; }
+  .fline .nm .sm { display: block; margin-top: 1px; }
+  .fline .sm { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+
+  .resv-item { display: flex; gap: 12px; padding: 11px 0; border-top: 1px dotted var(--line); }
+  .resv-item:first-child { border-top: 0; }
+  .resv-when {
+    font-family: var(--display);
+    font-size: 11.5px;
+    letter-spacing: .03em;
+    white-space: nowrap;
+    padding-top: 1px;
+    font-variant-numeric: tabular-nums;
+  }
+  .resv-what { display: block; font-size: 12.5px; font-family: var(--serif); line-height: 1.45; }
+  .resv-note { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; line-height: 1.5; }
+
+  /* ============ day tabs ============ */
+  .daybar {
+    display: flex;
+    gap: 0;
+    margin: 18px -18px 0;
+    padding: 0 18px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+    position: sticky;
+    top: var(--mast-h, 92px);
+    z-index: 30;
+  }
+  @media (min-width: 820px) { .daybar { margin-left: -28px; margin-right: -28px; padding: 0 28px; } }
+  .dbtn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 11px 2px 9px;
+    text-align: center;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    color: var(--muted);
+    transition: color .18s, border-color .18s;
+  }
+  .dbtn b {
+    display: block;
+    font-family: var(--narrow);
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .dbtn span {
+    display: block;
+    font-family: var(--display);
+    font-size: 11px;
+    letter-spacing: .04em;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .dbtn.on { color: var(--ink); border-bottom-color: var(--accent); }
+
+  .day-intro {
+    padding: 18px 0 4px;
+  }
+  .day-theme {
+    font-family: var(--serif);
+    font-size: 15.5px;
+    line-height: 1.45;
+    letter-spacing: -.01em;
+  }
+  .day-prog {
+    margin-top: 7px;
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--narrow);
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .day-prog .bar { flex: 1; height: 1px; background: var(--line); position: relative; overflow: hidden; }
+  .day-prog .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); transition: width .4s; }
+
+  /* ============ timeline ============ */
+  .tl { margin-top: 8px; }
+  .slot { display: grid; grid-template-columns: 54px 1fr; gap: 11px; padding: 14px 0 10px; border-top: 1px solid var(--line-2); }
+  .slot:first-child { border-top: 0; }
+  .slot-time {
+    font-family: var(--display);
+    font-size: 12.5px;
+    letter-spacing: .02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    padding-top: 2px;
+    line-height: 1.25;
+  }
+  .slot-time .to { display: block; color: var(--muted); font-size: 10.5px; letter-spacing: .02em; }
+  .slot-time .tagn {
+    display: block;
+    margin-top: 5px;
+    font-family: var(--narrow);
+    font-size: 9px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .slot-body { min-width: 0; }
+  .slot-title {
+    font-family: var(--serif);
+    font-size: 15px;
+    line-height: 1.4;
+    letter-spacing: -.015em;
+    font-weight: 500;
+    display: flex; align-items: flex-start; gap: 7px;
+  }
+  .slot-title .e { font-size: 13px; line-height: 1.5; }
+  .slot-memo {
+    margin-top: 5px;
+    font-size: 12px;
+    line-height: 1.62;
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
+  }
+  .facts { margin-top: 8px; display: grid; gap: 3px; }
+  .fact { display: flex; gap: 8px; font-size: 11.5px; line-height: 1.5; }
+  .fact .k {
+    flex: 0 0 auto;
+    min-width: 34px;
+    font-family: var(--narrow);
+    font-size: 9.5px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding-top: 2px;
+  }
+  .fact .v { color: var(--ink); overflow-wrap: anywhere; }
+  .acts { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .abtn {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 10px;
+    padding: 5px 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink-2);
+    background: var(--wash);
+    white-space: nowrap;
+    transition: all .18s;
+  }
+  .abtn.map { border-color: var(--accent); color: var(--accent); font-weight: 500; }
+  .abtn:active { transform: scale(.97); }
+  .abtn.done { background: var(--accent-soft); border-color: var(--accent-soft); color: var(--accent); }
+  .slot.is-done .slot-title { color: var(--muted); }
+  .slot.is-done .slot-title span.tx { text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: var(--line); }
+
+  /* ---- leg (move to next) ---- */
+  .leg {
+    display: flex; align-items: center; gap: 8px;
+    margin: 0 0 0 68px;
+    padding: 7px 0 7px 12px;
+    border-left: 1px dashed var(--line);
+    font-size: 11px;
+    color: var(--muted);
+    min-height: 36px;
+  }
+  .leg .mv { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .leg .go {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: .01em;
+    padding: 4px 0 4px 8px;
+  }
+  .leg .go .ar { font-size: 9px; }
+  .leg:active .go { opacity: .6; }
+
+  /* ---- tips ---- */
+  .tips { margin-top: 22px; }
+  .tip { display: grid; grid-template-columns: 20px 1fr; gap: 10px; padding: 11px 0; border-top: 1px dotted var(--line); }
+  .tip:first-of-type { border-top: 0; }
+  .tip .te { font-size: 13px; line-height: 1.5; padding-top: 1px; }
+  .tip h4 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    line-height: 1.5;
+  }
+  .tip p { margin: 4px 0 0; font-size: 11.5px; line-height: 1.66; color: var(--ink-2); }
+
+  /* ---- prep ---- */
+  .prep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; margin-top: 6px; }
+  @media (max-width: 380px) { .prep-grid { grid-template-columns: 1fr; } }
+  .prep {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 9px 0;
+    border-top: 1px dotted var(--line);
+    text-align: left;
+    width: 100%;
+  }
+  .prep .bx {
+    flex: 0 0 auto;
+    width: 15px; height: 15px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    margin-top: 2px;
+    position: relative;
+  }
+  .prep.on .bx { background: var(--accent); border-color: var(--accent); }
+  .prep.on .bx::after {
+    content: '';
+    position: absolute; left: 4px; top: 1.5px;
+    width: 4px; height: 7px;
+    border-right: 1.4px solid #fff;
+    border-bottom: 1.4px solid #fff;
+    transform: rotate(40deg);
+  }
+  .prep .tx { font-size: 11.5px; line-height: 1.5; }
+  .prep.on .tx { color: var(--muted); }
+  .prep .tx small { display: block; font-size: 10px; color: var(--muted); margin-top: 1px; }
+
+  /* ============ companions ============ */
+  .cfilter { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 2px; margin: 4px -18px 18px; padding-left: 18px; padding-right: 18px; }
+  .cbtn {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: baseline; gap: 5px;
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 11.5px;
+    color: var(--ink-2);
+    background: var(--paper);
+    transition: all .18s;
+  }
+  .cbtn b { font-family: var(--display); font-size: 10.5px; font-weight: 400; color: var(--muted); }
+  .cbtn.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .cbtn.on b { color: var(--paper); opacity: .7; }
+
+  .clist { display: grid; gap: 0; }
+  .crow {
+    display: grid;
+    grid-template-columns: 62px 1fr auto;
+    gap: 14px;
+    align-items: center;
+    padding: 12px 0;
+    border-top: 1px solid var(--line-2);
+    text-align: left;
+    width: 100%;
+  }
+  .crow:first-child { border-top: 0; }
+  .crow-fig { width: 62px; aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper-2); }
+  .crow-fig img { width: 100%; height: 100%; object-fit: cover; }
+  .crow-name { font-family: var(--serif); font-size: 14px; line-height: 1.35; }
+  .crow-en { font-family: var(--narrow); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+  .crow-meta { font-size: 10.5px; color: var(--muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .crow-y {
+    font-family: var(--display);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: .04em;
+  }
+  .cwho {
+    display: flex; align-items: center; gap: 8px;
+    margin: 26px 0 8px;
+  }
+  .cwho .av { font-size: 15px; }
+  .cwho .nm { font-family: var(--serif); font-size: 16px; }
+  .cwho .ct { font-family: var(--narrow); font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-left: auto; }
+
+  /* ============ archive ============ */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-bottom: 26px;
+  }
+  .stat { background: var(--paper); padding: 16px 12px; }
+  .stat .v {
+    font-family: var(--display);
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: .02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat .v small { font-size: 11px; letter-spacing: .06em; color: var(--muted); margin-left: 2px; }
+  .stat .k {
+    font-family: var(--narrow);
+    font-size: 9px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 7px;
+  }
+  .fyear { display: flex; gap: 14px; overflow-x: auto; margin: 0 -18px 16px; padding: 0 18px; scrollbar-width: none; }
+  .fyear::-webkit-scrollbar { display: none; }
+  .fyear button {
+    flex: 0 0 auto;
+    font-family: var(--display);
+    font-size: 12px;
+    letter-spacing: .06em;
+    color: var(--muted);
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+    font-variant-numeric: tabular-nums;
+  }
+  .fyear button.on { color: var(--ink); border-bottom-color: var(--ink); }
+
+  .fchips {
+    display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
+    margin: 20px -18px 0; padding: 0 18px 2px;
+  }
+  .fchips.years { margin: 7px -18px 4px; }
+  .fchips.years .fchip {
+    padding: 4px 9px;
+    font-family: var(--display);
+    font-size: 10.5px;
+    letter-spacing: .04em;
+    border-color: transparent;
+    background: var(--paper-2);
+  }
+  .fchips.years .fchip.on { background: var(--ink); border-color: var(--ink); }
+  .fchip {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: baseline; gap: 4px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 11px;
+    color: var(--ink-2);
+    background: var(--paper);
+    transition: all .18s;
+  }
+  .fchip b { font-family: var(--display); font-size: 10px; font-weight: 400; color: var(--muted); }
+  .fchip.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .fchip.on b { color: var(--paper); opacity: .65; }
+  .fchip.sep { padding: 0; border: 0; width: 1px; height: 16px; background: var(--line); }
+
+  .ylab { display: flex; align-items: baseline; gap: 10px; margin: 24px 0 12px; }
+  .ylab b {
+    font-family: var(--display);
+    font-size: 15px;
+    letter-spacing: .08em;
+    font-weight: 400;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .ylab i { flex: 1; height: 1px; background: var(--line); transform: translateY(-3px); }
+
+  .addbtn {
+    width: 100%;
+    margin-top: 28px;
+    padding: 13px;
+    border: 1px dashed var(--line);
+    border-radius: 2px;
+    font-family: var(--serif);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .chead { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+  .chead .kicker { flex: 0 0 auto; }
+  .chead .cstat {
+    margin-left: auto;
+    font-family: var(--display);
+    font-size: 10px;
+    letter-spacing: .06em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- detail (sub page) ---- */
+  .detail {
+    position: fixed; inset: 0; z-index: 45;
+    background: var(--paper);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    transform: translateX(100%);
+    transition: transform .3s cubic-bezier(.25,.8,.25,1);
+  }
+  .detail.on { transform: none; }
+  .detail[hidden] { display: none; }
+  body.detail-open { overflow: hidden; }
+  .dhead {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 18px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .back {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--ink);
+    padding: 3px 2px;
+  }
+  .back span { color: var(--muted); font-size: 11.5px; }
+  .dtitle {
+    margin-left: auto;
+    font-family: var(--display);
+    font-size: 10px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .dbody { padding: 16px 18px calc(60px + env(safe-area-inset-bottom)); }
+  .dbody .daybar { top: var(--dhead-h, 48px); }
+
+  .empty { padding: 40px 0; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.8; }
+
+  .foot {
+    margin-top: 46px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-family: var(--narrow);
+    font-size: 9px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex; justify-content: space-between; gap: 10px;
+  }
+
+  /* ============ sheet ============ */
+  .sheet-wrap {
+    position: fixed; inset: 0; z-index: 60;
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .sheet-wrap[hidden] { display: none; }
+  .sheet-bg {
+    position: absolute; inset: 0;
+    background: rgba(20, 18, 16, .42);
+    opacity: 0;
+    transition: opacity .28s;
+  }
+  .sheet-wrap.on .sheet-bg { opacity: 1; }
+  .sheet {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    max-height: 88vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--paper);
+    border-radius: 14px 14px 0 0;
+    overflow-x: hidden;
+    padding: 8px 20px calc(26px + env(safe-area-inset-bottom));
+    transform: translateY(100%);
+    transition: transform .32s cubic-bezier(.2,.8,.2,1);
+    box-shadow: var(--shadow);
+  }
+  .sheet-wrap.on .sheet { transform: none; }
+  .grab { width: 34px; height: 3px; border-radius: 3px; background: var(--line); margin: 4px auto 14px; }
+  .sheet-fig { aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper-2); margin: 0 -20px 16px; }
+  .sheet-fig img { width: 100%; height: 100%; object-fit: cover; }
+  .sheet-en { font-family: var(--narrow); font-size: 9.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+  .sheet h2 { margin: 4px 0 0; font-family: var(--serif); font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+  .sheet .smeta { margin-top: 6px; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .sheet .srow { display: flex; gap: 8px; padding: 12px 0; border-top: 1px solid var(--line); margin-top: 14px; }
+  .sheet .srow .k { font-family: var(--narrow); font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); min-width: 54px; padding-top: 3px; }
+  .sheet .srow .v { flex: 1; font-size: 12.5px; }
+  .sbtn {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: 100%;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    font-family: var(--serif);
+    text-align: left;
+  }
+  .sbtn .ar { color: var(--accent); font-size: 11px; }
+  .sbtn.sub { font-family: var(--sans); font-size: 11.5px; color: var(--muted); justify-content: flex-start; }
+  .stars { display: flex; gap: 4px; }
+  .star { font-size: 17px; line-height: 1; color: var(--line); }
+  .star.on { color: var(--accent); }
+  textarea.note, input.inp, select.inp {
+    width: 100%;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 9px 11px;
+    margin-top: 6px;
+    resize: vertical;
+  }
+  textarea.note { min-height: 68px; line-height: 1.6; }
+  .fl { margin-top: 12px; }
+  .fl label { font-family: var(--narrow); font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .submit {
+    width: 100%;
+    margin-top: 18px;
+    padding: 13px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 3px;
+    font-family: var(--serif);
+    font-size: 13.5px;
+  }
+  .saved { font-size: 10.5px; color: var(--accent); text-align: right; opacity: 0; transition: opacity .2s; }
+  .saved.on { opacity: 1; }
+
+  .toast {
+    position: fixed;
+    left: 50%; bottom: calc(28px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 8px);
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 11.5px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .24s, transform .24s;
+    z-index: 80;
+    white-space: nowrap;
+  }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="mast" id="mast">
+    <div class="mast-top">
+      <span class="brand-en">The Travel Book</span>
+      <span class="brand-ko">유경의 여행 기록</span>
+    </div>
+    <div class="mast-row">
+      <nav class="tabs" role="tablist" id="tabs">
+        <button class="tab on" data-tab="home" role="tab" aria-selected="true">내 여행</button>
+        <button class="tab" data-tab="comp" role="tab" aria-selected="false">동행별</button>
+      </nav>
+      <div class="macts">
+        <button class="mact" data-theme-toggle aria-label="다크·라이트 모드 전환"><span class="ico" id="themeIco">🌙</span><span id="themeLbl">다크</span></button>
+        <button class="mact" data-refresh aria-label="새로고침"><span class="ico">↻</span><span>새로고침</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="view on" id="view-home" role="tabpanel" aria-label="내 여행"></section>
+    <section class="view" id="view-comp" role="tabpanel" aria-label="동행별"></section>
+  </main>
+
+  <footer class="foot">
+    <span>2019 — 2027 · <span id="footCount">18</span> trips</span>
+    <span>photos · wikimedia commons</span>
+  </footer>
+</div>
+
+<div class="detail" id="detail" hidden>
+  <header class="dhead" id="dhead">
+    <button class="back" data-back aria-label="뒤로">←<span>내 여행</span></button>
+    <span class="dtitle">히로시마</span>
+  </header>
+  <div class="dbody" id="dbody"></div>
+</div>
+
+<div class="sheet-wrap" id="shWrap" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+</div>
+<div id="linkPool" hidden aria-hidden="true">
+<!-- 정적 링크 보관함: 화면을 그릴 때 JS가 이 안의 <a>를 제자리로 옮겨 보여 줍니다. (BASE·HIRO 데이터를 고치면 work/travel-log-build/gen_pool.py 로 재생성) -->
+<!-- NOL 일정 링크 -->
+<a class="sbtn" data-nol-id="maldives" href="https://tour.yanolja.com/plan/trips/01a14002-4805-715b-9885-4ff597a08811" target="_blank" rel="noopener">NOL 일정 보기 <span class="ar">↗</span></a>
+<a class="sbtn" data-nol-id="dubai" href="https://tour.yanolja.com/plan/trips/01a14002-4584-76e5-b438-9de408207b06" target="_blank" rel="noopener">NOL 일정 보기 <span class="ar">↗</span></a>
+<a class="sbtn" data-nol-id="bangkok" href="https://tour.yanolja.com/plan/trips/01a14002-4bcc-7a42-89c2-106a3cb26a38" target="_blank" rel="noopener">NOL 일정 보기 <span class="ar">↗</span></a>
+<a class="sbtn" data-nol-id="la" href="https://tour.yanolja.com/plan/trips/01a14002-4e37-70e7-9f53-749b2b1c7fc5" target="_blank" rel="noopener">NOL 일정 보기 <span class="ar">↗</span></a>
+<a class="sbtn" data-nol-id="osakakyoto" href="https://tour.yanolja.com/plan/trips/01a14002-52e5-7c2d-aa51-bb52dd5e3dea" target="_blank" rel="noopener">NOL 일정 보기 <span class="ar">↗</span></a>
+<a class="sbtn" data-nol-id="beijing" href="https://tour.yanolja.com/plan/trips/01a14002-5745-7b98-8583-4505c17cbc36" target="_blank" rel="noopener">NOL 일정 보기 <span class="ar">↗</span></a>
+<a class="sbtn" data-nol-id="sapporo25" href="https://tour.yanolja.com/plan/trips/01a14002-5b52-7bef-8228-b073d1ec6535" target="_blank" rel="noopener">NOL 일정 보기 <span class="ar">↗</span></a>
+<a class="sbtn" data-nol-id="shanghai" href="https://tour.yanolja.com/plan/trips/01a14002-5fa2-7d9b-a227-46d6418d8e1b" target="_blank" rel="noopener">NOL 일정 보기 <span class="ar">↗</span></a>
+<a class="sbtn" data-nol-id="taipei" href="https://tour.yanolja.com/plan/trips/01a14002-6191-7ed0-be99-bc135978d595" target="_blank" rel="noopener">NOL 일정 보기 <span class="ar">↗</span></a>
+<a class="sbtn" data-nol-id="tokyo" href="https://tour.yanolja.com/plan/trips/01a14002-63dc-78e4-90f4-fc1ac77aeb3f" target="_blank" rel="noopener">NOL 일정 보기 <span class="ar">↗</span></a>
+<a class="sbtn" data-nol-id="sapporo23" href="https://tour.yanolja.com/plan/trips/01a14002-6606-7bab-96cf-48c01b00f169" target="_blank" rel="noopener">NOL 일정 보기 <span class="ar">↗</span></a>
+<a class="sbtn" data-nol-id="danang" href="https://tour.yanolja.com/plan/trips/01a14002-6878-7033-b396-6de79cb95570" target="_blank" rel="noopener">NOL 일정 보기 <span class="ar">↗</span></a>
+<a class="sbtn" data-nol-id="hongkong" href="https://tour.yanolja.com/plan/trips/01a14002-6ad6-746d-9af4-b4b0cdbd0f5d" target="_blank" rel="noopener">NOL 일정 보기 <span class="ar">↗</span></a>
+<a class="sbtn" data-nol-id="vladivostok" href="https://tour.yanolja.com/plan/trips/01a14002-6c8e-76cc-99a9-41d577ffc055" target="_blank" rel="noopener">NOL 일정 보기 <span class="ar">↗</span></a>
+<a class="sbtn" data-nol-id="nhatrang" href="https://tour.yanolja.com/plan/trips/01a14002-6ece-754c-8468-14805ef2df49" target="_blank" rel="noopener">NOL 일정 보기 <span class="ar">↗</span></a>
+<a class="sbtn" data-nol-id="fukuoka" href="https://tour.yanolja.com/plan/trips/01a14002-7046-7572-b957-2e0f767be26d" target="_blank" rel="noopener">NOL 일정 보기 <span class="ar">↗</span></a>
+<a class="sbtn" data-nol-id="osaka" href="https://tour.yanolja.com/plan/trips/01a14002-7215-7044-82c5-bd033df53844" target="_blank" rel="noopener">NOL 일정 보기 <span class="ar">↗</span></a>
+<!-- 구글맵: 호텔 · Day 동선 -->
+<a class="qbtn" data-mk="hotel" href="https://maps.google.com/?cid=3098714976758768787" target="_blank" rel="noopener">🏨 호텔 지도 <span class="ar">↗</span></a>
+<a class="qbtn" data-mk="route-d1" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.43750%2C132.91951&amp;destination=34.38650%2C132.46239&amp;travelmode=transit&amp;waypoints=34.38650%2C132.46239%7C34.38941%2C132.46518" target="_blank" rel="noopener">🧭 Day 1 동선 <span class="ar">↗</span></a>
+<a class="qbtn" data-mk="route-d2" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.38650%2C132.46239&amp;destination=34.38650%2C132.46239&amp;travelmode=transit&amp;waypoints=34.39783%2C132.47558%7C34.29653%2C132.31901%7C34.39533%2C132.45359" target="_blank" rel="noopener">🧭 Day 2 동선 <span class="ar">↗</span></a>
+<a class="qbtn" data-mk="route-d3" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.38650%2C132.46239&amp;destination=34.40517%2C133.19477&amp;travelmode=transit&amp;waypoints=34.39783%2C132.47558%7C34.41072%2C133.20158" target="_blank" rel="noopener">🧭 Day 3 동선 <span class="ar">↗</span></a>
+<a class="qbtn" data-mk="route-d4" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.38650%2C132.46239&amp;destination=34.43750%2C132.91951&amp;travelmode=transit&amp;waypoints=34.40215%2C132.45954%7C34.39600%2C132.46199" target="_blank" rel="noopener">🧭 Day 4 동선 <span class="ar">↗</span></a>
+<!-- 구글맵: 일정별 장소 지도 · 이동 구간 길찾기 -->
+<a class="abtn map" data-mk="p-d1-0" href="https://www.google.com/maps/search/?api=1&amp;query=34.43750%2C132.91951" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d1-0" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.43750%2C132.91951&amp;destination=34.38650%2C132.46239&amp;travelmode=transit" target="_blank" rel="noopener"><span class="mv">🚌 리무진 45~50분 → 히로시마역</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d1-1" href="https://maps.google.com/?cid=3098714976758768787" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d1-1" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.38650%2C132.46239&amp;destination=34.39162%2C132.46676&amp;travelmode=walking" target="_blank" rel="noopener"><span class="mv">🚶 도보 12분 · 0.9km</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d1-2" href="https://maps.google.com/?cid=14543410136383928002" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d1-2" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.39162%2C132.46676&amp;destination=34.38941%2C132.46518&amp;travelmode=walking" target="_blank" rel="noopener"><span class="mv">🚶 도보 5분 · 0.3km</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d1-3" href="https://maps.google.com/?cid=12989604133513376201" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d1-3" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.38941%2C132.46518&amp;destination=34.39156%2C132.46613&amp;travelmode=walking" target="_blank" rel="noopener"><span class="mv">🚶 도보 5분 · 0.3km</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d1-4" href="https://maps.google.com/?cid=8173379046117130545" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d1-4" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.39156%2C132.46613&amp;destination=34.38650%2C132.46239&amp;travelmode=walking" target="_blank" rel="noopener"><span class="mv">🚶 도보 12분 · 0.9km</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d1-5" href="https://maps.google.com/?cid=3098714976758768787" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="abtn map" data-mk="p-d2-0" href="https://maps.google.com/?cid=3098714976758768787" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d2-0" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.38650%2C132.46239&amp;destination=34.39783%2C132.47558&amp;travelmode=driving" target="_blank" rel="noopener"><span class="mv">🚕 택시 10분 → 히로시마역</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d2-1" href="https://www.google.com/maps/search/?api=1&amp;query=34.39783%2C132.47558" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d2-1" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.39783%2C132.47558&amp;destination=34.29780%2C132.32040&amp;travelmode=transit" target="_blank" rel="noopener"><span class="mv">⛴️ 페리 10분 → 미야지마</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d2-2" href="https://www.google.com/maps/search/?api=1&amp;query=34.29780%2C132.32040" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d2-2" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.29780%2C132.32040&amp;destination=34.29856%2C132.32170&amp;travelmode=walking" target="_blank" rel="noopener"><span class="mv">🚶 도보 5분 · 0.4km</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d2-3" href="https://maps.google.com/?cid=14654651940468593869" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d2-3" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.29856%2C132.32170&amp;destination=34.29653%2C132.31901&amp;travelmode=walking" target="_blank" rel="noopener"><span class="mv">🚶 도보 5분 · 0.4km</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d2-4" href="https://maps.google.com/?cid=3851185676178806160" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d2-4" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.29653%2C132.31901&amp;destination=34.39533%2C132.45359&amp;travelmode=transit" target="_blank" rel="noopener"><span class="mv">⛴️ 페리 10분 + 🚋 40분</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d2-5" href="https://maps.google.com/?cid=3811847912070496406" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d2-5" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.39533%2C132.45359&amp;destination=34.39382%2C132.45697&amp;travelmode=walking" target="_blank" rel="noopener"><span class="mv">🚶 도보 5분 · 0.4km</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d2-6" href="https://maps.google.com/?cid=13597726807273034547" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d2-6" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.39382%2C132.45697&amp;destination=34.39400%2C132.45980&amp;travelmode=walking" target="_blank" rel="noopener"><span class="mv">🚶 도보 3분 · 紙屋町 방향</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d2-7" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BA%83%E5%B3%B6%E5%B8%82%E4%B8%AD%E5%8C%BA%E7%B4%99%E5%B1%8B%E7%94%BA" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d2-7" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.39400%2C132.45980&amp;destination=34.39382%2C132.45697&amp;travelmode=walking" target="_blank" rel="noopener"><span class="mv">🚶 도보 3분 → 혼도리 상점가</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d2-8" href="https://maps.google.com/?cid=13597726807273034547" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d2-8" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.39382%2C132.45697&amp;destination=34.39272%2C132.46514&amp;travelmode=walking" target="_blank" rel="noopener"><span class="mv">🚶 도보 8분</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d2-9" href="https://maps.google.com/?cid=17040408342647255362" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d2-9" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.39272%2C132.46514&amp;destination=34.38973%2C132.46346&amp;travelmode=walking" target="_blank" rel="noopener"><span class="mv">🚶 도보 6분 · 0.4km</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d2-10" href="https://maps.google.com/?cid=1920553567825288627" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d2-10" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.38973%2C132.46346&amp;destination=34.38650%2C132.46239&amp;travelmode=walking" target="_blank" rel="noopener"><span class="mv">🚶 도보 18분 · 택시 6분</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d2-11" href="https://maps.google.com/?cid=3098714976758768787" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="abtn map" data-mk="p-d3-0" href="https://maps.google.com/?cid=3098714976758768787" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d3-0" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.38650%2C132.46239&amp;destination=34.39783%2C132.47558&amp;travelmode=driving" target="_blank" rel="noopener"><span class="mv">🚕 택시 · 🚋 전차 10~15분 → 히로시마역</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d3-1" href="https://www.google.com/maps/search/?api=1&amp;query=34.39783%2C132.47558" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d3-1" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.39783%2C132.47558&amp;destination=34.41072%2C133.20158&amp;travelmode=transit" target="_blank" rel="noopener"><span class="mv">🚌 로프웨이 승강장 버스 5분 (도보 15분)</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d3-2" href="https://maps.google.com/?cid=13639797311342021161" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d3-2" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.41072%2C133.20158&amp;destination=34.40970%2C133.20040&amp;travelmode=walking" target="_blank" rel="noopener"><span class="mv">🚶 도보 1분</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d3-3" href="https://maps.google.com/?cid=15913495375687149086" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d3-3" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.40970%2C133.20040&amp;destination=34.40917%2C133.20012&amp;travelmode=walking" target="_blank" rel="noopener"><span class="mv">🚶 도보 3분 · 0.2km</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d3-4" href="https://maps.google.com/?cid=7319420863026495794" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d3-4" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.40917%2C133.20012&amp;destination=34.40649%2C133.19763&amp;travelmode=walking" target="_blank" rel="noopener"><span class="mv">🚶 도보 8분 · 0.5km</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d3-5" href="https://maps.google.com/?cid=4200612190604226638" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d3-5" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.40649%2C133.19763&amp;destination=34.40196%2C133.18991&amp;travelmode=walking" target="_blank" rel="noopener"><span class="mv">🚶 도보 12분 · 0.9km</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d3-6" href="https://maps.google.com/?cid=11542562443715878821" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d3-6" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.40196%2C133.18991&amp;destination=34.40517%2C133.19477&amp;travelmode=walking" target="_blank" rel="noopener"><span class="mv">🚶 도보 8분 · 0.6km</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d3-7" href="https://maps.google.com/?cid=10725158531244039859" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d3-7" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.40517%2C133.19477&amp;destination=34.40482%2C133.19311&amp;travelmode=walking" target="_blank" rel="noopener"><span class="mv">🚶 오노미치역 도보 2분</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d3-8" href="https://www.google.com/maps/search/?api=1&amp;query=34.40482%2C133.19311" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d3-8" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.40482%2C133.19311&amp;destination=34.39323%2C132.46507&amp;travelmode=transit" target="_blank" rel="noopener"><span class="mv">🚆 JR 1시간 30분 → 히로시마역</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d3-9" href="https://maps.google.com/?cid=17006508099588591171" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d3-9" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.39323%2C132.46507&amp;destination=34.39111%2C132.46256&amp;travelmode=walking" target="_blank" rel="noopener"><span class="mv">🚶 도보 2분</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d3-10" href="https://maps.google.com/?cid=16030423521472218316" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d3-10" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.39111%2C132.46256&amp;destination=34.38650%2C132.46239&amp;travelmode=walking" target="_blank" rel="noopener"><span class="mv">🚶 도보 12분 · 힐튼까지</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d3-11" href="https://maps.google.com/?cid=3098714976758768787" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="abtn map" data-mk="p-d4-0" href="https://maps.google.com/?cid=3098714976758768787" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d4-0" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.38650%2C132.46239&amp;destination=34.40215%2C132.45954&amp;travelmode=driving" target="_blank" rel="noopener"><span class="mv">🚕 택시 · 🚋 전차 약 10분</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d4-1" href="https://maps.google.com/?cid=17688988339655644722" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d4-1" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.40215%2C132.45954&amp;destination=34.40034%2C132.46745&amp;travelmode=walking" target="_blank" rel="noopener"><span class="mv">🚶 도보 12분 · 0.8km</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d4-2" href="https://maps.google.com/?cid=15529573244945129955" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d4-2" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.40034%2C132.46745&amp;destination=34.39600%2C132.46199&amp;travelmode=driving" target="_blank" rel="noopener"><span class="mv">🚕 택시 7분 · 도보 21분</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d4-3" href="https://maps.google.com/?cid=12196274796824247966" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d4-3" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.39600%2C132.46199&amp;destination=34.38650%2C132.46239&amp;travelmode=driving" target="_blank" rel="noopener"><span class="mv">🚕 힐튼까지 7분 (도보 21분)</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d4-4" href="https://maps.google.com/?cid=3098714976758768787" target="_blank" rel="noopener">📍 장소 지도</a>
+<a class="leg" data-mk="l-d4-4" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.38650%2C132.46239&amp;destination=34.43750%2C132.91951&amp;travelmode=transit" target="_blank" rel="noopener"><span class="mv">🚌 리무진 45~50분 → 공항</span><span class="go">길찾기 <span class="ar">↗</span></span></a>
+<a class="abtn map" data-mk="p-d4-5" href="https://www.google.com/maps/search/?api=1&amp;query=34.43750%2C132.91951" target="_blank" rel="noopener">📍 장소 지도</a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var HI = 'hiroshima';
+  var LS = window.localStorage, SS = window.sessionStorage;
+  function sget(k) { try { return SS.getItem(k); } catch (e) { return null; } }
+  function sset(k, v) { try { SS.setItem(k, v); } catch (e) {} }
+  function lget(k) { try { return LS.getItem(k); } catch (e) { return null; } }
+  function lset(k, v) { try { LS.setItem(k, v); } catch (e) {} }
+  function jget(k) { try { return JSON.parse(LS.getItem(k) || 'null'); } catch (e) { return null; } }
+  function jset(k, o) { try { LS.setItem(k, JSON.stringify(o)); } catch (e) {} }
+  var K_ITEM = 'tl_item_', K_CUSTOM = 'tl_custom_ids';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* =====================================================================
+     테마 (다크 / 라이트)
+     ===================================================================== */
+  var K_THEME = 'tl3_theme';
+  function themeNow() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+  function syncThemeBtn() {
+    var dark = themeNow() === 'dark';
+    var ico = document.getElementById('themeIco'), lbl = document.getElementById('themeLbl');
+    if (ico) ico.textContent = dark ? '☀️' : '🌙';
+    if (lbl) lbl.textContent = dark ? '라이트' : '다크';
+  }
+  function setTheme(mode) {
+    document.documentElement.setAttribute('data-theme', mode);
+    try { LS.setItem(K_THEME, mode); } catch (e) {}
+    syncThemeBtn();
+  }
+  function toggleTheme() { setTheme(themeNow() === 'dark' ? 'light' : 'dark'); }
+
+  /* =====================================================================
+     정적 링크 (#linkPool)
+     파일에 직접 적힌 <a href>만 미니앱에서 실제로 열린다.
+     그래서 링크는 HTML에 미리 두고, 화면을 그릴 때 제자리로 옮겨 보여 준다.
+     ===================================================================== */
+  var pool = document.getElementById('linkPool');
+  function reclaimLinks(root) {
+    if (!pool || !root) return;
+    Array.prototype.forEach.call(root.querySelectorAll('[data-mk],[data-nol-id]'), function (a) {
+      pool.appendChild(a);
+    });
+  }
+  function staticLink(key) {
+    if (!pool) return null;
+    if (key.indexOf('nol:') === 0) {
+      var id = key.slice(4);
+      var a = pool.querySelector('[data-nol-id="' + id + '"]');
+      if (a) return a;
+      var t = byId(id);
+      if (t && t.nol) {
+        var all = pool.querySelectorAll('[data-nol-id]');
+        for (var i = 0; i < all.length; i++) if (all[i].getAttribute('href') === t.nol) return all[i];
+      }
+      return null;
+    }
+    return pool.querySelector('[data-mk="' + key + '"]');
+  }
+  function mountLinks(root) {
+    if (!pool || !root) return;
+    Array.prototype.forEach.call(root.querySelectorAll('[data-lk]'), function (ph) {
+      var a = staticLink(ph.getAttribute('data-lk'));
+      if (a) ph.parentNode.replaceChild(a, ph);
+      else ph.parentNode.removeChild(ph);
+    });
+  }
+
+  /* =====================================================================
+     동행
+     ===================================================================== */
+  var COMPS = [
+    { key: 'myeongseok', label: '명석(명또기)', short: '명석', av: '💞' },
+    { key: 'appa', label: '아빠', short: '아빠', av: '👨' },
+    { key: 'minkyung', label: '친구 M', short: '친구 M', av: '👯' },
+    { key: 'office', label: '회사동기들', short: '회사동기들', av: '💼' },
+    { key: 'unclassified', label: '미분류', short: '미분류', av: '🗂️' },
+    { key: 'seongeun', label: '친구 S', short: '친구 S', av: '✨' },
+    { key: 'eunji', label: '친구 E', short: '친구 E', av: '🌸' }
+  ];
+  function compOf(k) {
+    for (var i = 0; i < COMPS.length; i++) if (COMPS[i].key === k) return COMPS[i];
+    return { key: k || 'none', label: '', short: '', av: '·' };
+  }
+
+  /* =====================================================================
+     여행 기록 (해외 18곳)
+     ===================================================================== */
+  var BASE = [
+    { id: HI, place: '히로시마', en: 'Hiroshima', start: '2027-01-29', end: '2027-02-01',
+      ck: 'myeongseok', status: 'up', img: 'hiroshima.jpg', guide: true,
+      memo: '결혼 100일 기념', sub: '힐튼 히로시마' },
+    { id: 'maldives', place: '몰디브', en: 'Maldives', start: '2026-10-29', end: '2026-11-04',
+      ck: 'myeongseok', status: 'past', img: 'maldives.jpg', memo: '신혼여행',
+      nol: 'https://tour.yanolja.com/plan/trips/01a14002-4805-715b-9885-4ff597a08811' },
+    { id: 'dubai', place: '두바이', en: 'Dubai', start: '2026-10-25', end: '2026-10-29',
+      ck: 'myeongseok', status: 'past', img: 'dubai.jpg', memo: '신혼여행',
+      nol: 'https://tour.yanolja.com/plan/trips/01a14002-4584-76e5-b438-9de408207b06' },
+    { id: 'bangkok', place: '방콕', en: 'Bangkok', start: '2026-05-01', end: '2026-05-06',
+      ck: 'myeongseok', status: 'past', img: 'bangkok.jpg',
+      nol: 'https://tour.yanolja.com/plan/trips/01a14002-4bcc-7a42-89c2-106a3cb26a38' },
+    { id: 'la', place: '로스앤젤레스', en: 'Los Angeles', start: '2025-12-20', end: '2025-12-27',
+      ck: 'myeongseok', status: 'past', img: 'la.jpg',
+      nol: 'https://tour.yanolja.com/plan/trips/01a14002-4e37-70e7-9f53-749b2b1c7fc5' },
+    { id: 'osakakyoto', place: '오사카·교토', en: 'Osaka · Kyoto', start: '2025-09-06', end: '2025-09-09',
+      ck: 'myeongseok', status: 'past', img: 'osakakyoto.jpg',
+      nol: 'https://tour.yanolja.com/plan/trips/01a14002-52e5-7c2d-aa51-bb52dd5e3dea' },
+    { id: 'beijing', place: '베이징', en: 'Beijing', start: '2025-05-03', end: '2025-05-07',
+      ck: 'office', status: 'past', img: 'beijing.jpg',
+      nol: 'https://tour.yanolja.com/plan/trips/01a14002-5745-7b98-8583-4505c17cbc36' },
+    { id: 'sapporo25', place: '삿포로', en: 'Sapporo', start: '2025-01-28', end: '2025-02-01',
+      ck: 'myeongseok', status: 'past', img: 'sapporo-2025.jpg',
+      nol: 'https://tour.yanolja.com/plan/trips/01a14002-5b52-7bef-8228-b073d1ec6535' },
+    { id: 'shanghai', place: '상하이', en: 'Shanghai', start: '2024-05-15', end: '2024-05-19',
+      ck: 'office', status: 'past', img: 'shanghai.jpg',
+      nol: 'https://tour.yanolja.com/plan/trips/01a14002-5fa2-7d9b-a227-46d6418d8e1b' },
+    { id: 'taipei', place: '타이베이', en: 'Taipei', start: '2024-03-16', end: '2024-03-19',
+      ck: 'seongeun', status: 'past', img: 'taipei.jpg',
+      nol: 'https://tour.yanolja.com/plan/trips/01a14002-6191-7ed0-be99-bc135978d595' },
+    { id: 'tokyo', place: '도쿄', en: 'Tokyo', start: '2023-09-16', end: '2023-09-19',
+      ck: 'unclassified', status: 'past', img: 'tokyo.jpg',
+      nol: 'https://tour.yanolja.com/plan/trips/01a14002-63dc-78e4-90f4-fc1ac77aeb3f' },
+    { id: 'sapporo23', place: '삿포로', en: 'Sapporo', start: '2023-06-18', end: '2023-06-21',
+      ck: 'appa', status: 'past', img: 'sapporo-2023.jpg',
+      nol: 'https://tour.yanolja.com/plan/trips/01a14002-6606-7bab-96cf-48c01b00f169' },
+    { id: 'danang', place: '다낭', en: 'Da Nang', start: '2023-05-25', end: '2023-05-28',
+      ck: 'unclassified', status: 'past', img: 'danang.jpg',
+      nol: 'https://tour.yanolja.com/plan/trips/01a14002-6878-7033-b396-6de79cb95570' },
+    { id: 'hongkong', place: '홍콩', en: 'Hong Kong', start: '2023-02-13', end: '2023-02-16',
+      ck: 'minkyung', status: 'past', img: 'hongkong.jpg',
+      nol: 'https://tour.yanolja.com/plan/trips/01a14002-6ad6-746d-9af4-b4b0cdbd0f5d' },
+    { id: 'vladivostok', place: '블라디보스토크', en: 'Vladivostok', start: '2019-07-07', end: '2019-07-11',
+      ck: 'eunji', status: 'past', img: 'vladivostok.jpg',
+      nol: 'https://tour.yanolja.com/plan/trips/01a14002-6c8e-76cc-99a9-41d577ffc055' },
+    { id: 'nhatrang', place: '나트랑', en: 'Nha Trang', start: '2019-05-09', end: '2019-05-12',
+      ck: 'appa', status: 'past', img: 'nhatrang.jpg',
+      nol: 'https://tour.yanolja.com/plan/trips/01a14002-6ece-754c-8468-14805ef2df49' },
+    { id: 'fukuoka', place: '후쿠오카', en: 'Fukuoka', start: '2019-03-21', end: '2019-03-25',
+      ck: 'appa', status: 'past', img: 'fukuoka.jpg',
+      nol: 'https://tour.yanolja.com/plan/trips/01a14002-7046-7572-b957-2e0f767be26d' },
+    { id: 'osaka', place: '오사카', en: 'Osaka', start: '2019-02-15', end: '2019-02-19',
+      ck: 'minkyung', status: 'past', img: 'osaka.jpg',
+      nol: 'https://tour.yanolja.com/plan/trips/01a14002-7215-7044-82c5-bd033df53844' }
+  ];
+
+  /* =====================================================================
+     히로시마 가이드 — 좌표는 구글맵 장소 CID·지오코딩으로 확인한 값
+     ===================================================================== */
+  var HILTON = '34.38650,132.46239';
+  var HIRO = {
+    flights: [
+      { d: '1/29 (금)', no: '7C1617', route: 'ICN → HIJ', t: '13:40 — 15:15', pnr: '예약 완료', note: '위탁 15kg' },
+      { d: '2/1 (월)', no: '7C1618', route: 'HIJ → ICN', t: '16:15 — 18:05', pnr: '예약 완료', note: '2석' }
+    ],
+    hotel: { name: '힐튼 히로시마', note: '조식 포함 · 킹 1베드 · 역에서 택시 8~10분(약 ¥1,000)', at: HILTON, cid: '3098714976758768787' },
+    transport: '패스 없이 모바일 스이카 / ICOCA 단품 결제',
+    reservations: [
+      { when: '1/30 17:30', what: '클리닉 방문 (예약)', note: '진찰 예약 · 10분 전 도착 · 여권 지참' },
+      { when: '1/30 19:00', what: '쿠시도코로 도추', note: '토요일 밤은 현지인도 많아 전화·예약 추천' },
+      { when: '1/31 18:00', what: '스시테이 에비스초점', note: '1/4 예약 예정 · 핫페퍼 등 온라인 예약 가능' }
+    ],
+    days: [
+      {
+        id: 'd1', label: 'Day 1', date: '1/29', dow: '금',
+        theme: '도착 & 시내 한잔 · 오코노미야끼 데이',
+        items: [
+          { t: '15:15', e: '✈️', title: '히로시마 공항 도착', tag: '도착', at: '34.43750,132.91951',
+            memo: '입국 · 수하물 찾기', move: '🚌 리무진 45~50분 → 히로시마역',
+            facts: [{ k: '리무진', v: '2번 승강장 · 1인 ¥1,500 · 이코카 OK' }] },
+          { t: '16:50', te: '17:15', e: '🏨', title: '힐튼 히로시마 체크인', tag: '숙소', at: HILTON,
+            cid: '3098714976758768787', memo: '역에서 택시 8~10분(약 ¥1,000) · 짐 풀고 가볍게',
+            move: '🚶 도보 12분 · 0.9km' },
+          { t: '17:30', te: '18:00', e: '🍺', title: '비어스탠드 시게토미', tag: '식전 맥주', at: '34.39162,132.46676',
+            cid: '14543410136383928002', memo: '아사히 생맥주 붓는 방식 비교 · 20분 스탠딩',
+            move: '🚶 도보 5분 · 0.3km',
+            facts: [{ k: '영업', v: '17:00–19:00 · 일 휴무' }, { k: '주의', v: '1인 최대 2잔 · 의자 없음' }] },
+          { t: '18:05', te: '19:30', e: '🍽️', title: '야겐보리 핫세이', tag: '오코노미야끼', at: '34.38941,132.46518',
+            cid: '12989604133513376201', memo: '2인 웨이팅 · 금요일 정상영업',
+            move: '🚶 도보 5분 · 0.3km',
+            facts: [{ k: '추천', v: '니쿠타마소바 (면은 소바)' }, { k: '자리', v: '철판 앞 카운터' }] },
+          { t: '19:40', te: '21:30', e: '🍢', title: '우와사노 코노쿠시카츠 아노오뎅', tag: '2차 · 쿠시카츠', at: '34.39156,132.46613',
+            cid: '8173379046117130545', memo: '쿠시카츠 + 오뎅 + 하이볼',
+            move: '🚶 도보 12분 · 0.9km',
+            facts: [{ k: '영업', v: '18:00–23:00 · 화 휴무' }] },
+          { t: '21:45', e: '🏨', title: '힐튼 히로시마 복귀', tag: '숙소', rest: true, at: HILTON,
+            cid: '3098714976758768787', memo: '1일차 마무리 & 휴식',
+            facts: [{ k: '사우나', v: '22:00까지 · 최종 입장 21:30' }] }
+        ],
+        tips: [
+          { e: '🚌', h: '공항 리무진은 2번 승강장', b: '공항이 시내에서 꽤 멀어(~45~50분) 리무진버스가 제일 편해요. 입국장 나와서 2번 승강장 "히로시마역 신칸센구치행" 타면 되고 좌석 지정 없이 선착순, 모바일 이코카 삑 찍고 탑승. 짐 실을 때 기사님이 주는 수하물 번호표는 사진으로 찍어 두세요.' },
+          { e: '🍺', h: '시게토미는 17~19시 딱 2시간', b: '같은 아사히 생맥주도 붓는 방식(1도 / 2도 / 3도 / 샤프 따르기)에 따라 거품·탄산·맛이 완전히 달라요. 1인 최대 2잔 제한이라 한 잔씩 다른 스타일로 비교해 보세요.' },
+          { e: '🍽️', h: '핫세이 오코노미야끼는 소바가 1등', b: '기본인 소바(니쿠타마소바)가 바삭해서 제일 맛있어요. 마요네즈·매운 소스는 반쯤 먹고 뿌리면 안 물립니다. 2명이면 오코노미야끼 1개 + 사이드 정도가 2차까지 딱 맞아요.' },
+          { e: '🍢', h: '아노오뎅 2차 조합', b: '오뎅 국물에 무·계란·곤약·스지는 기본, 바삭한 쿠시카츠랑 하이볼·레몬사와로 마무리하면 2차로 딱입니다.' }
+        ]
+      },
+      {
+        id: 'd2', label: 'Day 2', date: '1/30', dow: '토',
+        theme: '미야지마 & 원폭돔 · 혼도리 & 이자카야',
+        items: [
+          { t: '07:30', te: '08:45', e: '🍳', title: '호텔 조식', tag: '조식', at: HILTON, cid: '3098714976758768787',
+            memo: '힐튼 조식 포함 · 오늘은 바닷바람 부니 따뜻하게', move: '🚕 택시 10분 → 히로시마역' },
+          { t: '08:50', te: '10:25', e: '🚆', title: '히로시마역 → 미야지마구치', tag: '이동', at: '34.39783,132.47558',
+            memo: 'JR 산요본선 이와쿠니 방면 · 개찰구에서 미야지마 방문세 ¥100 별도',
+            move: '⛴️ 페리 10분 → 미야지마',
+            facts: [{ k: '구간', v: '약 28~30분 · JR 서일본 페리' }] },
+          { t: '10:30', te: '12:05', e: '🍁', title: '오모테산도 상점가 산책 · 간식', tag: '간식', at: '34.29780,132.32040',
+            memo: '아게모미지(단풍빵 튀김) · 니기리텐(갓 튀긴 어묵바)', move: '🚶 도보 5분 · 0.4km' },
+          { t: '12:15', te: '13:20', e: '🦪', title: '카키야 (점심 · 굴 정식)', tag: '점심', at: '34.29856,132.32170',
+            cid: '14654651940468593869', memo: '카키야 정식 추천 · 12시 초반 입장이 웨이팅 회피',
+            move: '🚶 도보 5분 · 0.4km', facts: [{ k: '영업', v: '10:00–18:00' }] },
+          { t: '13:30', te: '15:00', e: '⛩️', title: '이쓰쿠시마 신사', tag: '신사', at: '34.29653,132.31901',
+            cid: '3851185676178806160', memo: '회랑이 물 위에 뜨는 시간 · 신발 벗는 구간 있음',
+            move: '⛴️ 페리 10분 + 🚋 40분', facts: [{ k: '만조', v: '14:33 — 14:00~15:00 회랑' }] },
+          { t: '16:00', te: '16:45', e: '🕊️', title: '원폭돔 · 평화기념공원', tag: '랜드마크', at: '34.39533,132.45359',
+            cid: '3811847912070496406', memo: '히로시마 대표 랜드마크 · 여유롭게 산책', move: '🚶 도보 5분 · 0.4km' },
+          { t: '16:50', te: '17:25', e: '🛍️', title: '혼도리 상점가 (1부)', tag: '쇼핑', at: '34.39382,132.45697',
+            cid: '13597726807273034547', memo: '원안은 16:50~18:45 통으로, 클리닉 예약 때문에 1부·마무리로 나눴어요',
+            move: '🚶 도보 3분 · 紙屋町 방향' },
+          { t: '17:30', te: '18:15', e: '💉', title: '클리닉 방문 (예약)', tag: '예약', at: '34.39400,132.45980',
+            map: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('広島市中区紙屋町'), fix: true,
+            memo: '예약 시간 10분 전 도착 · 여권 지참', move: '🚶 도보 3분 → 혼도리 상점가',
+            facts: [{ k: '예약', v: '17:30 · 예약 확정' },
+                    { k: '준비', v: '여권 원본 · 예약번호' },
+                    { k: '위치', v: '紙屋町 상점가 인근' }] },
+          { t: '18:20', te: '18:45', e: '🛍️', title: '혼도리 상점가 마무리', tag: '쇼핑', at: '34.39382,132.45697',
+            cid: '13597726807273034547', memo: '남은 구경·카페 · 19:00 도추로 이동', move: '🚶 도보 8분' },
+          { t: '19:00', te: '22:00', e: '🏮', title: '쿠시도코로 도추 (현지 이자카야)', tag: '이자카야', at: '34.39272,132.46514',
+            cid: '17040408342647255362', memo: '숯불 야키토리·꼬치 · 힐튼에서 도보 14분',
+            move: '🚶 도보 6분 · 0.4km',
+            facts: [{ k: '영업', v: '18:00–23:00 · 일·공휴일 휴무' }, { k: '예약', v: '19:00 · 전화 추천' }] },
+          { t: '22:00', te: '23:00', e: '🍜', title: '카라시비 미소라멘 키신 (해장)', tag: '라멘', at: '34.38973,132.46346',
+            cid: '1920553567825288627', memo: '국물 매운맛과 산초 얼얼함을 단계로 고르는 집', move: '🚶 도보 18분 · 택시 6분',
+            facts: [{ k: '주문', v: '카라 2~3단계 + 시비레 1~2단계' }, { k: '영업', v: '19:00–06:00 무휴' }] },
+          { t: '23:10', e: '🏨', title: '힐튼 히로시마 복귀', tag: '숙소', rest: true, at: HILTON,
+            cid: '3098714976758768787', memo: '2일차 마무리 & 휴식' }
+        ],
+        tips: [
+          { e: '🚆', h: '미야지마는 갈 땐 무조건 JR', b: '히로시마역에서 JR 산요본선(이와쿠니 방면) 타면 약 28~30분 만에 미야지마구치. 노면전차는 1시간 넘게 걸려요. 돌아올 땐 원폭돔 바로 앞까지 오는 노면전차도 괜찮습니다.' },
+          { e: '⛴️', h: '페리·방문세', b: '페리 타기 전 개찰구에서 미야지마 방문세 ¥100 별도 결제(이코카로 삑 가능). JR 서일본 페리가 붉은 도리이 쪽으로 가깝게 지나가서 사진이 더 예뻐요.' },
+          { e: '🦌', h: '사슴 주의', b: '순해 보여도 지도·종이·간식 봉지·영수증을 다 뜯어먹어요. 가방 지퍼 꼭 잠그고 길거리 간식은 손에 들고 다니지 마세요.' },
+          { e: '🌊', h: '만조 14:33에 이쓰쿠시마', b: '14:00~15:00에 물이 제일 높이 차올라 회랑이 바다 위에 둥둥 떠 있는 인생샷을 건질 수 있어요. 신사 입장 때 신발 벗는 구간이 있으니 벗기 편한 신발을 추천합니다.' },
+          { e: '🏮', h: '도추 & 키신 주문 팁', b: '도추는 숯불 야키토리·꼬치를 1~2개씩 시켜 가며 사케·소주 마시기 좋은 로컬 이자카야. 키신은 매운맛 2~3단계 + 얼얼함 1~2단계가 맛있게 매운 편이에요(얼얼함을 너무 높이면 혀가 마비됩니다).' }
+        ]
+      },
+      {
+        id: 'd3', label: 'Day 3', date: '1/31', dow: '일',
+        theme: '오노미치 가는 날 & 스시',
+        items: [
+          { t: '07:45', te: '08:45', e: '🍳', title: '호텔 조식', tag: '조식', at: HILTON, cid: '3098714976758768787',
+            memo: '힐튼 조식 포함', move: '🚕 택시 · 🚋 전차 10~15분 → 히로시마역' },
+          { t: '09:00', te: '10:45', e: '🚆', title: '히로시마역 → JR 오노미치', tag: '이동', at: '34.39783,132.47558',
+            memo: '이토자키 환승 · ¥1,520 · 바다 구간은 오른쪽 창가',
+            move: '🚌 로프웨이 승강장 버스 5분 (도보 15분)',
+            facts: [{ k: '구간', v: '약 1시간 30분' }] },
+          { t: '11:00', te: '11:45', e: '🚡', title: '센코지산 로프웨이 · 정상 전망대', tag: '전망', at: '34.41072,133.20158',
+            cid: '13639797311342021161', memo: 'PEAK에서 세토내해 바다·섬 다리 뷰', move: '🚶 도보 1분',
+            facts: [{ k: '권종', v: '편도권만 — 내리막 동선' }] },
+          { t: '11:45', te: '12:15', e: '🐱', title: '고양이 골목 (猫の細道)', tag: '산책', at: '34.40970,133.20040',
+            cid: '15913495375687149086', memo: '아기자기한 언덕 골목길 · 내리막 코스', move: '🚶 도보 3분 · 0.2km' },
+          { t: '12:15', te: '12:55', e: '☕', title: '한우테이 帆雨亭 카페', tag: '카페', at: '34.40917,133.20012',
+            cid: '7319420863026495794', memo: '바다뷰 전통 가옥 · 말차·디저트', move: '🚶 도보 8분 · 0.5km',
+            facts: [{ k: '영업', v: '10:00–17:00 · 구글 4.5' }] },
+          { t: '13:05', te: '14:05', e: '🍽️', title: '오노미치 요코초 (점심)', tag: '점심', at: '34.40649,133.19763',
+            cid: '4200612190604226638', memo: '세토내해 해산물 정식 · 카이센동 인기', move: '🚶 도보 12분 · 0.9km',
+            facts: [{ k: '영업', v: '11:00–15:00 · 구글 4.7' }] },
+          { t: '14:20', te: '15:15', e: '🛍️', title: 'ONOMICHI U2', tag: '소품샵', at: '34.40196,133.18991',
+            cid: '11542562443715878821', memo: '옛 해운 창고 개조 · 바다 산책 & 라이프스타일 샵', move: '🚶 도보 8분 · 0.6km' },
+          { t: '15:20', te: '15:40', e: '🍮', title: '오야츠토 야마네코 (오노미치 푸딩)', tag: '디저트', at: '34.40517,133.19477',
+            cid: '10725158531244039859', memo: '레몬 시럽 뿌려 먹기 · 병 반납하면 10엔', move: '🚶 오노미치역 도보 2분',
+            facts: [{ k: '영업', v: '11:00–17:00 · 월 휴무' }] },
+          { t: '15:45', te: '17:15', e: '🚆', title: 'JR 오노미치 → 히로시마 복귀', tag: '이동', at: '34.40482,133.19311',
+            memo: '약 1시간 30분 · 힐튼에서 잠깐 휴식', move: '🚆 JR 1시간 30분 → 히로시마역' },
+          { t: '18:00', te: '19:30', e: '🍣', title: '스시테이 에비스초점', tag: '스시', at: '34.39323,132.46507',
+            cid: '17006508099588591171', memo: '사시미 모둠 + 단품 + 사케 조합이 만족도 높음', move: '🚶 도보 2분',
+            facts: [{ k: '예약', v: '18:00' }, { k: '예산', v: '1인 3,500~5,000엔' }] },
+          { t: '19:35', te: '21:00', e: '🛍️', title: '돈키호테 핫초보리점', tag: '쇼핑', at: '34.39111,132.46256',
+            cid: '16030423521472218316', memo: '스시테이 바로 옆 · 10:00~새벽 05:00', move: '🚶 도보 12분 · 힐튼까지',
+            facts: [{ k: '면세', v: '¥5,000 이상 · 여권 실물' }] },
+          { t: '21:15', e: '🏨', title: '힐튼 복귀 · 짐 정리', tag: '숙소', rest: true, at: HILTON,
+            cid: '3098714976758768787', memo: '3일차 마무리 · 내일 체크아웃' }
+        ],
+        tips: [
+          { e: '🚆', h: '오노미치는 이토자키 환승', b: '직통이 없으면 이토자키역에서 한 번 갈아타는데(약 1시간 30분), 내려서 맞은편 플랫폼만 건너가면 바로 연결되는 경우가 많아 어렵지 않아요. 바닷가 구간은 히로시마 → 오노미치 기준 오른쪽 창가에 앉으면 세토내해가 살짝 보입니다.' },
+          { e: '🚡', h: '로프웨이는 편도만', b: '꼭 편도권만 사서 올라가세요! 정상 전망대(PEAK)에서 오노미치 시내랑 섬 다리 뷰를 한 번 싹 찍고, 고양이 골목 따라 내려오면서 한우테이에서 바다 보며 말차·디저트를 먹으면 언덕 오를 일 없이 100% 내리막 동선이에요.' },
+          { e: '🍮', h: '야마네코 푸딩 시그니처', b: '뚜껑 열고 레몬 시럽을 뿌려 먹어야 완성! 다 먹고 유리병을 가게에 반납하면 10엔을 돌려주는 디포짓도 있어요.' },
+          { e: '🍽️', h: '요코초는 13시쯤', b: '점심 마감이 15:00이지만 인기 메뉴가 소진될 수 있어 13시쯤 맞춰 가는 게 안전해요. ONOMICHI U2는 옛 해운 창고 개조라 사진 찍기 좋고 레몬 소품·과자 선물 사기도 괜찮습니다.' },
+          { e: '🍣', h: '스시테이는 단품으로', b: '세트 메뉴보다 "오늘의 추천 사시미 모둠 + 먹고 싶은 초밥 단품 + 사케/생맥주"가 가성비·만족도 둘 다 높아요.' }
+        ]
+      },
+      {
+        id: 'd4', label: 'Day 4', date: '2/1', dow: '월',
+        theme: '히로시마 성 · 슛케이엔 · 탄탄멘 & 귀국',
+        items: [
+          { t: '08:15', te: '09:20', e: '🍳', title: '조식 · 체크아웃 (짐 보관)', tag: '체크아웃', at: HILTON,
+            cid: '3098714976758768787', memo: '짐은 힐튼 프론트에 무료 보관', move: '🚕 택시 · 🚋 전차 약 10분' },
+          { t: '09:30', te: '10:25', e: '🏯', title: '히로시마 성', tag: '성', at: '34.40215,132.45954',
+            cid: '17688988339655644722', memo: '히로시마 시내 대표 성곽', move: '🚶 도보 12분 · 0.8km' },
+          { t: '10:35', te: '11:20', e: '🌳', title: '슛케이엔 (縮景園)', tag: '정원', at: '34.40034,132.46745',
+            cid: '15529573244945129955', memo: '일본 전통 정원 · 30~40분이면 한 바퀴', move: '🚕 택시 7분 · 도보 21분',
+            facts: [{ k: '영업', v: '09:00–17:00' }] },
+          { t: '11:30', te: '12:30', e: '🍜', title: '쿠니마츠 八丁堀본점 (탄탄멘)', tag: '점심', at: '34.39600,132.46199',
+            cid: '12196274796824247966', memo: '입구 식권 자판기 먼저 · 20~30번 비비고 오이메시 추가',
+            move: '🚕 힐튼까지 7분 (도보 21분)', facts: [{ k: '영업', v: '평일 11:00–15:00 · 토·일 휴무' }] },
+          { t: '12:45', te: '14:10', e: '🧳', title: '힐튼 짐 픽업 → 공항 리무진', tag: '이동', at: HILTON,
+            cid: '3098714976758768787', memo: '히로시마역 버스센터 출발 · 14:15경 버스를 타야 여유',
+            move: '🚌 리무진 45~50분 → 공항' },
+          { t: '16:15', te: '18:05', e: '✈️', title: '히로시마 출발 → 인천 도착', tag: '귀국', at: '34.43750,132.91951',
+            memo: '제주항공 7C1618 · 예약 완료 · 2석', facts: [{ k: '비행', v: '약 1시간 50분' }] }
+        ],
+        tips: [
+          { e: '🧳', h: '체크아웃은 짐만 맡기고', b: '아침 조식 먹고 짐만 프론트에 무료 보관해 두면 가볍게 돌아다닐 수 있어요. 공항 리무진이 히로시마역 신칸센구치 출발이 많으니, 점심 먹고 힐튼 들러 짐 찾은 뒤 택시로 히로시마역까지 10분 컷.' },
+          { e: '🌳', h: '슛케이엔은 30~40분', b: '규모가 아담해서 30~40분이면 충분히 한 바퀴 돌고 사진 찍기 좋아요. 겨울에도 소나무랑 연못·다리가 예뻐서 오전 산책으로 딱입니다.' },
+          { e: '🍜', h: '쿠니마츠는 비비는 탄탄멘', b: '입구 식권 자판기로 먼저 주문하는 시스템이라 현금을 준비하세요. 국물 없는 탄탄멘이라 먹기 전에 20~30번 팍팍 비벼야 하고, 다 먹고 남은 양념에 오이메시(追い飯)를 추가하면 마무리가 완벽해요.' },
+          { e: '✈️', h: '공항 면세 구역이 작아요', b: '히로시마 공항은 소규모라 수속은 빠르지만 면세점 구역이 아주 작아요. 기념품(모미지만주·레몬 케이크·굴 센베이)은 보안검색 전 2층 매점이나 히로시마역 ekie에서 미리 사는 게 종류가 많습니다.' }
+        ]
+      }
+    ],
+    prepTips: [
+      { e: '💳', h: '모바일 이코카 미리 세팅', b: '아이폰 지갑 앱 → + → 교통 카드 → 일본 → ICOCA 추가 후 한국 카드로 3,000~5,000엔 충전해 두면 리무진·전차·JR·편의점·자판기까지 전부 삑.' },
+      { e: '💴', h: '현금도 조금은 필수', b: '오코노미야끼 집, 소규모 이자카야, 신사 입장료·오미쿠지, 로프웨이·작은 간식 가게 중에 현금만 받는 곳이 은근 많아요. 2인 기준 하루 1만~1.5만 엔.' },
+      { e: '🧥', h: '1월 말~2월 초 날씨', b: '낮 8~10°C, 아침·밤 1~3°C. 미야지마·오노미치는 바닷바람이 매서우니 히트텍 + 경량패딩/코트 + 목도리·장갑이면 딱 좋아요.' },
+      { e: '📞', h: '예약 챙길 곳', b: '도추(2일차 토 밤)는 전화·예약 추천, 스시테이 에비스초점(3일차 일 밤)은 핫페퍼 등 온라인 예약이 가능해요.' },
+      { e: '🏊', h: '힐튼 5층 피트니스 (무료)', b: '헬스장은 24시간(21:00~06:00 무인), 수영장·자쿠지·사우나는 06:00~22:00(최종 입장 21:30). 수영모 필수(무료 대여), 사우나는 수영복 착용 필수예요.' },
+      { e: '💉', h: '클리닉 방문 준비', b: '17:30 예약, 10분 전 도착 · 여권 원본과 예약번호를 챙기세요. 예약 확정 내용은 방문 전에 한 번 더 확인해 두면 좋아요.' }
+    ],
+    prepItems: [
+      { k: 'passport', t: '여권 실물', s: '면세·클리닉 방문에 필수' },
+      { k: 'ppcopy', t: '여권 사본·사진', s: '분실 대비 휴대폰에 저장' },
+      { k: 'icoca', t: '모바일 이코카 3,000~5,000엔 충전', s: '지갑 앱에서 미리' },
+      { k: 'cash', t: '엔화 현금 1일 1만~1.5만 엔', s: '현금만 받는 집이 많아요' },
+      { k: 'card', t: '이코카 충전용 신용카드', s: '' },
+      { k: 'clothes', t: '히트텍 + 경량패딩/코트', s: '낮 8~10°C' },
+      { k: 'scarf', t: '목도리 · 장갑', s: '미야지마·오노미치 필수' },
+      { k: 'shoes', t: '벗기 편한 신발', s: '이쓰쿠시마 신사' },
+      { k: 'battery', t: '보조배터리 · 충전기', s: '하루 종일 지도·사진' },
+      { k: 'umbrella', t: '접이식 우산', s: '' },
+      { k: 'medicine', t: '상비약 · 밴드', s: '' },
+      { k: 'cooler', t: '미니 보냉백 + 아이스팩', s: '기내 반입용' },
+      { k: 'swim', t: '수영모 · 수영복', s: '힐튼 수영장·사우나' },
+      { k: 'toiletry', t: '세면도구 · 스킨케어', s: '' },
+      { k: 'bag', t: '접이식 보조 가방', s: '면세 쇼핑 대비' },
+      { k: 'offline', t: '항공권·숙소·예약 캡처', s: '오프라인에서 열리게' }
+    ]
+  };
+
+  /* =====================================================================
+     유틸
+     ===================================================================== */
+  function fmtDate(s) { return s ? s.replace(/-/g, '.') : ''; }
+  function fmtShort(s) { return s ? s.slice(5).replace('-', '.') : ''; }
+  function yearOf(s) { return s ? s.slice(0, 4) : ''; }
+  function nights(a, b) {
+    if (!a || !b) return 0;
+    return Math.max(0, Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000));
+  }
+  function today0() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function ddayOf(t) {
+    var n = Math.round((new Date(t.start + 'T00:00:00') - today0()) / 86400000);
+    if (n > 0) return 'D-' + n;
+    if (n === 0) return 'D-DAY';
+    return null;
+  }
+  function dateRange(t) {
+    if (!t.start) return '날짜 미정';
+    var n = nights(t.start, t.end);
+    var head = fmtDate(t.start);
+    var tail = (t.end && t.end !== t.start) ? ' – ' + fmtShort(t.end) : '';
+    return head + tail + (n ? ' · ' + n + '박 ' + (n + 1) + '일' : '');
+  }
+  function dirLink(from, to, mode, via) {
+    var u = 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(from) +
+            '&destination=' + encodeURIComponent(to) + '&travelmode=' + (mode || 'transit');
+    if (via && via.length) u += '&waypoints=' + encodeURIComponent(via.join('|'));
+    return u;
+  }
+  function placeLink(it) {
+    if (it.map) return it.map;
+    if (it.cid) return 'https://maps.google.com/?cid=' + it.cid;
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(it.at || '히로시마');
+  }
+  function legMode(move) {
+    if (!move) return 'transit';
+    if (move.indexOf('🚶') > -1) return 'walking';
+    if (move.indexOf('🚕') > -1) return 'driving';
+    return 'transit';
+  }
+
+  /* =====================================================================
+     상태 · 여행 목록
+     ===================================================================== */
+  var trips = [];
+  function todayDayId() {
+    var map = { '2027-01-29': 'd1', '2027-01-30': 'd2', '2027-01-31': 'd3', '2027-02-01': 'd4' };
+    return map[todayYMD()] || null;
+  }
+  var state = {
+    tab: sget('tl3_tab') === 'comp' ? 'comp' : 'home',
+    day: sget('tl3_day') || todayDayId() || 'd1',
+    comp: sget('tl3_comp') || 'all',
+    filter: sget('tl3_filter') === 'up' ? 'up' : (sget('tl3_filter') === 'past' ? 'past' : 'all'),
+    year: sget('tl3_year') || 'all'
+  };
+
+  var LEGACY_ID = { maldives: 'honeymoon', osakakyoto: 'osaka25', tokyo: 'tokyo23', osaka: 'osaka19' };
+  function savedOf(id) {
+    var o = jget(K_ITEM + id);
+    if (!o && LEGACY_ID[id]) o = jget(K_ITEM + LEGACY_ID[id]);
+    return o || {};
+  }
+  function buildTrips() {
+    trips = BASE.map(function (b) {
+      var o = savedOf(b.id);
+      return Object.assign({}, b, { rating: o.rating || 0, note: o.memo || b.memo || '' });
+    });
+    (jget(K_CUSTOM) || []).forEach(function (id) {
+      var o = jget(K_ITEM + id);
+      if (!o || o.deleted) return;
+      trips.push({
+        id: id, place: o.place || '이름 없는 여행', en: o.en || '', start: o.start, end: o.end,
+        ck: o.ck || 'none', status: o.start && o.start > todayYMD() ? 'up' : 'past',
+        img: '', nol: o.nol || '', memo: o.memo || '', sub: '', rating: o.rating || 0,
+        note: o.memo || '', custom: true
+      });
+    });
+    trips.sort(function (a, b) { return (a.start || '') < (b.start || '') ? 1 : -1; });
+  }
+  function todayYMD() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function byId(id) {
+    for (var i = 0; i < trips.length; i++) if (trips[i].id === id) return trips[i];
+    return null;
+  }
+  function yearList() {
+    var set = {}, out = [];
+    trips.forEach(function (t) { var y = yearOf(t.start); if (y) set[y] = 1; });
+    Object.keys(set).sort().reverse().forEach(function (y) { out.push(y); });
+    return out;
+  }
+
+  /* =====================================================================
+     카드 / 목록 조각
+     ===================================================================== */
+  function cardHTML(t) {
+    var c = compOf(t.ck);
+    var fig = t.img
+      ? '<img src="' + esc(t.img) + '" alt="' + esc(t.place) + ' 사진" loading="lazy" decoding="async">'
+      : '<span class="tcard-ph">' + esc((t.place || '?').slice(0, 1)) + '</span>';
+    return '<button class="tcard" ' + (t.guide ? 'data-open="detail"' : 'data-trip="' + esc(t.id) + '"') + '>' +
+      '<span class="tcard-fig">' + fig + '</span>' +
+      '<span class="tcard-cap"><span class="tcard-name">' + esc(t.place) + '</span>' +
+      '<span class="tcard-en">' + esc(t.en || '') + '</span></span>' +
+      '<span class="tcard-meta">' + esc(dateRange(t)) + '</span>' +
+      (c.label ? '<span class="tcard-who">' + c.av + ' ' + esc(c.label) + '</span>' : '') +
+      '</button>';
+  }
+
+  function rowHTML(t, hideWho) {
+    var c = compOf(t.ck);
+    var fig = t.img
+      ? '<img src="' + esc(t.img) + '" alt="" loading="lazy" decoding="async">'
+      : '<div class="tcard-ph" style="font-size:18px">' + esc((t.place || '?').slice(0, 1)) + '</div>';
+    return '<button class="crow" data-trip="' + esc(t.id) + '">' +
+      '<div class="crow-fig">' + fig + '</div>' +
+      '<div><div class="crow-name">' + esc(t.place) + '</div>' +
+      '<div class="crow-en">' + esc(t.en || '') + '</div>' +
+      '<div class="crow-meta">' + esc(dateRange(t)) + (c.label && !hideWho ? ' · ' + esc(c.label) : '') + '</div></div>' +
+      '<div class="crow-y">' + esc(yearOf(t.start)) + '</div></button>';
+  }
+
+  /* =====================================================================
+     내 여행
+     ===================================================================== */
+  function matches(t) {
+    var f = state.filter;
+    if (f === 'up' && t.status !== 'up') return false;
+    if (f === 'past' && t.status === 'up') return false;
+    if (state.year !== 'all' && yearOf(t.start) !== state.year) return false;
+    return true;
+  }
+  function fchip(v, label, n, count) {
+    return '<button class="fchip' + (state.filter === v ? ' on' : '') + '" data-filter="' + v + '">' +
+      esc(label) + (count ? ' <b>' + n + '</b>' : '') + '</button>';
+  }
+  function ychip(v, label) {
+    return '<button class="fchip' + (state.year === v ? ' on' : '') + '" data-year="' + v + '">' + esc(label) + '</button>';
+  }
+
+  function renderHome() {
+    var el = document.getElementById('view-home');
+    var up = trips.filter(function (t) { return t.status === 'up' && (!t.end || t.end >= todayYMD()); })
+      .sort(function (a, b) { return (a.start || '') < (b.start || '') ? -1 : 1; });
+    var hero = up[0] || null;
+    var html = '';
+
+    if (hero) {
+      var d = ddayOf(hero) || '';
+      var heroImg = hero.guide ? 'hiroshima-hero.jpg' : (hero.img || '');
+      var fig = heroImg
+        ? '<img src="' + esc(heroImg) + '" alt="' + esc(hero.place) + '">'
+        : '<span class="tcard-ph">' + esc(hero.place.slice(0, 1)) + '</span>';
+      html += '<div class="hero' + (heroImg ? '' : ' noimg') + '" role="button" tabindex="0" ' +
+        (hero.guide ? 'data-open="detail"' : 'data-trip="' + esc(hero.id) + '"') + '>' +
+        '<span class="hero-fig">' + fig +
+        '<span class="hero-top"><span class="tag">Next trip</span><span class="d">' + esc(d) + '</span></span>' +
+        '<span class="hero-body">' +
+        '<span class="hero-en">' + esc((hero.en || hero.place).toUpperCase()) + '</span>' +
+        '<span class="hero-meta">' + esc(dateRange(hero)) + ' · ' + esc(compOf(hero.ck).label) + '</span>' +
+        '<span class="hero-cta">' + (hero.guide ? '일정 · 지도 보기' : '기록 보기') + ' <i>→</i></span>' +
+        '</span></span></div>';
+    }
+
+    var pastN = trips.filter(function (t) { return t.status !== 'up'; }).length;
+    var ys = yearList();
+    html += '<div class="fchips">' +
+      fchip('all', '전체', trips.length, true) +
+      fchip('up', '🎒 갈 곳', trips.length - pastN, true) +
+      fchip('past', '✓ 다녀온 곳', pastN, true) +
+      '</div>';
+    if (ys.length) {
+      html += '<div class="fchips years">' +
+        ychip('all', '전체 연도') +
+        ys.map(function (y) { return ychip(y, y); }).join('') +
+        '</div>';
+    }
+
+    var list = trips.filter(matches);
+    var heroOn = !!(hero && matches(hero));
+    if (heroOn) list = list.filter(function (t) { return t.id !== hero.id; });
+    if (!list.length) {
+      if (!heroOn) html += '<div class="empty">이 조건에 맞는 기록이 없어요.</div>';
+    } else {
+      var byYear = {};
+      list.forEach(function (t) { var y = yearOf(t.start); (byYear[y] = byYear[y] || []).push(t); });
+      var keys = Object.keys(byYear).sort().reverse();
+      keys.forEach(function (y) {
+        if (keys.length > 1) html += '<div class="ylab"><b>' + y + '</b><i></i></div>';
+        html += '<div class="grid">' + byYear[y].map(cardHTML).join('') + '</div>';
+      });
+    }
+    html += '<button class="addbtn" data-add>＋ 여행 추가</button>';
+    el.innerHTML = html;
+  }
+
+  /* =====================================================================
+     히로시마 가이드
+     ===================================================================== */
+  function kChk(dayId, i) { return 'tl2_chk_' + HI + '_' + dayId + '_' + i; }
+  function kPrep(k) { return 'tl2_prep_' + k; }
+
+  function dayRoute(day) {
+    /* 핵심 동선: 하루의 주요 거점만 (최대 9개 경유) */
+    var picks = { d1: [0, 1, 3, 5], d2: [0, 1, 4, 5, 11], d3: [0, 1, 2, 7, 12], d4: [0, 1, 3, 5] }[day.id] || [];
+    var pts = picks.map(function (i) { return day.items[i] && day.items[i].at; }).filter(Boolean);
+    if (pts.length < 2) return '#';
+    return dirLink(pts[0], pts[pts.length - 1], 'transit', pts.slice(1, -1));
+  }
+
+  function renderDetail() {
+    var el = document.getElementById('dbody');
+    reclaimLinks(el);
+    var t = byId(HI);
+    var d = t ? ddayOf(t) : '';
+    var day = HIRO.days.filter(function (x) { return x.id === state.day; })[0] || HIRO.days[0];
+
+    var h = '<div class="ghead">' +
+      '<div class="kicker">Japan · Hiroshima' + (d ? ' · <span style="color:var(--accent)">' + esc(d) + '</span>' : '') + '</div>' +
+      '<div class="gmeta">2027.01.29 — 02.01 · 3박 4일 · 💞 명석(명또기)</div>' +
+      '<div class="gsub">결혼 100일 기념 · 힐튼 히로시마</div>' +
+      '<div class="quick">' +
+      '<span data-lk="hotel"></span>' +
+      '<span data-lk="route-' + day.id + '"></span>' +
+      '</div></div>';
+
+    /* 항공 · 숙소 · 예약 */
+    h += '<details class="fold"><summary><span>항공 · 숙소 · 예약</span><span class="k">Flight & Booking</span><span class="plus">＋</span></summary><div class="fold-body">';
+    HIRO.flights.forEach(function (f) {
+      h += '<div class="fline"><span class="no">' + esc(f.no) + '</span><span class="nm">' + esc(f.d) + ' · ' + esc(f.route) + ' · ' + esc(f.t) +
+        '<span class="sm" style="margin-left:6px">' + esc(f.note) + '</span></span><span class="sm">' + esc(f.pnr) + '</span></div>';
+    });
+    h += '<div class="fline"><span class="no">HOTEL</span><span class="nm">' + esc(HIRO.hotel.name) +
+      '<span class="sm" style="display:block">' + esc(HIRO.hotel.note) + '</span></span></div>';
+    h += '<div style="margin-top:8px">' + HIRO.reservations.map(function (r) {
+      return '<div class="resv-item"><span class="resv-when">' + esc(r.when) + '</span>' +
+        '<span><span class="resv-what">' + esc(r.what) + '</span><span class="resv-note">' + esc(r.note) + '</span></span></div>';
+    }).join('') + '</div>';
+    h += '<div class="fline" style="border-top:1px dotted var(--line);margin-top:6px"><span class="no">교통</span><span class="nm">' + esc(HIRO.transport) + '</span></div>';
+    h += '</div></details>';
+
+    /* day bar */
+    h += '<div class="daybar" id="daybar">';
+    HIRO.days.forEach(function (x) {
+      h += '<button class="dbtn' + (x.id === day.id ? ' on' : '') + '" data-day="' + x.id + '">' +
+        '<b>Day ' + x.id.slice(1) + '</b><span>' + esc(x.date) + ' ' + esc(x.dow) + '</span></button>';
+    });
+    h += '</div>';
+
+    var done = 0;
+    day.items.forEach(function (it, i) { if (lget(kChk(day.id, i)) === '1') done++; });
+    var pct = Math.round(done / day.items.length * 100);
+
+    h += '<div class="day-intro"><div class="day-theme">' + esc(day.theme) + '</div>' +
+      '<div class="day-prog"><span>' + done + ' / ' + day.items.length + ' 완료</span><span class="bar"><i style="width:' + pct + '%"></i></span></div></div>';
+
+    /* timeline */
+    h += '<div class="tl" id="tl">';
+    day.items.forEach(function (it, i) {
+      var isDone = lget(kChk(day.id, i)) === '1';
+      h += '<div class="slot' + (isDone ? ' is-done' : '') + '" data-slot="' + i + '">' +
+        '<div class="slot-time">' + esc(it.t) + (it.te ? '<span class="to">' + esc(it.te) + '</span>' : '') +
+        '<span class="tagn">' + esc(it.tag || '') + '</span></div>' +
+        '<div class="slot-body">' +
+        '<div class="slot-title"><span class="e">' + (it.e || '') + '</span><span class="tx">' + esc(it.title) + '</span></div>' +
+        (it.memo ? '<div class="slot-memo">' + esc(it.memo) + '</div>' : '') +
+        (it.facts ? '<div class="facts">' + it.facts.map(function (f) {
+          return '<div class="fact"><span class="k">' + esc(f.k) + '</span><span class="v">' + esc(f.v) + '</span></div>';
+        }).join('') + '</div>' : '') +
+        '<div class="acts">' +
+        '<span data-lk="p-' + day.id + '-' + i + '"></span>' +
+        '<button class="abtn' + (isDone ? ' done' : '') + '" data-check="' + i + '">' + (isDone ? '✓ 완료' : '완료 표시') + '</button>' +
+        '</div></div></div>';
+      if (it.move && i < day.items.length - 1) {
+        h += '<span data-lk="l-' + day.id + '-' + i + '"></span>';
+      }
+    });
+    h += '</div>';
+
+    /* tips */
+    h += '<details class="fold"><summary><span>이 날의 팁</span><span class="k">' + day.tips.length + ' notes</span><span class="plus">＋</span></summary><div class="fold-body tips">' +
+      day.tips.map(function (tp) {
+        return '<div class="tip"><div class="te">' + tp.e + '</div><div><h4>' + esc(tp.h) + '</h4><p>' + esc(tp.b) + '</p></div></div>';
+      }).join('') + '</div></details>';
+
+    /* prep */
+    var prepDone = HIRO.prepItems.filter(function (p) { return lget(kPrep(p.k)) === '1'; }).length;
+    h += '<details class="fold"><summary><span>준비물 체크</span><span class="k">' + prepDone + ' / ' + HIRO.prepItems.length + '</span><span class="plus">＋</span></summary><div class="fold-body">' +
+      '<div class="prep-grid">' + HIRO.prepItems.map(function (p) {
+        var on = lget(kPrep(p.k)) === '1';
+        return '<button class="prep' + (on ? ' on' : '') + '" data-prep="' + esc(p.k) + '"><span class="bx"></span>' +
+          '<span class="tx">' + esc(p.t) + (p.s ? '<small>' + esc(p.s) + '</small>' : '') + '</span></button>';
+      }).join('') + '</div>' +
+      '<div class="tips" style="margin-top:10px">' + HIRO.prepTips.map(function (tp) {
+        return '<div class="tip"><div class="te">' + tp.e + '</div><div><h4>' + esc(tp.h) + '</h4><p>' + esc(tp.b) + '</p></div></div>';
+      }).join('') + '</div></div></details>';
+
+    el.innerHTML = h;
+    mountLinks(el);
+  }
+
+  /* =====================================================================
+     동행별
+     ===================================================================== */
+  function renderComp() {
+    var el = document.getElementById('view-comp');
+    var counts = {};
+    trips.forEach(function (t) { counts[t.ck] = (counts[t.ck] || 0) + 1; });
+
+    var nightsAll = trips.reduce(function (a, t) { return a + nights(t.start, t.end); }, 0);
+    var cityN = {};
+    trips.forEach(function (t) { cityN[t.place] = 1; });
+    var h = '<div class="chead"><span class="kicker">Companions</span>' +
+      '<span class="cstat">' + trips.length + ' trips · ' + Object.keys(cityN).length + ' cities · ' + nightsAll + ' nights</span></div>' +
+      '<div class="cfilter">' +
+      '<button class="cbtn' + (state.comp === 'all' ? ' on' : '') + '" data-comp="all">전체 <b>' + trips.length + '</b></button>';
+    COMPS.forEach(function (c) {
+      if (!counts[c.key]) return;
+      h += '<button class="cbtn' + (state.comp === c.key ? ' on' : '') + '" data-comp="' + c.key + '">' + c.av + ' ' + esc(c.short) + ' <b>' + counts[c.key] + '</b></button>';
+    });
+    h += '</div>';
+
+    if (state.comp === 'all') {
+      COMPS.forEach(function (c) {
+        var arr = trips.filter(function (t) { return t.ck === c.key; });
+        if (!arr.length) return;
+        arr.sort(function (a, b) { return (a.start || '') < (b.start || '') ? 1 : -1; });
+        h += '<div class="cwho"><span class="av">' + c.av + '</span><span class="nm">' + esc(c.label) + '</span>' +
+          '<span class="ct">' + arr.length + (arr.length > 1 ? ' trips' : ' trip') + '</span></div>' +
+          '<div class="clist">' + arr.map(function (t) { return rowHTML(t, true); }).join('') + '</div>';
+      });
+    } else {
+      var c = compOf(state.comp);
+      var arr = trips.filter(function (t) { return t.ck === state.comp; });
+      arr.sort(function (a, b) { return (a.start || '') < (b.start || '') ? 1 : -1; });
+      h += '<div class="cwho"><span class="av">' + c.av + '</span><span class="nm">' + esc(c.label) + '</span>' +
+        '<span class="ct">' + arr.length + ' trips</span></div>' +
+        '<div class="clist">' + arr.map(function (t) { return rowHTML(t, true); }).join('') + '</div>';
+    }
+    el.innerHTML = h;
+  }
+
+  /* =====================================================================
+     시트
+     ===================================================================== */
+  var shWrap = document.getElementById('shWrap');
+  var sheet = document.getElementById('sheet');
+
+  function openSheet(html, tripId) {
+    clearTimeout(sheetT);
+    reclaimLinks(sheet);
+    sheetTripId = tripId || null;
+    sheet.innerHTML = html;
+    shWrap.hidden = false;
+    document.body.classList.add('locked');
+    requestAnimationFrame(function () { shWrap.classList.add('on'); });
+    sheet.scrollTop = 0;
+  }
+  var sheetT = null;
+  function closeSheet() {
+    shWrap.classList.remove('on');
+    document.body.classList.remove('locked');
+    clearTimeout(sheetT);
+    sheetT = setTimeout(function () { shWrap.hidden = true; reclaimLinks(sheet); sheet.innerHTML = ''; }, 300);
+  }
+
+  function tripSheet(id) {
+    var t = byId(id);
+    if (!t) return;
+    sheetTripId = id;
+    var c = compOf(t.ck);
+    var stars = '';
+    for (var i = 1; i <= 5; i++) {
+      stars += '<button class="star' + (t.rating >= i ? ' on' : '') + '" data-star="' + i + '" aria-label="별점 ' + i + '">★</button>';
+    }
+    var h = '';
+    h += '<div class="grab"></div>';
+    if (t.img) h += '<div class="sheet-fig"><img src="' + esc(t.img) + '" alt="' + esc(t.place) + '"></div>';
+    h += '<div class="sheet-en">' + esc((t.en || '').toUpperCase()) + '</div>' +
+      '<h2>' + esc(t.place) + '</h2>' +
+      '<div class="smeta">' + esc(dateRange(t)) + '</div>' +
+      '<div class="srow"><span class="k">When</span><span class="v">' + esc(fmtDate(t.start)) + (t.end && t.end !== t.start ? ' — ' + esc(fmtShort(t.end)) : '') + '</span></div>' +
+      (c.label ? '<div class="srow"><span class="k">With</span><span class="v">' + c.av + ' ' + esc(c.label) + '</span></div>' : '') +
+      (t.note ? '<div class="srow"><span class="k">Note</span><span class="v">' + esc(t.note) + '</span></div>' : '') +
+      '<div class="srow"><span class="k">Rating</span><span class="v"><span class="stars">' + stars + '</span></span></div>';
+
+    if (t.guide) h += '<button class="sbtn" data-open="detail">일정 · 지도 상세 <span class="ar">→</span></button>';
+    if (t.nol) {
+      if (staticLink('nol:' + t.id)) h += '<span data-lk="nol:' + esc(t.id) + '"></span>';
+      else h += '<a class="sbtn" href="' + esc(t.nol) + '" target="_blank" rel="noopener">NOL 일정 보기 <span class="ar">↗</span></a>';
+    }
+    if (t.custom) h += '<button class="sbtn sub" data-del="' + esc(t.id) + '">이 여행 지우기</button>';
+    openSheet(h, id);
+    mountLinks(sheet);
+  }
+
+  function addSheet() {
+    var opts = COMPS.map(function (c) { return '<option value="' + c.key + '">' + c.av + ' ' + c.label + '</option>'; }).join('');
+    openSheet('<div class="grab"></div><div class="sheet-en">New entry</div><h2>여행 추가</h2>' +
+      '<div class="fl"><label>도시</label><input class="inp" id="f-place" placeholder="예: 하와이"></div>' +
+      '<div class="fl"><label>영문 이름 (선택)</label><input class="inp" id="f-en" placeholder="Hawaii"></div>' +
+      '<div class="fl two"><div><label>출발</label><input class="inp" id="f-start" type="date"></div>' +
+      '<div><label>도착</label><input class="inp" id="f-end" type="date"></div></div>' +
+      '<div class="fl"><label>동행</label><select class="inp" id="f-ck">' + opts + '</select></div>' +
+      '<div class="fl"><label>메모</label><textarea class="note" id="f-memo" placeholder="한 줄 기억"></textarea></div>' +
+      '<div class="fl"><label>NOL 일정 링크 (선택)</label><input class="inp" id="f-nol" placeholder="https://"></div>' +
+      '<button class="submit" id="f-save">기록에 담기</button>');
+  }
+
+  /* =====================================================================
+     이벤트
+     ===================================================================== */
+  function setTab(name) {
+    state.tab = name;
+    sset('tl3_tab', name);
+    ['home', 'comp'].forEach(function (n) {
+      var v = document.getElementById('view-' + n);
+      if (v) v.classList.toggle('on', n === name);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {
+      var on = b.getAttribute('data-tab') === name;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (name === 'comp') renderComp(); else renderHome();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  var detailEl = document.getElementById('detail');
+  var dbodyEl = document.getElementById('dbody');
+  var dheadEl = document.getElementById('dhead');
+
+  function openDetail() {
+    renderDetail();
+    detailEl.hidden = false;
+    document.body.classList.add('detail-open');
+    detailEl.scrollTop = 0;
+    requestAnimationFrame(function () {
+      detailEl.classList.add('on');
+      syncDhead();
+    });
+  }
+  function closeDetail() {
+    detailEl.classList.remove('on');
+    document.body.classList.remove('detail-open');
+    setTimeout(function () { detailEl.hidden = true; }, 320);
+  }
+  function syncDhead() {
+    document.documentElement.style.setProperty('--dhead-h', dheadEl.offsetHeight + 'px');
+  }
+
+  document.addEventListener('click', function (ev) {
+    var el;
+    if (ev.target.closest('[data-refresh]')) { location.reload(); return; }
+    if (ev.target.closest('[data-theme-toggle]')) { toggleTheme(); return; }
+    if ((el = ev.target.closest('[data-year]'))) {
+      state.year = el.getAttribute('data-year');
+      sset('tl3_year', state.year);
+      renderHome();
+      return;
+    }
+    if ((el = ev.target.closest('[data-tab]'))) { setTab(el.getAttribute('data-tab')); return; }
+    if ((el = ev.target.closest('[data-open="detail"]'))) {
+      closeSheet();
+      openDetail();
+      return;
+    }
+    if ((el = ev.target.closest('[data-back]'))) { closeDetail(); return; }
+    if ((el = ev.target.closest('[data-filter]'))) {
+      state.filter = el.getAttribute('data-filter');
+      sset('tl3_filter', state.filter);
+      renderHome();
+      return;
+    }
+    if ((el = ev.target.closest('[data-trip]'))) { tripSheet(el.getAttribute('data-trip')); return; }
+    if (ev.target.closest('[data-close]')) { closeSheet(); return; }
+    if ((el = ev.target.closest('[data-day]'))) {
+      state.day = el.getAttribute('data-day');
+      sset('tl3_day', state.day);
+      renderDetail();
+      var bar = document.getElementById('daybar');
+      if (bar) detailEl.scrollTop = Math.max(0, bar.offsetTop - dheadEl.offsetHeight);
+      return;
+    }
+    if ((el = ev.target.closest('[data-check]'))) {
+      var i = el.getAttribute('data-check');
+      var day = state.day;
+      var key = kChk(day, i);
+      var on = lget(key) !== '1';
+      if (on) lset(key, '1'); else LS.removeItem(key);
+      var slot = el.closest('.slot');
+      slot.classList.toggle('is-done', on);
+      el.classList.toggle('done', on);
+      el.textContent = on ? '✓ 완료' : '완료 표시';
+      var d = HIRO.days.filter(function (x) { return x.id === day; })[0];
+      var done = 0;
+      d.items.forEach(function (it, idx) { if (lget(kChk(day, idx)) === '1') done++; });
+      var prog = document.querySelector('.day-prog');
+      if (prog) {
+        prog.innerHTML = '<span>' + done + ' / ' + d.items.length + ' 완료</span><span class="bar"><i style="width:' +
+          Math.round(done / d.items.length * 100) + '%"></i></span>';
+      }
+      return;
+    }
+    if ((el = ev.target.closest('[data-prep]'))) {
+      var k = el.getAttribute('data-prep');
+      var on2 = lget(kPrep(k)) !== '1';
+      if (on2) lset(kPrep(k), '1'); else LS.removeItem(kPrep(k));
+      el.classList.toggle('on', on2);
+      var sum = document.querySelector('details.fold[open] > summary .k');
+      var pd = HIRO.prepItems.filter(function (p) { return lget(kPrep(p.k)) === '1'; }).length;
+      var allSummaries = document.querySelectorAll('details.fold > summary .k');
+      Array.prototype.forEach.call(allSummaries, function (n) {
+        if (n.textContent.indexOf('/') > -1 && n.textContent.indexOf(HIRO.prepItems.length) > -1) {
+          n.textContent = pd + ' / ' + HIRO.prepItems.length;
+        }
+      });
+      return;
+    }
+    if ((el = ev.target.closest('[data-comp]'))) {
+      state.comp = el.getAttribute('data-comp');
+      sset('tl3_comp', state.comp);
+      renderComp();
+      return;
+    }
+    if ((el = ev.target.closest('[data-star]'))) {
+      var n = Number(el.getAttribute('data-star'));
+      var t = byId(currentSheetTrip());
+      if (!t) return;
+      var v = t.rating === n ? 0 : n;
+      var o = jget(K_ITEM + t.id) || {};
+      o.rating = v; o.id = t.id;
+      jset(K_ITEM + t.id, o);
+      t.rating = v;
+      Array.prototype.forEach.call(sheet.querySelectorAll('.star'), function (b, idx) {
+        b.classList.toggle('on', idx < v);
+      });
+      toast(v ? '별점 ' + v + '점' : '별점 지움');
+      return;
+    }
+    if ((el = ev.target.closest('[data-del]'))) {
+      var id = el.getAttribute('data-del');
+      var cur = jget(K_ITEM + id) || {};
+      jset(K_ITEM + id, Object.assign({}, cur, { deleted: true, id: id }));
+      var list = (jget(K_CUSTOM) || []).filter(function (x) { return x !== id; });
+      jset(K_CUSTOM, list);
+      closeSheet();
+      buildTrips();
+      setTab(state.tab);
+      toast('기록을 지웠어요');
+      return;
+    }
+    if ((el = ev.target.closest('[data-add]'))) { addSheet(); return; }
+    if (ev.target.id === 'f-save') { saveNew(); return; }
+  });
+
+  var sheetTripId = null;
+  function currentSheetTrip() { return sheetTripId; }
+
+  function saveNew() {
+    var place = (document.getElementById('f-place').value || '').trim();
+    if (!place) { toast('도시 이름을 적어 주세요'); return; }
+    var id = 'c' + Date.now();
+    var o = {
+      id: id,
+      place: place,
+      en: (document.getElementById('f-en').value || '').trim(),
+      start: document.getElementById('f-start').value || '',
+      end: document.getElementById('f-end').value || '',
+      ck: document.getElementById('f-ck').value || 'none',
+      memo: (document.getElementById('f-memo').value || '').trim(),
+      nol: (document.getElementById('f-nol').value || '').trim()
+    };
+    jset(K_ITEM + id, o);
+    var list = jget(K_CUSTOM) || [];
+    list.push(id);
+    jset(K_CUSTOM, list);
+    closeSheet();
+    buildTrips();
+    setTab('home');
+    toast('기록에 담았어요');
+  }
+
+  var toastEl = document.getElementById('toast');
+  var toastT = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { toastEl.classList.remove('on'); }, 1600);
+  }
+
+  var mastEl = document.getElementById('mast');
+  function syncMast() {
+    mastEl.classList.toggle('stuck', window.scrollY > 4);
+    document.documentElement.style.setProperty('--mast-h', mastEl.offsetHeight + 'px');
+  }
+  window.addEventListener('scroll', syncMast, { passive: true });
+  window.addEventListener('resize', syncMast);
+  syncMast();
+
+  /* =====================================================================
+     시작
+     ===================================================================== */
+  buildTrips();
+  document.getElementById('footCount').textContent = trips.length;
+  setTab(state.tab);
+  syncDhead();
+  syncThemeBtn();
+})();
+</script>
+</body>
+</html>
