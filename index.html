@@ -2285,7 +2285,7 @@
     <span class="wx-sep">·</span>
     <span class="wx-m">체감 <b id="wxFeel">—</b></span>
     <span class="wx-sep">·</span>
-    <span class="wx-m"><b id="wxMin">—</b>/<b id="wxMax">—</b></span>
+    <span class="wx-m">오늘 <b id="wxMin">—</b>/<b id="wxMax">—</b></span>
     <span class="wx-m wx-rain">☔ <b id="wxPop">—</b></span>
     <span class="wx-spin" id="wxSpin" aria-hidden="true">↻</span>
   </button>
@@ -4907,6 +4907,7 @@
       "&hourly=temperature_2m,precipitation_probability" +
       "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
       "&timezone=Asia%2FSeoul&forecast_days=2";
+    var wxHideT = 0;
     var CODES = {
       0: ["☀️", "맑음"], 1: ["🌤️", "대체로 맑음"], 2: ["⛅", "구름 조금"], 3: ["☁️", "흐림"],
       45: ["🌫️", "안개"], 48: ["🌫️", "안개"],
@@ -4960,7 +4961,11 @@
           var n = new Date();
           var stamp = (n.getHours() < 10 ? "0" : "") + n.getHours() + ":" + (n.getMinutes() < 10 ? "0" : "") + n.getMinutes();
           paint(d, stamp);
-          if (showDetail) { detEl.classList.add("on"); }
+          if (showDetail) {
+            detEl.classList.add("on");
+            clearTimeout(wxHideT);
+            wxHideT = setTimeout(function () { detEl.classList.remove("on"); }, 15000);
+          }
         })
         .catch(function () {
           bar.classList.remove("busy");
@@ -5050,7 +5055,11 @@
 
   function cheerPick() {
     if (!CHEER.length) { return null; }
-    var i = (Math.random() * CHEER.length) | 0;
+    /* 대표 50선(정선 번역)을 35% 확률로 우선 뽑아 첫인상을 좋게 */
+    var premium = Math.min(50, CHEER.length);
+    var i = (Math.random() < 0.35)
+      ? (Math.random() * premium) | 0
+      : (Math.random() * CHEER.length) | 0;
     if (CHEER.length > 1 && i === cheerLast) { i = (i + 1) % CHEER.length; }
     cheerLast = i;
     return { q: CHEER[i], i: i };
